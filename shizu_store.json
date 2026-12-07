@@ -3,8 +3,8 @@
   "app_name": "ShizuCoreFetch",
   "package_name": "xyz.siwane.shizucorefetch",
   "category": "System Tools",
-  "short_description": "An open-source Android store for discovering Shizuku apps, checking updates, and managing APKs.",
-  "detailed_description": "Browse the CoreFetch catalog on Android or the web. Check release history, download variants, and requested permissions when available. Use Shizuku for compatible install and update operations, and keep downloaded APKs in the Library.\n\n[CoreFetch web store](https://corefetch.siwane.xyz/)",
+  "short_description": "Discover Shizuku apps, check for updates, and manage APKs on Android.",
+  "detailed_description": "ShizuCoreFetch brings the CoreFetch catalog to Android. Use search and filters to find Shizuku-compatible apps, then check their descriptions, release notes, APK variants and requested permissions where available.\n\nKeep downloaded APKs in your Library and use Shizuku to install or update compatible apps. The same catalog is also available on the [CoreFetch website](https://corefetch.siwane.xyz/).\n\n**2.5.1**\n\nThe app now loads the catalog through corefetch.siwane.xyz. Release history is shown newest first, with separate badges for the latest release and the version listed in the catalog.",
   "developer_message": "Crafting smart tools that give users full control over their devices. Thank you for your trust and support!",
   "min_sdk": 24,
   "target_sdk": 37,
@@ -12,7 +12,7 @@
   "requires_shizuku": true,
   "open_source": true,
   "store_issue_number": 1,
-  "changelog": "### 2.5.0\n\nNew CoreFetch catalog shared by Android and the web. Refreshed browsing and filters, clearer APK choices, and direct links to app details.",
+  "changelog": "### 2.5.1\n\nThe app now loads the catalog through corefetch.siwane.xyz. Release history is shown newest first, with separate badges for the latest release and the version listed in the catalog.",
   "tags": [
     "shizuku",
     "app-manager",
@@ -72,111 +72,111 @@
   "locales": {
     "ar": {
       "category": "أدوات النظام",
-      "short_description": "متجر أندرويد مفتوح المصدر لاكتشاف تطبيقات Shizuku، والتحقق من التحديثات، وإدارة ملفات APK.",
-      "detailed_description": "تصفّح فهرس كورفيتش على أندرويد أو الويب. راجع سجل الإصدارات وخيارات التنزيل والأذونات المطلوبة عند توفرها. استخدم Shizuku لتثبيت النسخ المتوافقة وتحديثها، واحفظ ملفات APK في المكتبة.\n\n[متجر كورفيتش على الويب](https://corefetch.siwane.xyz/)",
+      "short_description": "اكتشف تطبيقات Shizuku، وتحقّق من تحديثاتها، وأدر ملفات APK على أندرويد.",
+      "detailed_description": "يتيح لك ShizuCoreFetch تصفّح فهرس كورفيتش على أندرويد. استخدم البحث والتصفية للعثور على التطبيقات المتوافقة مع Shizuku، واطّلع على أوصافها وسجل إصداراتها وملفات APK المتاحة والأذونات المطلوبة عند توفرها.\n\nاحتفظ بملفات APK في مكتبتك، واستخدم Shizuku لتثبيت التطبيقات المتوافقة أو تحديثها. ويمكنك تصفّح الفهرس نفسه عبر [متجر كورفيتش على الويب](https://corefetch.siwane.xyz/).\n\n**2.5.1**\n\nيحمّل التطبيق الآن الفهرس عبر corefetch.siwane.xyz. يظهر سجل الإصدارات من الأحدث إلى الأقدم، مع شارتين منفصلتين لأحدث إصدار وللإصدار المدرج في الفهرس.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "أسعى لصناعة أدوات ذكية تمنح المستخدم تحكماً كاملاً في هاتفه. شكراً لدعمكم وثقتكم!",
       "developer_name": "جمال الحزازي",
-      "changelog": "### 2.5.0\n\nفهرس كورفيتش موحّد لأندرويد والويب، مع تصفّح وتصفية محسّنين، وخيارات أوضح لملفات APK، وروابط مباشرة لتفاصيل التطبيقات."
+      "changelog": "### 2.5.1\n\nيحمّل التطبيق الآن الفهرس عبر corefetch.siwane.xyz. يظهر سجل الإصدارات من الأحدث إلى الأقدم، مع شارتين منفصلتين لأحدث إصدار وللإصدار المدرج في الفهرس."
     },
     "fr": {
       "category": "Outils système",
-      "short_description": "Une boutique Android libre pour découvrir les applications Shizuku, vérifier les mises à jour et gérer les APK.",
-      "detailed_description": "Explorez le catalogue CoreFetch sur Android ou sur le Web. Consultez les versions, les options de téléchargement et les autorisations lorsqu’elles sont disponibles. Shizuku permet les installations et mises à jour compatibles.\n\n[Boutique CoreFetch en ligne](https://corefetch.siwane.xyz/)",
+      "short_description": "Découvrez les applications Shizuku et gérez leurs mises à jour et APK sur Android.",
+      "detailed_description": "Parcourez le catalogue CoreFetch sur Android. Utilisez la recherche et les filtres pour trouver des applications compatibles avec Shizuku. Consultez les notes de version, les variantes APK et les autorisations lorsqu’elles sont disponibles.\n\nConservez vos APK dans la bibliothèque et utilisez Shizuku pour installer ou mettre à jour les applications compatibles. Le catalogue est également disponible sur le [site CoreFetch](https://corefetch.siwane.xyz/).\n\n**2.5.1**\n\nLe catalogue se charge désormais via corefetch.siwane.xyz. Les versions sont classées de la plus récente à la plus ancienne, avec deux badges distincts pour la dernière version et celle du catalogue.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Concevoir des outils intelligents qui donnent aux utilisateurs le contrôle total de leurs appareils. Merci de votre confiance et de votre soutien !",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.0\n\nCatalogue commun à Android et au Web, navigation et filtres remaniés, choix d’APK plus clairs et liens directs vers les fiches."
+      "changelog": "### 2.5.1\n\nLe catalogue se charge désormais via corefetch.siwane.xyz. Les versions sont classées de la plus récente à la plus ancienne, avec deux badges distincts pour la dernière version et celle du catalogue."
     },
     "es": {
       "category": "Herramientas del sistema",
-      "short_description": "Una tienda de código abierto para descubrir aplicaciones Shizuku, consultar actualizaciones y gestionar APK en Android.",
-      "detailed_description": "Explora el catálogo de CoreFetch en Android o en la web. Consulta las versiones, las descargas y los permisos cuando estén disponibles. Usa Shizuku para instalar y actualizar versiones compatibles.\n\n[Tienda web de CoreFetch](https://corefetch.siwane.xyz/)",
+      "short_description": "Descubre aplicaciones Shizuku y gestiona sus actualizaciones y APK en Android.",
+      "detailed_description": "Explora el catálogo CoreFetch en Android. Usa la búsqueda y los filtros para encontrar aplicaciones compatibles con Shizuku. Consulta sus notas de versión, variantes de APK y permisos solicitados cuando estén disponibles.\n\nGuarda tus APK en la biblioteca y usa Shizuku para instalar o actualizar aplicaciones compatibles. También puedes explorar el catálogo en la [web de CoreFetch](https://corefetch.siwane.xyz/).\n\n**2.5.1**\n\nEl catálogo se carga ahora desde corefetch.siwane.xyz. El historial muestra primero las versiones más recientes y distingue con dos insignias la última versión y la del catálogo.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Creando herramientas inteligentes que dan a los usuarios control total sobre sus dispositivos. ¡Gracias por tu confianza y apoyo!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.0\n\nCatálogo compartido en Android y web, navegación y filtros renovados, variantes de APK más claras y enlaces directos."
+      "changelog": "### 2.5.1\n\nEl catálogo se carga ahora desde corefetch.siwane.xyz. El historial muestra primero las versiones más recientes y distingue con dos insignias la última versión y la del catálogo."
     },
     "pt": {
       "category": "Ferramentas do sistema",
-      "short_description": "Uma loja de código aberto para descobrir apps Shizuku, verificar atualizações e gerenciar APKs no Android.",
-      "detailed_description": "Explore o catálogo do CoreFetch no Android ou na web. Consulte versões, downloads e permissões quando disponíveis. Use o Shizuku para instalar e atualizar versões compatíveis.\n\n[Loja CoreFetch na web](https://corefetch.siwane.xyz/)",
+      "short_description": "Descubra apps para Shizuku e gerencie atualizações e APKs no Android.",
+      "detailed_description": "Explore o catálogo do CoreFetch no Android. Use a busca e os filtros para encontrar apps compatíveis com o Shizuku. Consulte as notas de versão, variantes de APK e permissões solicitadas quando disponíveis.\n\nGuarde seus APKs na biblioteca e use o Shizuku para instalar ou atualizar apps compatíveis. O catálogo também está disponível no [site do CoreFetch](https://corefetch.siwane.xyz/).\n\n**2.5.1**\n\nO catálogo agora é carregado via corefetch.siwane.xyz. O histórico mostra primeiro as versões mais recentes e usa selos distintos para a última versão e a versão do catálogo.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Criando ferramentas inteligentes que dão aos usuários controle sobre seus dispositivos. Obrigado pela sua confiança e apoio!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.0\n\nCatálogo compartilhado no Android e na web, navegação e filtros renovados, opções de APK mais claras e links diretos."
+      "changelog": "### 2.5.1\n\nO catálogo agora é carregado via corefetch.siwane.xyz. O histórico mostra primeiro as versões mais recentes e usa selos distintos para a última versão e a versão do catálogo."
     },
     "ru": {
       "category": "Системные инструменты",
-      "short_description": "Магазин с открытым исходным кодом для поиска приложений Shizuku, проверки обновлений и управления APK на Android.",
-      "detailed_description": "Откройте каталог CoreFetch на Android или в браузере. Просматривайте версии, варианты загрузки и разрешения, если они доступны. Для совместимых установок и обновлений используется Shizuku.\n\n[Веб-магазин CoreFetch](https://corefetch.siwane.xyz/)",
+      "short_description": "Находите приложения для Shizuku и управляйте обновлениями и APK на Android.",
+      "detailed_description": "Откройте каталог CoreFetch на Android. Используйте поиск и фильтры, чтобы найти приложения, совместимые с Shizuku. Просматривайте историю выпусков, варианты APK и запрашиваемые разрешения, если эти сведения доступны.\n\nСохраняйте APK в библиотеке и используйте Shizuku для установки или обновления совместимых приложений. Каталог также доступен на [сайте CoreFetch](https://corefetch.siwane.xyz/).\n\n**2.5.1**\n\nКаталог теперь загружается с corefetch.siwane.xyz. Новые выпуски отображаются первыми, а последний выпуск и версия в каталоге отмечены разными значками.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Создаём умные инструменты, дающие пользователям полный контроль над их устройствами. Спасибо за доверие и поддержку!",
       "developer_name": "Джамал Эль Хизази",
-      "changelog": "### 2.5.0\n\nОбщий каталог для Android и веб-версии, обновлённые фильтры, понятный выбор APK и прямые ссылки на приложения."
+      "changelog": "### 2.5.1\n\nКаталог теперь загружается с corefetch.siwane.xyz. Новые выпуски отображаются первыми, а последний выпуск и версия в каталоге отмечены разными значками."
     },
     "hi": {
       "category": "सिस्टम टूल्स",
-      "short_description": "Shizuku ऐप खोजने, अपडेट जाँचने और APK प्रबंधित करने के लिए Android का ओपन-सोर्स स्टोर।",
-      "detailed_description": "Android या वेब पर CoreFetch कैटलॉग देखें। उपलब्ध होने पर रिलीज़, डाउनलोड विकल्प और अनुमतियाँ देखें। संगत ऐप इंस्टॉल और अपडेट करने के लिए Shizuku का उपयोग करें।\n\n[CoreFetch वेब स्टोर](https://corefetch.siwane.xyz/)",
+      "short_description": "Android पर Shizuku ऐप खोजें, अपडेट देखें और APK प्रबंधित करें।",
+      "detailed_description": "Android पर CoreFetch कैटलॉग देखें। Shizuku के साथ काम करने वाले ऐप खोजने के लिए खोज और फ़िल्टर का उपयोग करें। उपलब्ध होने पर रिलीज़ नोट, APK विकल्प और माँगी गई अनुमतियाँ देखें।\n\nAPK को अपनी लाइब्रेरी में रखें और संगत ऐप इंस्टॉल या अपडेट करने के लिए Shizuku का उपयोग करें। यही कैटलॉग [CoreFetch वेबसाइट](https://corefetch.siwane.xyz/) पर भी उपलब्ध है।\n\n**2.5.1**\n\nकैटलॉग अब corefetch.siwane.xyz से लोड होता है। रिलीज़ इतिहास में नए संस्करण पहले दिखते हैं और नवीनतम रिलीज़ व कैटलॉग संस्करण के लिए अलग बैज हैं।",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "ऐसे स्मार्ट उपकरण तैयार करना जो उपयोगकर्ताओं को उनके उपकरणों पर पूर्ण नियंत्रण दें। आपके विश्वास और समर्थन के लिए धन्यवाद!",
       "developer_name": "जमाल एल हिज़ाज़ी",
-      "changelog": "### 2.5.0\n\nAndroid और वेब के लिए साझा कैटलॉग, बेहतर ब्राउज़िंग और फ़िल्टर, स्पष्ट APK विकल्प और ऐप पृष्ठों के सीधे लिंक।"
+      "changelog": "### 2.5.1\n\nकैटलॉग अब corefetch.siwane.xyz से लोड होता है। रिलीज़ इतिहास में नए संस्करण पहले दिखते हैं और नवीनतम रिलीज़ व कैटलॉग संस्करण के लिए अलग बैज हैं।"
     },
     "zh": {
       "category": "系统工具",
-      "short_description": "用于发现 Shizuku 应用、检查更新和管理 APK 的开源 Android 商店。",
-      "detailed_description": "可在 Android 或网页端浏览 CoreFetch 目录，查看可用的版本、下载选项和权限信息。支持通过 Shizuku 安装和更新兼容版本。\n\n[CoreFetch 网页商店](https://corefetch.siwane.xyz/)",
+      "short_description": "在 Android 上发现 Shizuku 兼容应用，检查更新并管理 APK。",
+      "detailed_description": "在 Android 上浏览 CoreFetch 目录，通过搜索和筛选查找兼容 Shizuku 的应用。若有相关信息，可查看更新日志、APK 版本选项及应用请求的权限。\n\n将 APK 保存在资料库中，并使用 Shizuku 安装或更新兼容应用。也可通过 [CoreFetch 网页商店](https://corefetch.siwane.xyz/) 浏览同一目录。\n\n**2.5.1**\n\n应用现在通过 corefetch.siwane.xyz 加载目录。发布记录按从新到旧排列，并以不同徽标标识最新发布版本和目录当前收录的版本。",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "打造让用户完全掌控设备的智能工具。感谢您的信任与支持！",
       "developer_name": "贾马尔·埃尔·希扎齐",
-      "changelog": "### 2.5.0\n\nAndroid 和网页端共用新目录，改进浏览和筛选，明确展示 APK 选项，并提供应用详情直达链接。"
+      "changelog": "### 2.5.1\n\n应用现在通过 corefetch.siwane.xyz 加载目录。发布记录按从新到旧排列，并以不同徽标标识最新发布版本和目录当前收录的版本。"
     },
     "ja": {
       "category": "システムツール",
-      "short_description": "Shizuku 対応アプリの検索、更新の確認、APK の管理ができるオープンソースの Android ストアです。",
-      "detailed_description": "Android またはウェブで CoreFetch のカタログを閲覧できます。掲載されている場合は、バージョン、ダウンロードの選択肢、権限を確認できます。対応するバージョンのインストールや更新には Shizuku を使用します。\n\n[CoreFetch ウェブストア](https://corefetch.siwane.xyz/)",
+      "short_description": "Shizuku 対応アプリを探し、Android で更新や APK を管理できます。",
+      "detailed_description": "Android で CoreFetch カタログを閲覧できます。検索やフィルターで Shizuku 対応アプリを見つけ、利用可能な場合はリリースノート、APK の種類、要求される権限を確認できます。\n\nAPK はライブラリに保存でき、対応アプリのインストールや更新には Shizuku を使えます。同じカタログは [CoreFetch のウェブサイト](https://corefetch.siwane.xyz/) でも閲覧できます。\n\n**2.5.1**\n\nカタログを corefetch.siwane.xyz から読み込むようになりました。リリース履歴は新しい順に表示され、最新リリースとカタログに掲載されているバージョンは別々のバッジで示されます。",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "ユーザーがデバイスを完全に制御できるスマートツールを開発しています。信頼とサポートに感謝します！",
       "developer_name": "ジャマル・エル・ヒザジ",
-      "changelog": "### 2.5.0\n\nAndroid とウェブでカタログを共通化し、閲覧と絞り込み、APK の選択、アプリ詳細への直接リンクを改善しました。"
+      "changelog": "### 2.5.1\n\nカタログを corefetch.siwane.xyz から読み込むようになりました。リリース履歴は新しい順に表示され、最新リリースとカタログに掲載されているバージョンは別々のバッジで示されます。"
     },
     "tr": {
       "category": "Sistem Araçları",
-      "short_description": "Shizuku uygulamalarını keşfetmek, güncellemeleri kontrol etmek ve APK’ları yönetmek için açık kaynaklı bir Android mağazası.",
-      "detailed_description": "CoreFetch kataloğunu Android’de veya web’de inceleyin. Mevcut olduğunda sürümleri, indirme seçeneklerini ve izinleri görün. Uyumlu sürümleri yüklemek ve güncellemek için Shizuku’yu kullanın.\n\n[CoreFetch web mağazası](https://corefetch.siwane.xyz/)",
+      "short_description": "Shizuku uygulamalarını keşfedin, Android’de güncellemeleri ve APK’ları yönetin.",
+      "detailed_description": "Android’de CoreFetch kataloğuna göz atın. Shizuku ile uyumlu uygulamaları bulmak için arama ve filtreleri kullanın. Varsa sürüm notlarını, APK seçeneklerini ve istenen izinleri inceleyin.\n\nAPK’ları kitaplığınızda saklayın ve uyumlu uygulamaları Shizuku ile yükleyin veya güncelleyin. Kataloğa [CoreFetch web sitesinden](https://corefetch.siwane.xyz/) de ulaşabilirsiniz.\n\n**2.5.1**\n\nKatalog artık corefetch.siwane.xyz üzerinden yükleniyor. Sürüm geçmişi en yeni sürümden başlıyor; son sürüm ve katalogdaki sürüm ayrı rozetlerle gösteriliyor.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Kullanıcılara cihazları üzerinde tam kontrol sağlayan akıllı araçlar üretiyoruz. Güveniniz ve desteğiniz için teşekkür ederiz!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.0\n\nAndroid ve web için ortak katalog, yenilenen filtreler, daha anlaşılır APK seçenekleri ve doğrudan uygulama bağlantıları."
+      "changelog": "### 2.5.1\n\nKatalog artık corefetch.siwane.xyz üzerinden yükleniyor. Sürüm geçmişi en yeni sürümden başlıyor; son sürüm ve katalogdaki sürüm ayrı rozetlerle gösteriliyor."
     },
     "cs": {
       "category": "Systémové nástroje",
-      "short_description": "Otevřený obchod pro Android pro vyhledávání aplikací Shizuku, kontrolu aktualizací a správu APK.",
-      "detailed_description": "Procházejte katalog CoreFetch v Androidu nebo na webu. Pokud jsou údaje k dispozici, zobrazte verze, možnosti stažení a oprávnění. Shizuku lze použít pro kompatibilní instalace a aktualizace.\n\n[Webový obchod CoreFetch](https://corefetch.siwane.xyz/)",
+      "short_description": "Objevujte aplikace pro Shizuku a spravujte aktualizace a APK na Androidu.",
+      "detailed_description": "Procházejte katalog CoreFetch na Androidu. Pomocí vyhledávání a filtrů najdete aplikace kompatibilní se Shizuku. Pokud jsou k dispozici, zobrazí se poznámky k vydání, varianty APK a požadovaná oprávnění.\n\nUkládejte APK do knihovny a používejte Shizuku k instalaci nebo aktualizaci kompatibilních aplikací. Katalog najdete také na [webu CoreFetch](https://corefetch.siwane.xyz/).\n\n**2.5.1**\n\nKatalog se nyní načítá z corefetch.siwane.xyz. Historie zobrazuje nejnovější vydání jako první a rozlišuje nejnovější verzi od verze v katalogu.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Vytváříme chytré nástroje, které uživatelům poskytují plnou kontrolu nad jejich zařízeními. Děkujeme za vaši důvěru a podporu!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.0\n\nSpolečný katalog pro Android a web, vylepšené procházení a filtry, přehlednější volby APK a přímé odkazy."
+      "changelog": "### 2.5.1\n\nKatalog se nyní načítá z corefetch.siwane.xyz. Historie zobrazuje nejnovější vydání jako první a rozlišuje nejnovější verzi od verze v katalogu."
     },
     "de": {
       "category": "Systemwerkzeuge",
-      "short_description": "Ein quelloffener Android-Store zum Entdecken von Shizuku-Apps, Prüfen von Updates und Verwalten von APKs.",
-      "detailed_description": "Durchsuchen Sie den CoreFetch-Katalog auf Android oder im Web. Sehen Sie verfügbare Versionen, Downloads und Berechtigungen ein. Nutzen Sie Shizuku für kompatible Installationen und Updates.\n\n[CoreFetch-Webstore](https://corefetch.siwane.xyz/)",
+      "short_description": "Entdecke Shizuku-Apps und verwalte Updates und APKs auf Android.",
+      "detailed_description": "Durchsuche den CoreFetch-Katalog auf Android. Mit der Suche und den Filtern findest du Shizuku-kompatible Apps. Versionshinweise, APK-Varianten und angeforderte Berechtigungen werden angezeigt, sofern sie verfügbar sind.\n\nSpeichere APKs in der Bibliothek und nutze Shizuku, um kompatible Apps zu installieren oder zu aktualisieren. Den Katalog gibt es auch auf der [CoreFetch-Website](https://corefetch.siwane.xyz/).\n\n**2.5.1**\n\nDer Katalog wird jetzt über corefetch.siwane.xyz geladen. Die neuesten Veröffentlichungen stehen oben. Die neueste Version und die Katalogversion sind getrennt gekennzeichnet.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Wir entwickeln intelligente Tools, die den Nutzern die volle Kontrolle über ihre Geräte geben. Danke für dein Vertrauen und deine Unterstützung!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.0\n\nGemeinsamer Katalog für Android und Web, überarbeitete Filter, übersichtlichere APK-Auswahl und direkte Links zu App-Details."
+      "changelog": "### 2.5.1\n\nDer Katalog wird jetzt über corefetch.siwane.xyz geladen. Die neuesten Veröffentlichungen stehen oben. Die neueste Version und die Katalogversion sind getrennt gekennzeichnet."
     },
     "it": {
       "category": "Strumenti di sistema",
-      "short_description": "Uno store Android open source per scoprire app Shizuku, verificare gli aggiornamenti e gestire gli APK.",
-      "detailed_description": "Esplora il catalogo CoreFetch su Android o sul web. Consulta le versioni, le opzioni di download e i permessi quando disponibili. Usa Shizuku per installare e aggiornare le versioni compatibili.\n\n[Store web di CoreFetch](https://corefetch.siwane.xyz/)",
+      "short_description": "Scopri le app Shizuku e gestisci aggiornamenti e APK su Android.",
+      "detailed_description": "Esplora il catalogo CoreFetch su Android. Usa la ricerca e i filtri per trovare le app compatibili con Shizuku. Consulta le note di rilascio, le varianti APK e le autorizzazioni richieste, quando disponibili.\n\nSalva gli APK nella raccolta e usa Shizuku per installare o aggiornare le app compatibili. Puoi consultare il catalogo anche sul [sito CoreFetch](https://corefetch.siwane.xyz/).\n\n**2.5.1**\n\nIl catalogo ora viene caricato da corefetch.siwane.xyz. La cronologia mostra per prime le versioni più recenti e distingue l’ultima versione da quella presente nel catalogo.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Creare strumenti intelligenti che diano agli utenti il pieno controllo sui propri dispositivi. Grazie per la fiducia e il supporto!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.0\n\nCatalogo condiviso tra Android e web, navigazione e filtri rinnovati, scelta degli APK più chiara e link diretti alle schede."
+      "changelog": "### 2.5.1\n\nIl catalogo ora viene caricato da corefetch.siwane.xyz. La cronologia mostra per prime le versioni più recenti e distingue l’ultima versione da quella presente nel catalogo."
     }
   }
 }
