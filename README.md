@@ -1,192 +1,90 @@
 <div align="center">
-
-  <img src="assets/favicon.png" alt="Shizu CoreFetch Icon" width="140"/>
-
-  # 🌟 Shizu CoreFetch 🌟
-  
-  **An advanced, Shizuku-powered application hub for Android.**<br>
-  *Fetch, manage, and silently update your apps with system-level privileges — entirely open source.*
-
-  <br>
-
-  <!-- Project Stats & License -->
-  <a href="https://github.com/elhizazi1/ShizuCoreFetch/releases"><img src="https://img.shields.io/github/downloads/elhizazi1/ShizuCoreFetch/total?style=for-the-badge&color=00C853" alt="Downloads"></a>
-  <a href="https://github.com/elhizazi1/ShizuCoreFetch/stargazers"><img src="https://img.shields.io/github/stars/elhizazi1/ShizuCoreFetch?style=for-the-badge&color=FFD700" alt="Stars"></a>
-  <a href="https://github.com/elhizazi1/ShizuCoreFetch/network/members"><img src="https://img.shields.io/github/forks/elhizazi1/ShizuCoreFetch?style=for-the-badge&color=FF8C00" alt="Forks"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=for-the-badge&color=4CAF50" alt="License"></a>
-  
-  <br><br>
-
-  <!-- Tech Stack & Platform -->
-  <img src="https://img.shields.io/badge/Kotlin-0095D5?&style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/badge/Jetpack_Compose-4285F4?style=for-the-badge&logo=android&logoColor=white" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/Material%203-757575?style=for-the-badge&logo=material-design&logoColor=white" alt="Material Design 3">
-  <img src="https://img.shields.io/badge/Platform-Android-6A1B9A?style=for-the-badge&color=6A1B9A&logo=android" alt="Platform">
-
-  <br><br>
-
-  <!-- Community -->
-  <a href="https://t.me/shizucorefetch"><img src="https://img.shields.io/badge/Join%20Our%20Community-Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel"></a>
-
+  <a href="https://shizucorefetch.siwane.xyz"><img src="readme-banner.svg" width="100%" alt="Shizu CoreFetch, an open-source Android project"></a>
+  <h1>Shizu CoreFetch</h1>
+  <p><strong>Discover Shizuku apps. Keep your APKs organized.</strong></p>
+  <p>Browse the CoreFetch catalog on the web, or use the Android app to check updates and manage compatible packages with Shizuku.</p>
+  <a href="https://github.com/elhizazi1/ShizuCoreFetch/releases"><img src="https://img.shields.io/github/v/release/elhizazi1/ShizuCoreFetch?display_name=tag&amp;style=flat-square&amp;label=published%20release&amp;color=14856F" alt="Latest published release"></a>
+  <a href="https://github.com/elhizazi1/ShizuCoreFetch/releases"><img src="https://img.shields.io/github/downloads/elhizazi1/ShizuCoreFetch/total?style=flat-square&amp;label=GitHub%20downloads&amp;color=14856F" alt="Total GitHub release downloads"></a>
+  <a href="https://github.com/elhizazi1/ShizuCoreFetch/stargazers"><img src="https://img.shields.io/github/stars/elhizazi1/ShizuCoreFetch?style=flat-square&amp;label=stars&amp;color=2D6B73" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-58666A?style=flat-square" alt="GNU GPL v3 license"></a>
+  <p><strong><a href="https://corefetch.siwane.xyz">Browse the catalog</a> · <a href="https://github.com/elhizazi1/ShizuCoreFetch/releases">Android releases</a></strong><br>
+  <a href="https://docshizu.siwane.xyz/">Developer docs</a> · <a href="https://t.me/shizucorefetch">Telegram</a> · <a href="README.ar.md" lang="ar">العربية</a></p>
 </div>
 
-<br>
+## What’s new in 2.5.0
 
----
+**Android · Version code 11 · Android 7.0 (API 24) or later**
 
-## 📢 Attention Developers: Stand Out in the Store!
+Version 2.5.0 moves Shizu CoreFetch to the **CoreFetch catalog** shared by the Android app and the web. If the store stopped loading on an older version, updating to 2.5.0 reconnects it to the new catalog.
 
-With Shizu CoreFetch rapidly expanding, now is the perfect time to optimize how your application is presented. Our smart store engine automatically scans for custom metadata. By simply adding a `shizu_store.json` file to the root of your repository, you can display elegant, tailored information, localized descriptions, and custom developer details directly inside our store. 
+| Area | What you can do |
+| :--- | :--- |
+| **Store** | Explore recent releases, search and filter by category or source, and switch between horizontal shelves, a grid, and a list. Sort by GitHub stars or downloads where those counts are available. |
+| **App details** | Share a listing by link. Check available APK variants, release history, Android compatibility, and declared permissions when the catalog has that information. Read public reviews without signing in. |
+| **Shizuku** | Install or update compatible packages after starting Shizuku and granting permission. Some operations may still require Android confirmation. |
+| **Library** | Compare catalog versions with installed packages, find available updates, and open, share, or delete APK files you saved. |
 
-*Find the full documentation on how to structure your JSON file at the bottom of this page.*
-
----
-
-## 📺 Featured On
+## Screenshots
 
 <div align="center">
-  <p>We are incredibly proud to have <b>Shizu CoreFetch</b> discovered and reviewed by:</p>
-  <a href="https://youtu.be/mDQ8o4JlXjM">
-    <img src="https://img.youtube.com/vi/mDQ8o4JlXjM/hqdefault.jpg" width="450" style="border-radius:12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" alt="HowToMen Review"/>
-  </a>
-  <br>
-  <strong>HowToMen</strong><br>
-  <em>"Top 15 Best Shizuku Apps to Use in 2026!"</em>
+  <img src="assets/screen/screen3.png" width="28%" alt="App details and available actions">
+  <img src="assets/screen/screen7.png" width="28%" alt="Library view with app updates">
+  <img src="assets/screen/screen8.png" width="28%" alt="Downloaded APK files in the Library">
+  <p><sub>App details · Available updates · Saved APKs</sub></p>
 </div>
 
-<br>
+## Choose how to use CoreFetch
 
-<summary><b>🌍 Click to see more amazing reviews from our global community</b></summary>
-<br>
+| Start here | Best for |
+| :--- | :--- |
+| [**CoreFetch on the web**](https://corefetch.siwane.xyz) | Browse public listings and share app details without installing the Android app. |
+| [**Android app**](https://github.com/elhizazi1/ShizuCoreFetch/releases) | Check your installed versions, manage saved APKs, and use supported Shizuku actions. |
+| [**Public catalog JSON**](https://corefetch.siwane.xyz/catalog.json) | Read the catalog data in structured form. |
 
-- 🇪🇸 **[El Androide Feliz](https://youtu.be/NjFIz_oBKEs)** – *10 NUEVAS APKs para SHIZUKU que ponen tu Android al 100%*
-- 🌍 **[TechyNoob](https://youtu.be/PMiUF1b26yY)** – *Top 3 Shizuku Apps to Unlock Android's True Power!*
-- 🇲🇦 **[Mounir Tech](https://youtu.be/yiRi87Yieo8)** – *افضل 7 تطبيقات الجيل الجديد 2026 | تطبيقات شيزوكو*
-- 🇮🇳 **[Karan Arora](https://youtu.be/5eg2Y5cZ7bM)** – *🚀 Shizuku supported Apps? Grab here 🔥*
+### Install or update on Android
 
----
+1. Open [GitHub Releases](https://github.com/elhizazi1/ShizuCoreFetch/releases) and choose the APK attached to the published version you want. The release badge at the top tracks what GitHub has actually published.
+2. Install the APK. If you’re upgrading and the signatures match, install over the current version; there’s no need to uninstall first. If Android rejects the update, check the APK source and signing compatibility before removing the installed app.
+3. To manage compatible packages, install [Shizuku](https://shizuku.rikka.app/), [start its service](https://shizuku.rikka.app/guide/setup/), and grant Shizu CoreFetch permission when prompted.
 
-## ✨ Next-Generation Features
-
-<table>
-  <tr>
-    <td width="50%">
-      🎯 <b>Smart App Matching</b><br>
-      A deep device scanner intelligently maps all apps directly from the repo tree without extra API calls. Action buttons are always 100% accurate.
-    </td>
-    <td width="50%">
-      ⚡ <b>Persistent Background Engine</b><br>
-      Downloads and installations run on a standalone Foreground Service. Switch screens or minimize the app flawlessly.
-    </td>
-  </tr>
-  <tr>
-    <td>
-      🎨 <b>Modern Compose UI</b><br>
-      Rebuilt from the ground up with Jetpack Compose and Material Design 3 for fluid shimmer animations and seamless screen transitions.
-    </td>
-    <td>
-      🛡️ <b>Silent Operations</b><br>
-      Install, uninstall, and update apps directly at system level via Shizuku. Fully supports Root, Wireless Debugging, and Test-Only packages.
-    </td>
-  </tr>
-  <tr>
-    <td>
-      ☁️ <b>Zero-Quota Architecture</b><br>
-      Browse and download seamlessly without hitting GitHub API rate limits. The smart cloud engine handles high traffic effortlessly.
-    </td>
-    <td>
-      📦 <b>Local Storage Wallet</b><br>
-      Store downloaded APKs locally, share them via any app, or open them with external file viewers. Delete packages with a single tap.
-    </td>
-  </tr>
-</table>
-
----
-
-## 📱 A Stunning Experience
-
-<div align="center">
-  <img src="assets/screen/screen1.png" width="22%" style="border-radius: 10px; margin: 0 10px;">
-  <img src="assets/screen/screen2.png" width="22%" style="border-radius: 10px; margin: 0 10px;">
-  <img src="assets/screen/screen3.png" width="22%" style="border-radius: 10px; margin: 0 10px;">
-</div>
-
----
-
-## 🧠 Architecture & Stack
-
-Shizu CoreFetch uses the Shizuku Binder API to execute privileged commands directly on the Android package manager. The app itself runs without root, making it safe and compliant with modern Android security policies.
-
-```mermaid
-graph LR
-   A[User Action] --> B{Shizuku Service}
-   B -- Binder IPC --> C[System Server]
-   C --> D[Package Manager]
-   D --> E[Install/Uninstall/Update]
-```
+After updating, open the Store and pull down once if the catalog hasn’t refreshed. You can change the interface language in Settings.
 
 <details>
-<summary><b>🛠️ Click to view Technical Stack</b></summary>
-<br>
+<summary><strong>Optional: explain descriptions or changelogs with Gemini</strong></summary>
 
-- **Language:** Kotlin
-- **UI Architecture:** Jetpack Compose + Material Design 3 Components 
-- **Networking:** Retrofit 2 + OkHttp + Java HttpURLConnection
-- **Local Caching:** SharedPreferences Architecture (instant load cache)
-- **Concurrency:** Native Kotlin Threads + DownloadForegroundService
-- **Backend:** Google Apps Script + Google Sheets API (Smart package mapping)
+Add your own **Gemini API key** in the app’s Settings to use the explanation button for supported descriptions and changelogs. Requests go directly to Google and depend on the Gemini service and your key’s quota. The original text is still available without Gemini.
 
 </details>
 
----
+## Developer integration
 
-## 🚀 Get Started
+The Android client is built with **Kotlin**, **Jetpack Compose**, and **Material 3**. It uses the CoreFetch catalog for discovery and Shizuku for supported package-management actions.
 
-<details>
-<summary><b>📦 Installation Guide</b></summary>
-<br>
+If you maintain an app, add a valid `shizu_store.json` at the root of its GitHub repository to provide descriptions, translations, artwork, and developer information. The catalog may also use localized descriptions from Fastlane when available. Metadata improves a listing but does not by itself guarantee inclusion.
 
-1. **Download the latest APK** from the [Releases page](https://github.com/elhizazi1/ShizuCoreFetch/releases/latest).
-2. Install the APK on your Android device.
-3. Open **Shizuku** and start the service (Root or Wireless ADB).
-4. Launch **Shizu CoreFetch** and grant the Shizuku permission.
-5. You’re all set! Browse and manage your packages silently.
+**[Read the metadata guide](https://docshizu.siwane.xyz/)** · [Browse the public catalog](https://corefetch.siwane.xyz)
 
-</details>
-
-<details>
-<summary><b>🌍 Supported Languages</b></summary>
-<br>
-
-Available in 11 languages with automatic system language detection: العربية, English, Français, Español, Português, Русский, हिन्दी, 中文, 日本語, Türkçe, Čeština.
-
-</details>
-
----
-
-## 🤝 Community & Acknowledgments
-
-We welcome contributions! Read our Contribution Guidelines for details on coding conventions. 
-
-A massive thank you to our incredible open-source community! To everyone who has opened an issue, suggested a feature, or tested a release—thank you. (Individual credits for testing and feedback are always highlighted in our [Release Notes](https://github.com/elhizazi1/ShizuCoreFetch/releases)).
-
-* **Turkish (Türkçe):** Translated by [AhmetCanArslan](https://github.com/AhmetCanArslan)
-* **Czech (Čeština):** Translated by [Jakub K. (@kouzelnik3)](https://github.com/kouzelnik3)
-
----
-
-## 📜 Documentation & Developer Integration
-
-For complete documentation on every field, locale, and best practice, visit the official docs:  
-**🔗 [https://docshizu.siwane.xyz/](https://docshizu.siwane.xyz/)**
-
-You don't need to send anything or register. Just add a valid `shizu_store.json` file at the root of your repository!
-
----
+## Community & credits
 
 <div align="center">
-  <b>Jamal El Hizazi</b><br>
-  <a href="https://github.com/elhizazi1">GitHub</a> • <a href="mailto:jamal@elhizazi.me">Email</a> • <a href="https://siwane.xyz">Website</a>
-  <br><br>
-  <p>Made with ❤️ for the Android community</p>
+  <a href="https://youtu.be/mDQ8o4JlXjM"><img src="https://img.youtube.com/vi/mDQ8o4JlXjM/hqdefault.jpg" width="400" alt="HowToMen: Top 15 Best Shizuku Apps to Use in 2026"></a>
+  <p><strong>HowToMen</strong> · Top 15 Best Shizuku Apps to Use in 2026</p>
 </div>
+
+<details>
+<summary><strong>More community videos</strong></summary>
+
+- [El Androide Feliz](https://youtu.be/NjFIz_oBKEs) · 10 NUEVAS APKs para SHIZUKU que ponen tu Android al 100%
+- [TechyNoob](https://youtu.be/PMiUF1b26yY) · Top 3 Shizuku Apps to Unlock Android’s True Power!
+- [Mounir Tech](https://youtu.be/yiRi87Yieo8) · أفضل 7 تطبيقات الجيل الجديد 2026 | تطبيقات شيزوكو
+- [Karan Arora](https://youtu.be/5eg2Y5cZ7bM) · Shizuku supported Apps? Grab here
+
+</details>
+
+Thanks to everyone who tests releases, reports bugs, and translates the app. Special thanks to [AhmetCanArslan](https://github.com/AhmetCanArslan) for Turkish and [Jakub K. (@kouzelnik3)](https://github.com/kouzelnik3) for Czech. See [Contributors](contributors.html) for more.
+
+[Report a bug or suggest a feature](https://github.com/elhizazi1/ShizuCoreFetch/issues) · [Report a security issue privately](SECURITY.md) · [Join the Telegram community](https://t.me/shizucorefetch)
+
+---
+
+Maintained by **[Jamal El Hizazi](https://github.com/elhizazi1)** · [Website](https://siwane.xyz) · [Contact](mailto:jamal@elhizazi.me) · [GPLv3](LICENSE)

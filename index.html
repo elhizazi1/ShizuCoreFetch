@@ -1,195 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shizu CoreFetch - متجر التطبيقات المعتمد على Shizuku</title>
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="apple-touch-icon" href="assets/favicon.png">
-    <link rel="stylesheet" href="style.css">
-    <meta name="description" content="Shizu CoreFetch: منصة مركزية متقدمة لجلب وإدارة التطبيقات التي تتطلب صلاحيات النظام الأساسية. يدعم محرك Shizuku للتثبيت الصامت والتحديثات.">
-    <meta name="keywords" content="Shizu CoreFetch, Shizuku, Android, app store, APK manager, تطبيقات, متجر">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8266760443476569"
-     crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="اكتشف تطبيقات Shizuku في فهرس CoreFetch وتصفّح الإصدارات الرسمية لتطبيق أندرويد.">
+<title>فهرس تطبيقات Shizuku للأندرويد · Shizu CoreFetch</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<script src="script.js"></script>
+<link rel="stylesheet" href="style.css?v=250-grid">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8266760443476569" crossorigin="anonymous"></script>
 </head>
-<body>
-    <nav>
-        <a href="index.html" class="logo">
-            <svg width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2" />
-                <path d="M7 12h10M7 8h6M7 16h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-            Shizu CoreFetch
-        </a>
-        <div class="nav-controls">
-            <div class="nav-links">
-                <a href="index.html" class="active">الرئيسية</a>
-                <a href="#features">المميزات</a>
-                <a href="#wallet">المحفظة</a>
-                <a href="#engines">المحرك</a>
-                <a href="privacy.html">الخصوصية</a>
-                <a href="contact.html">تواصل معنا</a>
-            </div>
-            <button id="theme-toggle" class="theme-btn" aria-label="تبديل المظهر"></button>
-        </div>
-    </nav>
+<body data-title-en="Shizuku apps for Android">
+<a class="skip" href="#main"><span data-lang="ar">انتقل إلى المحتوى</span><span data-lang="en" lang="en">Skip to content</span></a>
+<header class="site-header">
+ <div class="wrap header-wrap">
+  <a class="brand" href="index.html"><img src="assets/icon.png" width="36" height="36" alt=""><bdi>Shizu CoreFetch</bdi></a>
+  <nav class="site-nav" aria-label="التنقّل الرئيسي" data-label-ar="التنقّل الرئيسي" data-label-en="Main navigation"><a href="index.html" aria-current="page"><span data-lang="ar">الرئيسية</span><span data-lang="en" lang="en">Home</span></a><a href="https://corefetch.siwane.xyz"><span data-lang="ar">الفهرس</span><span data-lang="en" lang="en">Catalog</span></a><a href="contributors.html"><span data-lang="ar">المساهمون</span><span data-lang="en" lang="en">Contributors</span></a><a href="contact.html"><span data-lang="ar">التواصل</span><span data-lang="en" lang="en">Contact</span></a></nav>
+  <div class="tools" hidden>
+   <button type="button" id="lang-switch" lang="en">English</button>
+   <button type="button" id="theme-switch" aria-label="تبديل المظهر" title="تبديل المظهر" data-label-ar="تبديل المظهر" data-label-en="Toggle color theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13.2A9.3 9.3 0 0 1 10.8 3 9 9 0 1 0 21 13.2Z"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="main" class="wrap">
 
-    <div class="container">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-text reveal">
-                <div class="hero-tag">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        <path d="M9 12l2 2 4-4" />
-                    </svg>
-                    يعتمد على محرك Shizuku
-                </div>
-                <h1 class="hero-title">منصة مركزية لجلب وإدارة التطبيقات المتقدمة</h1>
-                <p class="hero-desc">
-                    Shizu CoreFetch هو متجر تطبيقات مفتوح المصدر يستخدم صلاحيات Shizuku لتثبيت التطبيقات وإدارتها بصمت. استمتع بتحميل التحديثات، إدارة الحزم المحلية، ومشاركة التطبيقات بكل سهولة وأمان.
-                </p>
-                <div class="btn-group">
-                    <a href="https://github.com/elhizazi1/ShizuCoreFetch/releases/latest" target="_blank" class="btn btn-primary">
-                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17" />
-                        </svg>
-                        تنزيل الإصدار الجديد
-                    </a>
-                    <a href="#features" class="btn btn-outline">استكشف المميزات</a>
-                </div>
-            </div>
-            <div class="hero-visual reveal delay-1">
-                <div class="app-screenshot-slider">
-                    <img src="assets/screen/screen1.png" alt="واجهة المتجر الرئيسية" class="slide active">
-                    <img src="assets/screen/screen2.png" alt="واجهة التحديثات" class="slide">
-                    <img src="assets/screen/screen3.png" alt="المحفظة المحلية" class="slide">
-                    <img src="assets/screen/screen4.png" alt="إدارة الحزم" class="slide">
-                    <img src="assets/screen/screen5.png" alt="واجهة التحديثات" class="slide">
-                    <img src="assets/screen/screen6.png" alt="المحفظة المحلية" class="slide">
-                    <img src="assets/screen/screen7.png" alt="إدارة الحزم" class="slide">
-                </div>
-            </div>
-        </section>
+<section class="hero">
+ <div class="hero-content">
+ <div class="release-label"><span aria-hidden="true" class="dot"></span><bdi>2.5.0</bdi><span class="release-sep"></span><span data-lang="ar">تطبيق أندرويد</span><span data-lang="en" lang="en">Android app</span></div>
+ <h1><span data-lang="ar">تطبيقات Shizuku <em>في مكان واحد.</em></span><span data-lang="en" lang="en">Shizuku apps <em>in one place.</em></span></h1>
+ <p class="lead"><span data-lang="ar">اكتشف تطبيقات Shizuku، وراجع مصادرها، وأدر ملفات APK على جهازك. تصفّح الفهرس مباشرة من متصفحك دون تثبيت التطبيق.</span><span data-lang="en" lang="en">Find Shizuku apps, check their sources, and manage APKs on your device. Browse the catalog in your browser without installing the app.</span></p>
+ <div class="actions"><a href="https://corefetch.siwane.xyz" class="button primary"><span data-lang="ar">تصفّح فهرس CoreFetch</span><span data-lang="en" lang="en">Browse CoreFetch catalog</span></a><a href="https://github.com/elhizazi1/ShizuCoreFetch/releases" class="button"><span data-lang="ar">إصدارات GitHub</span><span data-lang="en" lang="en">GitHub releases</span></a></div>
+ <p class="hero-note"><span data-lang="ar">ملفات APK وملاحظات كل إصدار تُنشر على GitHub.</span><span data-lang="en" lang="en">APK files and notes are published on GitHub Releases.</span></p>
+ </div>
+ <figure class="preview"><div class="preview-top"><span class="dot"></span><bdi>Shizu CoreFetch</bdi></div><img src="assets/screen/screen3.png" width="1161" height="2491" fetchpriority="high" decoding="async" alt="لقطة من واجهة Shizu CoreFetch" data-alt-ar="لقطة من واجهة Shizu CoreFetch" data-alt-en="Screenshot of the Shizu CoreFetch interface"></figure>
+</section>
+<section class="section" id="features">
+ <header class="section-head"><p class="eyebrow"><span data-lang="ar">المزايا</span><span data-lang="en" lang="en">Features</span></p><h2><span data-lang="ar">من اكتشاف التطبيق إلى إدارة ملفاته</span><span data-lang="en" lang="en">From discovery to package management</span></h2></header>
+ <div class="cards"><article class="card"><span class="card-step" aria-hidden="true">01</span><h3><span data-lang="ar">فهرس تطبيقات Shizuku</span><span data-lang="en" lang="en">Shizuku app catalog</span></h3><p><span data-lang="ar">ابحث في الفهرس واطّلع على مصادر التطبيقات ووصفها قبل تنزيل ملفاتها.</span><span data-lang="en" lang="en">Search the catalog and review app details and sources before downloading.</span></p></article><article class="card"><span class="card-step" aria-hidden="true">02</span><h3><span data-lang="ar">إدارة الحزم على جهازك</span><span data-lang="en" lang="en">On-device package management</span></h3><p><span data-lang="ar">ثبّت الحزم المتوافقة وحدّثها باستخدام Shizuku عند تشغيل خدمته ومنح الإذن. قد يطلب أندرويد تأكيد بعض العمليات.</span><span data-lang="en" lang="en">Install and update compatible packages with Shizuku after starting its service and granting permission. Android may ask you to confirm some operations.</span></p></article><article class="card"><span class="card-step" aria-hidden="true">03</span><h3><span data-lang="ar">مكتبة ملفات APK</span><span data-lang="en" lang="en">APK library</span></h3><p><span data-lang="ar">احتفظ بملفات APK في المكتبة المحلية لفتحها أو مشاركتها أو حذفها.</span><span data-lang="en" lang="en">Keep APK files in your local library to open, share, or delete them.</span></p></article></div>
+</section>
+<section class="section" id="engines">
+ <div class="split"><div><p class="eyebrow"><span data-lang="ar">البدء</span><span data-lang="en" lang="en">Getting started</span></p><h2><span data-lang="ar">استخدم الفهرس بالطريقة التي تناسبك</span><span data-lang="en" lang="en">Choose how you browse</span></h2></div>
+ <div class="steps"><p><span data-lang="ar"><strong>عبر الويب:</strong> افتح فهرس CoreFetch لتصفّح التطبيقات ومراجعة بياناتها.</span><span data-lang="en" lang="en"><strong>On the web:</strong> Open the CoreFetch catalog to browse apps and view their details.</span></p>
+ <p><span data-lang="ar"><strong>على أندرويد:</strong> افتح إصدارات GitHub، واختر ملف APK المرفق بإصدار متاح. لاستخدام ميزات إدارة النظام، شغّل خدمة Shizuku وامنح التطبيق الإذن عند الطلب.</span><span data-lang="en" lang="en"><strong>On Android:</strong> Open GitHub Releases and choose the APK attached to an available release. To use system-level management features, start Shizuku and grant the requested permission.</span></p></div></div>
+</section>
+<section class="section" id="developer">
+ <div class="split developer"><div><p class="eyebrow"><span data-lang="ar">للمطوّرين</span><span data-lang="en" lang="en">For developers</span></p><h2><span data-lang="ar">اعرض بيانات تطبيقك بوضوح</span><span data-lang="en" lang="en">Showcase your app with accurate metadata</span></h2></div>
+ <div><p><span data-lang="ar">يمكنك إضافة ملف <code>shizu_store.json</code> إلى جذر مستودعك لتوفير وصف مترجم وبيانات المطوّر وغيرها من تفاصيل العرض التي يدعمها الفهرس.</span><span data-lang="en" lang="en">Add a <code>shizu_store.json</code> file at the root of your repository to provide localized descriptions, developer information, and other listing details supported by the catalog.</span></p><div class="actions"><a href="https://docshizu.siwane.xyz/" class="button"><span data-lang="ar">دليل إعداد الملف</span><span data-lang="en" lang="en">Metadata guide</span></a><a href="https://github.com/elhizazi1/ShizuCoreFetch" class="button"><span data-lang="ar">الشيفرة المصدرية</span><span data-lang="en" lang="en">Source code</span></a></div></div></div>
+</section>
 
-        <!-- Features Section -->
-        <section id="features" class="section-padding">
-            <div class="section-header reveal">
-                <h2 class="section-title">أدوات إدارة التطبيقات المتكاملة</h2>
-                <p class="section-desc">مجموعة من الوظائف المصممة لتسهيل تثبيت، تحديث، وإدارة تطبيقاتك التي تتطلب صلاحيات النظام.</p>
-            </div>
-            <div class="grid-cards">
-                <div class="feature-card reveal delay-1">
-                    <div class="f-icon" style="background: var(--primary-light); color: var(--primary);">
-                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="7 10 12 15 17 10" />
-                            <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
-                    </div>
-                    <h3 class="f-title">تثبيت صامت ومباشر</h3>
-                    <p class="f-desc">قم بتثبيت التطبيقات بصمت باستخدام صلاحية Shizuku دون الحاجة لتدخل يدوي. يدعم تنسيق APK وجميع إصدارات الأندرويد الحديثة.</p>
-                </div>
-                <div class="feature-card reveal delay-2">
-                    <div class="f-icon" style="background: var(--primary-light); color: var(--primary);">
-                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="23 4 23 10 17 10" />
-                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
-                        </svg>
-                    </div>
-                    <h3 class="f-title">تحديثات ذكية</h3>
-                    <p class="f-desc">اكتشاف التحديثات تلقائياً من المستودع المركزي وتنبيهك فور توفر إصدارات جديدة لتطبيقاتك المثبتة.</p>
-                </div>
-                <div class="feature-card reveal delay-3">
-                    <div class="f-icon" style="background: var(--primary-light); color: var(--primary);">
-                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                            <line x1="8" y1="21" x2="16" y2="21" />
-                            <line x1="12" y1="17" x2="12" y2="21" />
-                        </svg>
-                    </div>
-                    <h3 class="f-title">محفظة تخزين محلية</h3>
-                    <p class="f-desc">احفظ حزم التطبيقات محلياً، قم بمشاركتها، أو افتحها باستخدام أدوات خارجية. كل ذلك من خلال مدير ملفات بسيط وآمن.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Wallet Highlight Section -->
-        <section id="wallet" class="section-padding">
-            <div class="section-header reveal">
-                <h2 class="section-title">محفظة التخزين المحلي</h2>
-                <p class="section-desc">أدر حزم APK المحفوظة لديك بسهولة. احذفها لتوفير المساحة، شاركها مع الأصدقاء، أو افتحها في تطبيقات خارجية.</p>
-            </div>
-            <div class="grid-cards">
-                <div class="feature-card reveal delay-1">
-                    <div class="f-icon" style="background: var(--status-error-bg); color: var(--status-error);">
-                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="3 6 5 6 21 6" />
-                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                        </svg>
-                    </div>
-                    <h3 class="f-title">إدارة متقدمة للملفات</h3>
-                    <p class="f-desc">احذف الحزم نهائياً لتحرير مساحة التخزين. العملية آمنة وتتطلب تأكيداً صريحاً من المستخدم.</p>
-                </div>
-                <div class="feature-card reveal delay-2">
-                    <div class="f-icon" style="background: var(--status-info-bg); color: var(--status-info);">
-                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="18" cy="5" r="3" />
-                            <circle cx="6" cy="12" r="3" />
-                            <circle cx="18" cy="19" r="3" />
-                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-                        </svg>
-                    </div>
-                    <h3 class="f-title">مشاركة التطبيقات</h3>
-                    <p class="f-desc">شارك أي حزمة تطبيق مباشرة من المحفظة عبر البلوتوث، الواي فاي، أو أي تطبيق مشاركة على جهازك.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Engine Section -->
-        <section id="engines" class="section-padding">
-            <div class="section-header reveal">
-                <h2 class="section-title">المحرك الأساسي: Shizuku</h2>
-                <p class="section-desc">يستخدم CoreFetch بروتوكولات Shizuku المتقدمة لتوفير تجربة سلسة وآمنة في إدارة التطبيقات دون الحاجة إلى صلاحيات Root.</p>
-            </div>
-            <div class="grid-cards" style="max-width: 700px; margin: 0 auto;">
-                <div class="feature-card reveal delay-1" style="text-align: center;">
-                    <div class="f-icon" style="background: var(--primary-light); color: var(--primary); margin: 0 auto 24px;">
-                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M13 10V3L4 14h7v7l9-11h-7z" />
-                        </svg>
-                    </div>
-                    <h3 class="f-title">صلاحيات Shizuku</h3>
-                    <p class="f-desc">يمنح التطبيق صلاحيات على مستوى النظام لتثبيت وإدارة الحزم بصمت، مع حماية كاملة من إيقاف النظام للعمليات في الخلفية.</p>
-                    <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                        <span style="background: var(--primary-light); color: var(--primary); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 700;">تثبيت صامت</span>
-                        <span style="background: var(--primary-light); color: var(--primary); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 700;">إلغاء تثبيت</span>
-                        <span style="background: var(--primary-light); color: var(--primary); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 700;">تحديثات</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <footer>
-        <div class="container">
-            <div class="footer-brand">
-                <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2" />
-                    <path d="M7 12h10M7 8h6M7 16h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-                Shizu CoreFetch
-            </div>
-            <div class="footer-content">تم التطوير بواسطة Jamal El Hizazi | جميع الحقوق محفوظة &copy; 2026</div>
-            <div class="footer-links">
-                <a href="privacy.html">الخصوصية</a>
-                <a href="terms.html">الشروط</a>
-                <a href="contact.html">تواصل معنا</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+</main>
+<footer class="site-footer"><div class="wrap footer-wrap"><p><bdi>Shizu CoreFetch</bdi><span class="separator" aria-hidden="true">·</span><span data-lang="ar">مشروع مفتوح المصدر لأندرويد</span><span data-lang="en" lang="en">Open-source project for Android</span></p><nav aria-label="روابط الموقع" data-label-ar="روابط الموقع" data-label-en="Site links"><a href="privacy.html"><span data-lang="ar">الخصوصية</span><span data-lang="en" lang="en">Privacy</span></a><a href="terms.html"><span data-lang="ar">الشروط</span><span data-lang="en" lang="en">Terms</span></a><a href="contributors.html"><span data-lang="ar">المساهمون</span><span data-lang="en" lang="en">Contributors</span></a><a href="contact.html"><span data-lang="ar">التواصل</span><span data-lang="en" lang="en">Contact</span></a></nav></div></footer>
 </body>
 </html>

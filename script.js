@@ -1,1 +1,61 @@
-document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("theme-toggle"),t=document.documentElement,n=localStorage.getItem("theme")||"dark";function o(t){e&&(e.innerHTML="light"===t?'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>':'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>')}t.setAttribute("data-theme",n),o(n),e&&e.addEventListener("click",()=>{const e="dark"===t.getAttribute("data-theme")?"light":"dark";t.setAttribute("data-theme",e),localStorage.setItem("theme",e),o(e)});const r=new IntersectionObserver((e,t)=>{e.forEach(e=>{e.isIntersecting&&(e.target.classList.add("active"),t.unobserve(e.target))})},{root:null,rootMargin:"0px",threshold:.15});document.querySelectorAll(".reveal").forEach(e=>r.observe(e));const i=document.querySelectorAll(".slide");if(i.length>0){let e=0;setInterval(()=>{i[e].classList.remove("active"),e=(e+1)%i.length,i[e].classList.add("active")},3500)}});
+'use strict';
+(() => {
+  const root = document.documentElement;
+  const read = key => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  const store = (key, value) => {
+    try { localStorage.setItem(key, value); } catch {}
+  };
+  let lang = read('cf-site-lang') === 'en' ? 'en' : 'ar';
+  const savedTheme = read('theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+  const markLanguage = () => {
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  };
+  markLanguage();
+  document.addEventListener('DOMContentLoaded', () => {
+    const langButton = document.getElementById('lang-switch');
+    const themeButton = document.getElementById('theme-switch');
+    const tools = document.querySelector('.tools');
+    const arabicTitle = document.title;
+    const englishTitle = document.body.dataset.titleEn + ' · Shizu CoreFetch';
+    const syncTheme = () => {
+      const dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme:dark)').matches;
+      themeButton.setAttribute('aria-pressed', String(dark));
+      return dark;
+    };
+    function applyLanguage() {
+      markLanguage();
+      document.querySelectorAll('[data-label-ar]').forEach(node => {
+        const label = lang === 'ar' ? node.dataset.labelAr : node.dataset.labelEn;
+        node.setAttribute('aria-label', label);
+        if (node.hasAttribute('title')) node.title = label;
+      });
+      document.querySelectorAll('[data-alt-ar]').forEach(node => {
+        node.alt = lang === 'ar' ? node.dataset.altAr : node.dataset.altEn;
+      });
+      langButton.lang = lang === 'ar' ? 'en' : 'ar';
+      langButton.textContent = lang === 'ar' ? 'English' : 'العربية';
+      document.title = lang === 'ar' ? arabicTitle : englishTitle;
+    }
+    applyLanguage();
+    syncTheme();
+    tools.hidden = false;
+    langButton.addEventListener('click', () => {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      store('cf-site-lang', lang);
+      applyLanguage();
+    });
+    themeButton.addEventListener('click', () => {
+      const next = syncTheme() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      store('theme', next);
+      syncTheme();
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+  });
+})();
