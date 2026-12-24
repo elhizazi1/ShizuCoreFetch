@@ -1,8 +1,28 @@
 {
   "announcements": [
     {
-      "id": 6,
+      "id": 7,
       "visible": true,
+      "type": "info",
+      "is_compact": false,
+      "is_outlined": true,
+      "en": "ShizuCoreFetch 2.5.3 is here, with VirusTotal results on every scanned app. The result is guidance only, not a final verdict: whether to download and install an app is always your choice.",
+      "ar": "يتوفر الآن ShizuCoreFetch 2.5.3 مع نتائج VirusTotal لكل تطبيق تم فحصه. النتيجة للاسترشاد فقط وليست حكماً نهائياً، والقرار لك دائماً في تنزيل التطبيق وتثبيته أو عدمه.",
+      "fr": "ShizuCoreFetch 2.5.3 est disponible, avec les résultats VirusTotal de chaque application analysée. Ce résultat est indicatif et non un verdict final : c'est toujours à vous de décider de télécharger et d'installer une application.",
+      "es": "Ya está disponible ShizuCoreFetch 2.5.3, con los resultados de VirusTotal de cada app analizada. El resultado es solo orientativo, no un veredicto final: descargar e instalar una app es siempre decisión tuya.",
+      "pt": "O ShizuCoreFetch 2.5.3 já está disponível, com os resultados do VirusTotal de cada app analisado. O resultado é apenas uma orientação, não um veredicto final: baixar e instalar um app é sempre uma decisão sua.",
+      "tr": "ShizuCoreFetch 2.5.3 yayımlandı; taranan her uygulama için VirusTotal sonuçları artık görünüyor. Sonuç yalnızca yol göstericidir, nihai bir karar değildir: bir uygulamayı indirip yüklemek her zaman sizin kararınızdır.",
+      "cs": "ShizuCoreFetch 2.5.3 je k dispozici, s výsledky VirusTotal u každé zkontrolované aplikace. Výsledek je pouze orientační, nikoli konečný verdikt: o stažení a instalaci aplikace vždy rozhodujete vy.",
+      "ja": "ShizuCoreFetch 2.5.3 を公開しました。スキャン済みの各アプリに VirusTotal の結果が表示されます。結果はあくまで目安であり最終判断ではありません。ダウンロードやインストールをするかどうかは常にあなたが決められます。",
+      "hi": "ShizuCoreFetch 2.5.3 उपलब्ध है, अब हर स्कैन किए गए ऐप के लिए VirusTotal के नतीजे दिखते हैं। यह नतीजा केवल मार्गदर्शन के लिए है, अंतिम फ़ैसला नहीं: ऐप डाउनलोड और इंस्टॉल करना है या नहीं, यह हमेशा आपका निर्णय है।",
+      "ru": "Вышел ShizuCoreFetch 2.5.3: теперь у каждого проверенного приложения есть результат VirusTotal. Он носит лишь ориентировочный характер и не является окончательным вердиктом: скачивать и устанавливать приложение или нет, всегда решаете вы.",
+      "zh": "ShizuCoreFetch 2.5.3 已发布，每个已扫描的应用现在都会显示 VirusTotal 结果。该结果仅供参考，并非最终结论：是否下载和安装应用，始终由您自己决定。",
+      "de": "ShizuCoreFetch 2.5.3 ist verfügbar, mit VirusTotal-Ergebnissen für jede geprüfte App. Das Ergebnis dient nur der Orientierung und ist kein endgültiges Urteil: Ob Sie eine App herunterladen und installieren, entscheiden immer Sie.",
+      "it": "ShizuCoreFetch 2.5.3 è disponibile, con i risultati di VirusTotal per ogni app analizzata. Il risultato è solo indicativo, non un verdetto definitivo: scaricare e installare un'app è sempre una tua scelta."
+    },
+    {
+      "id": 6,
+      "visible": false,
       "type": "info",
       "is_compact": false,
       "is_outlined": true,
