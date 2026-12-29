@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_ignore_menu">تجاهل التحديثات</string>
+    <string name="update_ignore_version">تجاهل هذا الإصدار</string>
+    <string name="update_ignore_all">تجاهل جميع التحديثات</string>
+    <string name="update_resume">استئناف التحديثات</string>
+    <string name="update_ignored_section">التحديثات المتجاهلة</string>
+    <string name="update_ignored_version">تم تجاهل الإصدار %1$s</string>
+    <string name="update_ignored_all">تم تجاهل جميع التحديثات</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_ignore_menu">Игнорировать обновления</string>
+    <string name="update_ignore_version">Игнорировать эту версию</string>
+    <string name="update_ignore_all">Игнорировать все обновления</string>
+    <string name="update_resume">Возобновить обновления</string>
+    <string name="update_ignored_section">Игнорируемые обновления</string>
+    <string name="update_ignored_version">Версия %1$s игнорируется</string>
+    <string name="update_ignored_all">Все обновления игнорируются</string>
+</resources>

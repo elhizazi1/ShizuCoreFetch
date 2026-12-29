@@ -25,6 +25,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -57,6 +58,7 @@ fun LibraryScreen(
     }
 
     val updateApps by mainViewModel.libraryUpdates.collectAsState()
+    val ignoredUpdates by mainViewModel.ignoredUpdates.collectAsState()
     val settledStates by mainViewModel.settledInstallStates.collectAsState()
 
     val installedApps = remember(allApps, settledStates, updateApps) {
@@ -133,7 +135,37 @@ fun LibraryScreen(
                 SectionTitle(title = stringResource(id = R.string.lib_updates_title))
             }
             items(updateApps) { app ->
-                AppListItem(app = app, mainViewModel = mainViewModel, onClick = { onAppClick(app) })
+                Column {
+                    AppListItem(app = app, mainViewModel = mainViewModel, onClick = { onAppClick(app) })
+                    UpdateIgnoreMenu(app, mainViewModel, Modifier.padding(horizontal = 8.dp))
+                }
+            }
+        }
+
+        if (ignoredUpdates.isNotEmpty()) {
+            item { SectionTitle(title = stringResource(R.string.update_ignored_section)) }
+            items(ignoredUpdates.values.sortedBy { it.packageName }, key = { "ignored:${it.packageName}" }) { rule ->
+                val title = allApps.firstOrNull { mainViewModel.libraryPackageOf(it) == rule.packageName }?.name
+                    ?: rule.packageName
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Text(IgnoredUpdateDescription(rule), style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        TextButton(onClick = { mainViewModel.resumeUpdates(rule.packageName) }) {
+                            Text(stringResource(R.string.update_resume))
+                        }
+                    }
+                }
             }
         }
 

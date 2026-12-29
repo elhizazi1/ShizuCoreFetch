@@ -22,7 +22,7 @@ Shizu CoreFetch uses the shared **CoreFetch catalog** to help users discover Shi
 | **Store** | Explore recent releases, search and filter by category or source, and switch between horizontal shelves, a grid, and a list. Sort by GitHub stars or downloads where those counts are available. |
 | **App details** | Share a listing by link. Check available APK variants, release history, Android compatibility, and declared permissions when the catalog has that information. Read public reviews without signing in. |
 | **Shizuku** | Install or update compatible packages after starting Shizuku and granting permission. Some operations may still require Android confirmation. |
-| **Library** | Compare catalog versions with installed packages, find available updates, and open, share, or delete APK files you saved. |
+| **Library** | Compare catalog versions with installed packages, manage available or ignored updates, and open, share, or delete saved APKs. |
 
 ## Screenshots
 

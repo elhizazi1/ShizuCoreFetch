@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_ignore_menu">Ignorovat aktualizace</string>
+    <string name="update_ignore_version">Ignorovat tuto verzi</string>
+    <string name="update_ignore_all">Ignorovat všechny aktualizace</string>
+    <string name="update_resume">Obnovit aktualizace</string>
+    <string name="update_ignored_section">Ignorované aktualizace</string>
+    <string name="update_ignored_version">Verze %1$s je ignorována</string>
+    <string name="update_ignored_all">Všechny aktualizace jsou ignorovány</string>
+</resources>

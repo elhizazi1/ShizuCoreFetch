@@ -397,6 +397,8 @@ fun AppDetailsScreen(
     // ما كيوقفش العملية الجارية — كتكمل فالخلفية بالضبط كيفما Google Play.
     val installStatesMap by (mainViewModel?.installStates?.collectAsState() ?: remember { mutableStateOf(emptyMap<String, InstallUiState>()) })
     val installUiState = installStatesMap[app.appId] ?: InstallUiState.Install
+    val actualInstallStates by (mainViewModel?.settledInstallStates?.collectAsState() ?: remember { mutableStateOf(emptyMap<String, InstallUiState>()) })
+    val actualInstallState = actualInstallStates[app.appId] ?: installUiState
     var actionError by remember(app.appId) { mutableStateOf<String?>(null) }
     var savedApk by remember(app.appId) { mutableStateOf(false) }
     var commentText by remember { mutableStateOf("") }
@@ -1039,6 +1041,13 @@ fun AppDetailsScreen(
                                 modifier = Modifier.size(20.dp)
                             )
                         }
+                    }
+
+                    if (mainViewModel != null &&
+                        (actualInstallState == InstallUiState.Update || actualInstallState == InstallUiState.Open) &&
+                        installUiState !is InstallUiState.Downloading && installUiState !is InstallUiState.Installing) {
+                        UpdateIgnoreMenu(app, mainViewModel, Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+                            allowVersion = actualInstallState == InstallUiState.Update)
                     }
 
                     if (installUiState is InstallUiState.Open && canGetApk && (downloadOnly || playAction) &&
@@ -1701,7 +1710,7 @@ fun AppDetailsScreen(
                                     modifier = Modifier.padding(top = 2.dp)
                                 )
                             } else if (liveReleaseOverride != null) {
-                                val upToDate = installUiState !is InstallUiState.Update && installUiState !is InstallUiState.Install
+                                val upToDate = actualInstallState !is InstallUiState.Update && actualInstallState !is InstallUiState.Install
                                 Text(
                                     text = if (upToDate) {
                                         stringResource(id = R.string.check_live_update_up_to_date)

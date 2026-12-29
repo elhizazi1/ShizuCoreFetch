@@ -19,7 +19,4 @@ New release certificate SHA-256 fingerprint:
 - **Reproducible build information:** app details can show available reproducibility declarations with their source and proof link. A developer declaration is not verification by CoreFetch.
 - **Project website:** the app information, developer documentation, JSON Builder and links to the catalog, scanner and community suggestions are maintained in one repository.
 - **Metadata guide:** the JSON Builder supports reproducible-build declarations and validates the generated JSON against the published schema.
-
-## Planned
-
-- [Issue #45: Ignore app or version updates](https://github.com/elhizazi1/ShizuCoreFetch/issues/45) is planned, but not implemented in this source version.
+- **Update preferences ([#45](https://github.com/elhizazi1/ShizuCoreFetch/issues/45)):** ignore a specific version or all updates for an app. Ignored updates are excluded from update prompts, the Library badge and automatic updates. Manage or resume them from the Library.

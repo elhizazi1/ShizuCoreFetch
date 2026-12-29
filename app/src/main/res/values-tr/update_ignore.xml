@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_ignore_menu">Güncellemeleri yoksay</string>
+    <string name="update_ignore_version">Bu sürümü yoksay</string>
+    <string name="update_ignore_all">Tüm güncellemeleri yoksay</string>
+    <string name="update_resume">Güncellemeleri yeniden etkinleştir</string>
+    <string name="update_ignored_section">Yoksayılan güncellemeler</string>
+    <string name="update_ignored_version">%1$s sürümü yoksayılıyor</string>
+    <string name="update_ignored_all">Tüm güncellemeler yoksayılıyor</string>
+</resources>

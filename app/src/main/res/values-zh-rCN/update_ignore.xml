@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_ignore_menu">忽略更新</string>
+    <string name="update_ignore_version">忽略此版本</string>
+    <string name="update_ignore_all">忽略所有更新</string>
+    <string name="update_resume">恢复更新</string>
+    <string name="update_ignored_section">已忽略的更新</string>
+    <string name="update_ignored_version">已忽略版本 %1$s</string>
+    <string name="update_ignored_all">已忽略所有更新</string>
+</resources>

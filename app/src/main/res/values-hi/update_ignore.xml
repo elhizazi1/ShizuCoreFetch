@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_ignore_menu">अपडेट अनदेखा करें</string>
+    <string name="update_ignore_version">इस संस्करण को अनदेखा करें</string>
+    <string name="update_ignore_all">सभी अपडेट अनदेखा करें</string>
+    <string name="update_resume">अपडेट फिर से शुरू करें</string>
+    <string name="update_ignored_section">अनदेखा किए गए अपडेट</string>
+    <string name="update_ignored_version">संस्करण %1$s अनदेखा किया गया</string>
+    <string name="update_ignored_all">सभी अपडेट अनदेखा किए गए</string>
+</resources>

@@ -55,6 +55,8 @@ import xyz.siwane.shizucorefetch.data.InstalledAppInfo
 import xyz.siwane.shizucorefetch.data.InstalledAppsScanner
 import xyz.siwane.shizucorefetch.data.LiveReleaseCheck
 import xyz.siwane.shizucorefetch.data.LibraryUpdatePolicy
+import xyz.siwane.shizucorefetch.data.IgnoredUpdateRule
+import xyz.siwane.shizucorefetch.data.UpdateIgnorePolicy
 import xyz.siwane.shizucorefetch.data.NetworkStatusMonitor
 import xyz.siwane.shizucorefetch.data.AppRatingSummary
 import xyz.siwane.shizucorefetch.data.BanInfo
@@ -86,6 +88,38 @@ sealed class AuthUiState {
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val prefs = application.getSharedPreferences("ShizuSettings", Context.MODE_PRIVATE)
+    private val _ignoredUpdates = MutableStateFlow(
+        UpdateIgnorePolicy.decode(prefs.getStringSet("ignored_updates", emptySet()).orEmpty())
+    )
+    val ignoredUpdates: StateFlow<Map<String, IgnoredUpdateRule>> = _ignoredUpdates.asStateFlow()
+
+    fun updateIgnoreRule(app: DummyApp, allVersions: Boolean): IgnoredUpdateRule? {
+        val choice = selectEdition(app)?.choice
+        return UpdateIgnorePolicy.rule(
+            choice?.packageName?.takeIf(String::isNotBlank) ?: app.packageName,
+            choice?.versionCode ?: 0L, choice?.versionName.orEmpty(),
+            choice?.versionTag.orEmpty(), allVersions
+        )
+    }
+
+    fun ignoreUpdate(rule: IgnoredUpdateRule) {
+        val next = _ignoredUpdates.value + (rule.packageName to rule)
+        prefs.edit().putStringSet("ignored_updates", UpdateIgnorePolicy.encode(next)).apply()
+        _ignoredUpdates.value = next
+    }
+
+    fun resumeUpdates(packageName: String) {
+        val next = _ignoredUpdates.value - packageName
+        prefs.edit().putStringSet("ignored_updates", UpdateIgnorePolicy.encode(next)).apply()
+        _ignoredUpdates.value = next
+    }
+
+    private fun isUpdateIgnored(app: DummyApp, choice: CatalogReleaseChoice?,
+                                rules: Map<String, IgnoredUpdateRule> = _ignoredUpdates.value): Boolean =
+        UpdateIgnorePolicy.matches(rules,
+            choice?.packageName?.takeIf(String::isNotBlank) ?: app.packageName,
+            choice?.versionCode ?: 0L, choice?.versionName.orEmpty(), choice?.versionTag.orEmpty())
+
     private val tokenStore = TokenStore(application)
     private val api = NetworkModule.githubApi
 
@@ -693,12 +727,30 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         result
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
+    // Keep the actual install state separate from update prompts. A skipped release
+    // is still installed, but no longer prompts for an update in any catalog card.
+    private val promptedInstallStates = combine(
+        restingInstallStates, _allStoreApps, _installedByPackage, ignoredUpdates
+    ) { resting, apps, installed, rules ->
+        if (rules.isEmpty()) resting
+        else {
+            val result = resting.toMutableMap()
+            for (app in apps) {
+                val state = resting[app.appId] ?: continue
+                if (state == InstallUiState.Update && isUpdateIgnored(app, selectEdition(app, installed)?.choice, rules)) {
+                    result[app.appId] = UpdateIgnorePolicy.visibleState(state, true)
+                }
+            }
+            result
+        }
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
+
     // "الحالة الظاهرة": دمج خفيف وسريع فوق الحالة المستقرة — العمليات الجارية
     // (تحميل/تثبيت) كتعلو فوق النتيجة المحسوبة بلا إعادة حساب المطابقة لكل
     // الـ121 تطبيق فكل مرة. الحالة الشائعة (ماكاينش تحميل جاري) كترجع resting
     // مباشرة بلا أي نسخ إضافي.
     val installStates: StateFlow<Map<String, InstallUiState>> = combine(
-        restingInstallStates, DownloadInstallManager.operations
+        promptedInstallStates, DownloadInstallManager.operations
     ) { resting, activeOps ->
         if (activeOps.isEmpty()) {
             resting
@@ -710,10 +762,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
 
     val libraryUpdates: StateFlow<List<DummyApp>> = combine(
-        _allStoreApps, installStates, bannedAppIds
-    ) { apps, states, hiddenIds ->
+        _allStoreApps, installStates, bannedAppIds, ignoredUpdates
+    ) { apps, states, hiddenIds, rules ->
         val installed = _installedByPackage.value
-        LibraryUpdatePolicy.uniqueAvailable(apps, states, hiddenIds, id = DummyApp::appId) { app ->
+        val visibleApps = if (rules.isEmpty()) apps
+            else apps.filterNot { isUpdateIgnored(it, selectEdition(it, installed)?.choice, rules) }
+        LibraryUpdatePolicy.uniqueAvailable(visibleApps, states, hiddenIds, id = DummyApp::appId) { app ->
             selectEdition(app, installed)?.choice?.packageName?.takeIf(String::isNotBlank) ?: app.packageName
         }
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
@@ -742,6 +796,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     if (app.appId in bannedAppIds.value) continue
                     val selection = selectEdition(app, installedPackages) ?: continue
                     val choice = selection.choice
+                    if (isUpdateIgnored(app, choice)) continue
                     val installed = installedPackages[choice.packageName] ?: continue
                     val knownSource = installed.catalogSource.isNotBlank() && installed.catalogSource == choice.source &&
                         choice.source in setOf("github", "fdroid", "izzy", "gitlab")
@@ -762,7 +817,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         current != null && current.network == connection.network &&
                             autoUpdateForeground.value && isShizukuGranted.value && isShizukuRunning.value &&
                             autoUpdateMode.value.permits(current.wifi, current.mobile) &&
-                            app.appId !in bannedAppIds.value
+                            app.appId !in bannedAppIds.value && !isUpdateIgnored(app, choice)
                     }
                     if (!permitted() || DownloadInstallManager.operations.value.isNotEmpty()) break
                     attempted.add(attempt)

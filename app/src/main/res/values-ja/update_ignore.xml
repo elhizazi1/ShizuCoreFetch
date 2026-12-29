@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_ignore_menu">アップデートを無視</string>
+    <string name="update_ignore_version">このバージョンを無視</string>
+    <string name="update_ignore_all">すべてのアップデートを無視</string>
+    <string name="update_resume">アップデートを再開</string>
+    <string name="update_ignored_section">無視したアップデート</string>
+    <string name="update_ignored_version">バージョン %1$s を無視中</string>
+    <string name="update_ignored_all">すべてのアップデートを無視中</string>
+</resources>
