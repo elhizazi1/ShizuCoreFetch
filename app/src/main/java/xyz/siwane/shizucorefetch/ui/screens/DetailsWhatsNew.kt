@@ -1,6 +1,8 @@
 package xyz.siwane.shizucorefetch.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -30,6 +32,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -70,13 +73,6 @@ internal fun DetailsWhatsNew(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
         ) {
             Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                Surface(shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
-                    contentColor = MaterialTheme.colorScheme.primary) {
-                    Text(tag, modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                        style = MaterialTheme.typography.labelLarge.copy(textDirection = TextDirection.Ltr),
-                        fontWeight = FontWeight.Bold)
-                }
                 DetailsReleaseNotes(app, tag, notes, developerName, aiLanguageCode, hasGeminiKey,
                     canAddMoreGeminiKeys, preview = true)
             }
@@ -99,7 +95,8 @@ internal fun DetailsReleaseNotes(
     hasGeminiKey: Boolean,
     canAddMoreGeminiKeys: Boolean,
     preview: Boolean,
-    visible: Boolean = true
+    visible: Boolean = true,
+    onCollapse: (() -> Unit)? = null
 ) {
     if (tag.isBlank() || notes.isBlank()) return
     key(app.appId, tag, notes, aiLanguageCode) {
@@ -140,67 +137,104 @@ internal fun DetailsReleaseNotes(
                 }
             }
         }
-        if (visible && original.isNotBlank()) {
-
-            Spacer(Modifier.height(10.dp))
+        if (visible) {
             val explanation = (result as? AiDescriptionService.AiResult.Success)?.text
                 ?.takeIf { hasGeminiKey && showExplanation && it.isNotBlank() }
             val showingAi = explanation != null
-            if (hasGeminiKey) {
-                AiExplainChip(
-                    label = stringResource(when {
-                        loading -> R.string.ai_generating
-                        showingAi -> R.string.ai_description_show_original
-                        else -> R.string.ai_explain_changes_action
-                    }),
-                    isLoading = loading,
-                    highlighted = showingAi,
-                    onClick = {
-                        if (showingAi) showExplanation = false
-                        else if (result is AiDescriptionService.AiResult.Success) showExplanation = true
-                        else requestExplanation()
-                    }
-                )
-                Spacer(Modifier.height(12.dp))
-            }
-
-            if (showingAi) {
-                AiGeneratedBadge()
-                Spacer(Modifier.height(8.dp))
-            }
-            val compact = preview && !expanded && !showingAi
-            Text(
-                text = explanation ?: original,
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
-                textAlign = TextAlign.Start,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                lineHeight = 22.sp,
-                maxLines = if (compact) 7 else Int.MAX_VALUE,
-                overflow = if (compact) TextOverflow.Ellipsis else TextOverflow.Clip,
-                onTextLayout = { if (compact) overflow = it.hasVisualOverflow }
-            )
-            if (preview && !showingAi && (overflow || expanded)) {
-                TextButton(
-                    onClick = { expanded = !expanded },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                ) {
-                    Text(stringResource(if (expanded) R.string.details_note_read_less else R.string.details_note_read_more),
-                        style = MaterialTheme.typography.labelLarge)
-                    Spacer(Modifier.size(6.dp))
-                    Icon(if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                        contentDescription = null, modifier = Modifier.size(18.dp))
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (preview) {
+                    Box(Modifier.weight(1f)) {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                            contentColor = MaterialTheme.colorScheme.primary
+                        ) {
+                            Text(tag, modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                style = MaterialTheme.typography.labelLarge.copy(textDirection = TextDirection.Ltr),
+                                fontWeight = FontWeight.Bold)
+                        }
+                    }
+                } else if (onCollapse != null) {
+                    Row(
+                        modifier = Modifier.weight(1f)
+                            .heightIn(min = 48.dp)
+                            .clickable(role = Role.Button, onClick = onCollapse),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        Text(stringResource(R.string.details_history_hide_notes),
+                            modifier = Modifier.weight(1f, fill = false),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface)
+                        Icon(Icons.Default.KeyboardArrowUp, contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
+                    }
+                } else {
+                    Spacer(Modifier.weight(1f))
+                }
+                if (hasGeminiKey && original.isNotBlank()) {
+                    Box(Modifier.weight(1.2f), contentAlignment = Alignment.CenterEnd) {
+                        AiExplainChip(
+                            label = stringResource(when {
+                                loading -> R.string.ai_generating
+                                showingAi -> R.string.ai_description_show_original
+                                else -> R.string.ai_explain_changes_action
+                            }),
+                            isLoading = loading,
+                            highlighted = showingAi,
+                            onClick = {
+                                if (showingAi) showExplanation = false
+                                else if (result is AiDescriptionService.AiResult.Success) showExplanation = true
+                                else requestExplanation()
+                            }
+                        )
+                    }
                 }
             }
-
-            val error = result as? AiDescriptionService.AiResult.Error
-            if (hasGeminiKey && !showingAi && error != null && !loading) {
+            if (original.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
-                AiErrorRow(
-                    message = mapAiErrorMessage(error.message, canAddMoreGeminiKeys, R.string.ai_error_generic_changelog),
-                    showRetry = error.message != "NO_KEY",
-                    onRetry = { requestExplanation(forceRefresh = true) }
+                if (showingAi) {
+                    AiGeneratedBadge()
+                    Spacer(Modifier.height(8.dp))
+                }
+                val compact = preview && !expanded && !showingAi
+                Text(
+                    text = explanation ?: original,
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
+                    textAlign = TextAlign.Start,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    lineHeight = 22.sp,
+                    maxLines = if (compact) 7 else Int.MAX_VALUE,
+                    overflow = if (compact) TextOverflow.Ellipsis else TextOverflow.Clip,
+                    onTextLayout = { if (compact) overflow = it.hasVisualOverflow }
                 )
+                if (preview && !showingAi && (overflow || expanded)) {
+                    TextButton(
+                        onClick = { expanded = !expanded },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(if (expanded) R.string.details_note_read_less else R.string.details_note_read_more),
+                            style = MaterialTheme.typography.labelLarge)
+                        Spacer(Modifier.size(6.dp))
+                        Icon(if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                            contentDescription = null, modifier = Modifier.size(18.dp))
+                    }
+                }
+
+                val error = result as? AiDescriptionService.AiResult.Error
+                if (hasGeminiKey && !showingAi && error != null && !loading) {
+                    Spacer(Modifier.height(8.dp))
+                    AiErrorRow(
+                        message = mapAiErrorMessage(error.message, canAddMoreGeminiKeys, R.string.ai_error_generic_changelog),
+                        showRetry = error.message != "NO_KEY",
+                        onRetry = { requestExplanation(forceRefresh = true) }
+                    )
+                }
             }
         }
     }

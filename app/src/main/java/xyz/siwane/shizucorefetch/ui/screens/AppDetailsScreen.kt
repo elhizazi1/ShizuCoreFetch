@@ -952,12 +952,14 @@ fun AppDetailsScreen(
                             Spacer(modifier = Modifier.height(24.dp))
                         }
 
-                        Column(
+                        Row(
                             modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 text = stringResource(id = R.string.app_description_title),
+                                modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -972,20 +974,22 @@ fun AppDetailsScreen(
                                     showAiDescription -> stringResource(id = R.string.ai_description_show_original)
                                     else -> stringResource(id = R.string.ai_describe_action)
                                 }
-                                AiExplainChip(
-                                    label = aiChipLabel,
-                                    isLoading = isAiLoading,
-                                    highlighted = showAiDescription,
-                                    onClick = {
-                                        if (showAiDescription) {
-                                            showAiDescription = false
-                                        } else if (aiDescriptionState is xyz.siwane.shizucorefetch.data.AiDescriptionService.AiResult.Success) {
-                                            showAiDescription = true
-                                        } else {
-                                            requestAiDescription()
+                                Box(Modifier.weight(1.2f), contentAlignment = Alignment.CenterEnd) {
+                                    AiExplainChip(
+                                        label = aiChipLabel,
+                                        isLoading = isAiLoading,
+                                        highlighted = showAiDescription,
+                                        onClick = {
+                                            if (showAiDescription) {
+                                                showAiDescription = false
+                                            } else if (aiDescriptionState is xyz.siwane.shizucorefetch.data.AiDescriptionService.AiResult.Success) {
+                                                showAiDescription = true
+                                            } else {
+                                                requestAiDescription()
+                                            }
                                         }
-                                    }
-                                )
+                                    )
+                                }
                             }
                         }
                         Spacer(modifier = Modifier.height(8.dp))
@@ -2645,13 +2649,12 @@ private fun ReleaseHistoryRow(
                 val metadata = listOf(currentLabel, dateDisplay, sizeDisplay).filter(String::isNotBlank).joinToString(" · ")
                 if (metadata.isNotBlank()) Text(metadata, style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (hasNotes) {
+                if (hasNotes && !expanded) {
                     Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(if (expanded) R.string.details_history_hide_notes
-                            else if (isCurrent) R.string.details_changelog_title else R.string.details_history_show_notes),
+                        Text(stringResource(if (isCurrent) R.string.details_changelog_title else R.string.details_history_show_notes),
                             modifier = Modifier.weight(1f, fill = false),
                             style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
-                        Icon(if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                        Icon(Icons.Default.KeyboardArrowDown,
                             contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
                     }
                 }
@@ -2674,7 +2677,8 @@ private fun ReleaseHistoryRow(
             hasGeminiKey = hasGeminiKey,
             canAddMoreGeminiKeys = canAddMoreGeminiKeys,
             preview = false,
-            visible = expanded && hasNotes
+            visible = expanded && hasNotes,
+            onCollapse = { expanded = false }
         )
     }
 }
