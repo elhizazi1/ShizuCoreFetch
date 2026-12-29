@@ -1,0 +1,13 @@
+labels: ["Announcement"]
+body:
+  - type: textarea
+    id: announcement
+    attributes:
+      label: Announcement
+      description: Share project news, release information, or an important notice.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and relevant links (optional)

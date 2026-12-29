@@ -1,0 +1,227 @@
+name: Organize community issues
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Preview or apply the label configuration and historical classification
+        required: true
+        type: choice
+        default: preview
+        options:
+          - preview
+          - apply
+  issues:
+    types: [opened, reopened]
+
+permissions:
+  issues: write
+
+jobs:
+  organize:
+    runs-on: ubuntu-24.04
+    if: github.repository == 'elhizazi1/ShizuCoreFetch'
+    steps:
+      - name: Synchronize labels and organize issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MODE: ${{ inputs.mode }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          from urllib.parse import quote
+
+          repo = os.environ["GH_REPO"]
+          event = os.environ["GITHUB_EVENT_NAME"]
+          manual = event == "workflow_dispatch"
+          apply = not manual or os.environ.get("MODE") == "apply"
+          base = f"repos/{repo}"
+          summary = []
+
+          labels = {
+              "bug": ("d73a4a", "A confirmed or reported problem in the application."),
+              "enhancement": ("1d76db", "A feature request or improvement suggestion."),
+              "documentation": ("0075ca", "Documentation, website, or metadata guide improvements."),
+              "question": ("d876e3", "A question about using or understanding the project."),
+              "security": ("b60205", "Security and APK scanning guidance or concerns."),
+              "Announcement": ("5319e7", "Official project announcements and important notices."),
+              "needs-triage": ("fbca04", "Awaiting initial maintainer review and classification."),
+              "needs-information": ("fef2c0", "More information is needed to investigate this issue."),
+              "area: store": ("299e94", "Store browsing, search, filters, cards, and listings."),
+              "area: library": ("299e94", "Installed apps, APK library, and install-state display."),
+              "area: updates": ("299e94", "App update detection, update preferences, and release history."),
+              "area: install": ("299e94", "APK installation, uninstallation, Shizuku, and package identity."),
+              "area: interface": ("299e94", "UI, navigation, layout, accessibility, and configuration changes."),
+              "area: account": ("299e94", "Authentication, account, and profile features."),
+              "area: catalog": ("299e94", "Catalog discovery, classification, data, and scanner integration."),
+              "area: metadata": ("299e94", "shizu_store.json, Fastlane, and developer integrations."),
+              "area: reviews": ("299e94", "Ratings, reviews, and community feedback."),
+              "area: stability": ("299e94", "Crashes, freezes, startup, and performance."),
+              "shizu-store-comments": ("ededed", "Legacy store comment threads; excluded from issue triage."),
+          }
+
+          # Reviewed historical issue classifications; no issue is closed, reopened,
+          # retitled, reassigned, or given a priority automatically.
+          historical = {
+              2: ["bug", "area: install"],
+              5: ["bug", "area: account"],
+              6: ["bug", "area: account"],
+              7: ["enhancement", "area: account"],
+              8: ["bug", "area: account"],
+              10: ["bug", "area: account"],
+              11: ["enhancement", "area: store"],
+              12: ["enhancement", "area: store"],
+              13: ["enhancement", "area: store"],
+              14: ["question", "area: reviews"],
+              15: ["enhancement", "area: metadata"],
+              16: ["enhancement", "area: store"],
+              17: ["bug", "area: interface"],
+              21: ["enhancement", "area: interface"],
+              22: ["enhancement", "area: reviews"],
+              23: ["enhancement", "area: store"],
+              24: ["enhancement", "area: store"],
+              25: ["bug", "area: install"],
+              26: ["bug", "area: stability"],
+              27: ["enhancement", "area: install"],
+              28: ["bug", "area: catalog"],
+              29: ["bug", "area: install"],
+              30: ["bug", "area: install"],
+              31: ["enhancement", "area: reviews"],
+              32: ["bug", "area: updates"],
+              33: ["bug", "area: stability"],
+              34: ["bug", "area: updates", "area: catalog"],
+              35: ["bug", "area: catalog"],
+              36: ["bug", "area: stability", "area: account"],
+              37: ["enhancement"],
+              38: ["bug", "area: interface"],
+              39: ["bug", "area: interface"],
+              40: ["security", "area: catalog"],
+              41: ["Announcement", "security", "area: catalog"],
+              42: ["bug", "area: library"],
+              43: ["bug", "area: interface"],
+              44: ["bug", "area: library", "area: catalog"],
+              45: ["enhancement", "area: updates"],
+          }
+
+          primary = {"bug", "enhancement", "documentation", "question", "security", "announcement"}
+          area_by_form = {
+              "Store or search": "area: store",
+              "App details": "area: interface",
+              "Library or updates": "area: library",
+              "APK install or uninstall": "area: install",
+              "Account or authentication": "area: account",
+              "Catalog or metadata": "area: catalog",
+          }
+          prefix_labels = {
+              "[bug]": "bug",
+              "[feature]": "enhancement",
+              "[docs]": "documentation",
+              "[question]": "question",
+          }
+
+          def note(message):
+              print(message)
+              summary.append(message)
+
+          def api(path, method="GET", body=None, paginate=False):
+              args = ["gh", "api", "--method", method, path]
+              if paginate:
+                  args.extend(["--paginate", "--slurp"])
+              if body is not None:
+                  args.extend(["--input", "-"])
+              result = subprocess.run(
+                  args, input=json.dumps(body) if body is not None else None,
+                  text=True, capture_output=True, check=True
+              )
+              value = json.loads(result.stdout) if result.stdout.strip() else None
+              if paginate:
+                  return [item for page in value for item in page]
+              return value
+
+          # Synchronize only the declared label names. Never delete or rename labels.
+          existing = {entry["name"].lower(): entry for entry in api(f"{base}/labels?per_page=100", paginate=True)}
+          canonical = {key: entry["name"] for key, entry in existing.items()}
+          for name, (color, description) in labels.items():
+              current = existing.get(name.lower())
+              if current is None:
+                  note(f"{'Create' if apply else 'Would create'} label: {name}")
+                  if apply:
+                      try:
+                          created = api(f"{base}/labels", "POST",
+                                        {"name": name, "color": color, "description": description})
+                      except subprocess.CalledProcessError:
+                          # Concurrent issue events can create the same label first.
+                          created = api(f"{base}/labels/{quote(name, safe='')}")
+                      canonical[name.lower()] = created["name"]
+                  else:
+                      canonical[name.lower()] = name
+              elif manual and (current.get("color", "").lower() != color or current.get("description") != description):
+                  note(f"{'Update' if apply else 'Would update'} label style: {current['name']}")
+                  if apply:
+                      api(f"{base}/labels/{quote(current['name'], safe='')}", "PATCH",
+                          {"color": color, "description": description})
+
+          def existing_names(issue):
+              return {entry["name"].lower() for entry in issue.get("labels", [])}
+
+          def add_labels(issue, requested):
+              assigned = existing_names(issue)
+              if "shizu-store-comments" in assigned or "pull_request" in issue:
+                  return
+              existing_primary = assigned & primary
+              # Respect a maintainer's previous classification, even if the
+              # historical suggestion differs. Area labels can be additive.
+              if existing_primary:
+                  requested = [name for name in requested
+                               if name.lower() not in primary or name.lower() in existing_primary]
+              missing = [canonical[name.lower()] for name in requested if name.lower() not in assigned]
+              if not missing:
+                  return
+              note(f"#{issue['number']}: {'add' if apply else 'would add'} {', '.join(missing)}")
+              if apply:
+                  api(f"{base}/issues/{issue['number']}/labels", "POST", {"labels": missing})
+
+          def categorize_new(issue):
+              assigned = existing_names(issue)
+              if "announcement" in assigned or "shizu-store-comments" in assigned:
+                  return []
+              requested = ["needs-triage"]
+              if not assigned & primary:
+                  title = issue.get("title", "").strip().lower()
+                  for prefix, label in prefix_labels.items():
+                      if title.startswith(prefix):
+                          requested.append(label)
+                          break
+              match = re.search(r"(?m)^### Affected area\s*\n+([^\n]+)", issue.get("body") or "")
+              if match:
+                  area = area_by_form.get(match.group(1).strip())
+                  if area:
+                      requested.append(area)
+              return requested
+
+          if manual:
+              issues = api(f"{base}/issues?state=all&per_page=100", paginate=True)
+              for issue in sorted(issues, key=lambda item: item["number"]):
+                  if "pull_request" in issue:
+                      continue
+                  if issue["number"] in historical:
+                      add_labels(issue, historical[issue["number"]])
+                  elif issue["state"] == "open":
+                      add_labels(issue, categorize_new(issue))
+          else:
+              with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as source:
+                  number = json.load(source)["issue"]["number"]
+              # Read current labels rather than trusting the older event snapshot.
+              issue = api(f"{base}/issues/{int(number)}")
+              add_labels(issue, categorize_new(issue))
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write(f"## Issue organization · {'Applied' if apply else 'Preview'}\n\n")
+              out.write("\n".join(f"- {line}" for line in summary) if summary else "No changes needed.")
+              out.write("\n\nNo issue titles, states, milestones, or contributor history were modified.\n")
+          PY

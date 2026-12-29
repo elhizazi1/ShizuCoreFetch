@@ -1,0 +1,17 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask the community
+    url: https://github.com/elhizazi1/ShizuCoreFetch/discussions/categories/q-a
+    about: Get help using the app or ask a general question.
+  - name: Suggest an application
+    url: https://github.com/elhizazi1/CoreFetch-Community
+    about: Request a missing application or report a catalog listing concern.
+  - name: CoreFetch Scanner
+    url: https://elhizazi1.github.io/CoreFetch-Scanner/
+    about: Review available APK scan results and security guidance.
+  - name: Report a security vulnerability privately
+    url: https://github.com/elhizazi1/ShizuCoreFetch/security/policy
+    about: Read the security policy before sharing sensitive reports.
+  - name: Developer metadata guide
+    url: https://shizucorefetch.siwane.xyz/doc/
+    about: Learn how to create and validate shizu_store.json.

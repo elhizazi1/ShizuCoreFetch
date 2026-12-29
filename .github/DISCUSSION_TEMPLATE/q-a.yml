@@ -1,0 +1,21 @@
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing questions first. For a reproducible app bug, use the issue tracker; for missing apps, use CoreFetch Community.
+        Never post credentials or private information.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like help with?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: App and Android version (if relevant)
+  - type: textarea
+    id: attempts
+    attributes:
+      label: What have you already tried? (optional)

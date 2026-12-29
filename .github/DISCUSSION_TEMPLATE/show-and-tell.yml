@@ -1,0 +1,13 @@
+body:
+  - type: textarea
+    id: project
+    attributes:
+      label: What are you sharing?
+      description: Describe your contribution, setup, translation, or experiment.
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Screenshots or public links (optional)
+      description: Do not share private files, personal information, or credentials.

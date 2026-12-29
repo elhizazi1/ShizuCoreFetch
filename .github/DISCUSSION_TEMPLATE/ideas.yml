@@ -1,0 +1,21 @@
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Share early ideas and invite community feedback. A concrete, well-defined feature request can be submitted through the issue tracker.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: How would this improve the experience?
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples or alternatives (optional)

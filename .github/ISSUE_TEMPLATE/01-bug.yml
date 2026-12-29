@@ -1,0 +1,66 @@
+name: Bug report
+description: Report something that is not working in the ShizuCoreFetch Android app.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. Do not include personal information, access tokens, signing keys, or private APKs.
+        Report suspected vulnerabilities privately using the project's Security Policy.
+  - type: input
+    id: app-version
+    attributes:
+      label: ShizuCoreFetch version
+      placeholder: e.g. 2.5.4
+    validations:
+      required: true
+  - type: input
+    id: android-version
+    attributes:
+      label: Android version and device
+      placeholder: e.g. Android 15, Pixel 8
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Store or search
+        - App details
+        - Library or updates
+        - APK install or uninstall
+        - Account or authentication
+        - Catalog or metadata
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and include any relevant error message.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots, logs, or additional context (optional)
+      description: Remove private information and credentials before attaching anything.

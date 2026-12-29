@@ -1,0 +1,11 @@
+body:
+  - type: markdown
+    attributes:
+      value: Discuss ShizuCoreFetch, the CoreFetch ecosystem, and related community topics respectfully.
+  - type: textarea
+    id: topic
+    attributes:
+      label: Discussion topic
+      description: Share the context and invite others to participate.
+    validations:
+      required: true
