@@ -201,7 +201,7 @@ internal object CoreFetchCatalog {
             sectionKind = section, releaseChoices = choices, repository = repo, providerKind = providerKind,
             fastlaneDescriptions = fastlaneDescriptions(row.optJSONObject("fastlaneDescriptions")),
             catalogSourceType = row.str("sourceType"), catalogPrice = price(row),
-            catalogListingSource = CatalogSourceFilters.listingSource(webLink),
+            catalogListingSource = CatalogSourceFilters.listingSource(webLink), catalogSourceUrl = webLink,
             catalogLicense = row.str("license").take(120),
             catalogDeveloperProfile = if (developerVerified) developerProfile(row.optJSONObject("developerProfile")) else null)
     }

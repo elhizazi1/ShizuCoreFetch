@@ -168,6 +168,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import xyz.siwane.shizucorefetch.R
 import xyz.siwane.shizucorefetch.data.CatalogEditionPolicy
+import xyz.siwane.shizucorefetch.data.CatalogSourceAction
 import xyz.siwane.shizucorefetch.data.InstallUiState
 import xyz.siwane.shizucorefetch.data.ReleaseInfo
 import xyz.siwane.shizucorefetch.data.StoreDeveloperInfo
@@ -413,6 +414,10 @@ fun AppDetailsScreen(
     val liveReleaseOverride = liveReleaseOverrides[app.appId]
     val selectedCatalogEdition = mainViewModel?.selectedCatalogEdition(app)
     val effectiveVersionTag = selectedCatalogEdition?.let { it.versionTag.ifBlank { it.versionName } } ?: app.versionTag
+    val sourceDestination = remember(app, selectedCatalogEdition) {
+        CatalogSourceAction.resolve(selectedCatalogEdition, app.releaseChoices, app.catalogListingSource,
+            app.catalogSourceUrl, app.apkUrl, app.packageName, app.repoOwner, app.repoName, app.htmlUrl)
+    }
 
     // نلتقطو أخطاء التحميل/التثبيت الجاية من DownloadInstallManager (اللي كيخدم
     // دابا برا هاد الشاشة) باش نعرضوها هنا بالضبط كيفما قبل.
@@ -443,8 +448,12 @@ fun AppDetailsScreen(
         ).mapNotNull(byId::get)
     }
 
-    val developerApps = remember(allStoreApps, app.repoOwner) {
-        allStoreApps.filter { it.repoOwner.equals(app.repoOwner, ignoreCase = true) }
+    val developerApps = remember(allStoreApps, app) {
+        val identity = CatalogSourceAction.developerKey(app.repoOwner, app.repoName, app.catalogSourceUrl, app.htmlUrl)
+        if (identity == null) emptyList() else allStoreApps.filter {
+            CatalogSourceAction.developerKey(it.repoOwner, it.repoName, it.catalogSourceUrl, it.htmlUrl)
+                ?.equals(identity, ignoreCase = true) == true
+        }
     }
 
     val apkAction = mainViewModel?.catalogApkAction(app) ?: xyz.siwane.shizucorefetch.data.CatalogApkPolicy.Action.NONE
@@ -480,7 +489,8 @@ fun AppDetailsScreen(
     val publisherBase = app.publisherDetails["default"]
     val effectiveWebsite = DetailsData.text(publisherLocale?.app_website, publisherBase?.app_website, app.appWebsite)
     val effectiveDeveloper = DetailsData.text(publisherLocale?.developer_name, publisherBase?.developer_name,
-        app.catalogDeveloperProfile?.name, app.catalogDeveloperName, app.repoOwner)
+        app.catalogDeveloperProfile?.name, app.catalogDeveloperName, app.repoOwner,
+        CatalogSourceAction.gitlabNamespace(app.catalogSourceUrl), CatalogSourceAction.gitlabNamespace(app.htmlUrl))
     val profileInfo = app.catalogDeveloperProfile?.copy(name = effectiveDeveloper)
         ?: effectiveDeveloper.takeIf { it.isNotBlank() }?.let { StoreDeveloperInfo(name = it) }
     val effectiveDevMessage = DetailsData.text(publisherLocale?.developer_message, publisherBase?.developer_message,
@@ -910,17 +920,19 @@ fun AppDetailsScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = app.repoOwner.ifBlank { "—" },
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                                fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(4.dp))
-                                    .clickable { showDeveloperProfile = true }
-                                    .padding(vertical = 2.dp)
-                            )
+                            if (effectiveDeveloper.isNotBlank()) {
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = effectiveDeveloper,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .clickable { showDeveloperProfile = true }
+                                        .padding(vertical = 2.dp)
+                                )
+                            }
                         }
                     }
 
@@ -1024,22 +1036,19 @@ fun AppDetailsScreen(
                             }
                         }
 
-                        OutlinedButton(
-                            onClick = { 
-                                val repoUrl = app.htmlUrl.ifBlank { "https://github.com/${app.repoOwner}/${app.repoName}" }
-                                openSafeUrl(context, repoUrl)
-                            },
-                            modifier = Modifier.size(48.dp),
-                            contentPadding = PaddingValues(0.dp),
-                            shape = RoundedCornerShape(16.dp),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                        ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_github_v), 
-                                contentDescription = "GitHub",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(20.dp)
-                            )
+                        sourceDestination?.let { destination ->
+                            OutlinedButton(
+                                onClick = { openSafeUrl(context, destination.url) },
+                                modifier = Modifier.size(48.dp),
+                                contentPadding = PaddingValues(0.dp),
+                                shape = RoundedCornerShape(16.dp),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+                            ) {
+                                CatalogSourceIcon(
+                                    destination.source, stringResource(catalogSourceLabel(destination.source)),
+                                    Modifier.size(20.dp), MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
 
@@ -1696,7 +1705,7 @@ fun AppDetailsScreen(
                                         }
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
-                                            text = stringResource(id = R.string.check_live_update_button),
+                                            text = stringResource(id = R.string.refresh),
                                             style = MaterialTheme.typography.labelMedium
                                         )
                                     }
@@ -2070,6 +2079,10 @@ fun DeveloperProfileScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val gitlabProject = CatalogSourceAction.gitlabProject(app.catalogSourceUrl)
+        ?: CatalogSourceAction.gitlabProject(app.htmlUrl)
+    val githubProject = if (gitlabProject == null) CatalogSourceAction.githubProject(app.repoOwner, app.repoName) else null
+    val githubProfile = githubProject?.substringBeforeLast('/')
 
     Column(
         modifier = modifier
@@ -2131,7 +2144,7 @@ fun DeveloperProfileScreen(
             }
 
             AsyncImage(
-                model = "https://github.com/${app.repoOwner}.png",
+                model = githubProfile?.let { "$it.png" } ?: app.iconUrl.takeIf { it.isNotBlank() },
                 contentDescription = stringResource(R.string.dev_profile_title),
                 placeholder = painterResource(id = R.mipmap.ic_launcher_round),
                 error = painterResource(id = R.mipmap.ic_launcher_round),
@@ -2277,8 +2290,11 @@ fun DeveloperProfileScreen(
         ) {
             val socials = developerInfo?.socials ?: emptyMap()
             if (socials.isEmpty()) {
-                SocialIcon(iconResId = R.drawable.ic_github) {
-                    openSafeUrl(context, "https://github.com/${app.repoOwner}")
+                if (githubProfile != null) SocialIcon(iconResId = R.drawable.ic_github) {
+                    openSafeUrl(context, githubProfile)
+                }
+                else if (gitlabProject != null) SocialIcon(iconResId = R.drawable.ic_gitlab) {
+                    openSafeUrl(context, gitlabProject)
                 }
             } else {
                 socials.forEach { (platform, value) ->
