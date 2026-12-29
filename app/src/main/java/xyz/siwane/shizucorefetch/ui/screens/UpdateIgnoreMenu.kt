@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +37,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -117,69 +122,94 @@ internal fun UpdateIgnoreMenu(
     }
 
     if (showSheet && !ignored) {
+        // The modal owns a dialog window. Preserve the app's selected locale,
+        // layout direction and UI scale instead of inheriting the system settings.
+        val currentContext = LocalContext.current
+        val currentConfiguration = LocalConfiguration.current
+        val currentLayoutDirection = LocalLayoutDirection.current
+        val currentDensity = LocalDensity.current
+
+        // Resolve every label in the app's localized context before the dialog.
+        val sheetTitle = currentContext.getString(R.string.update_manage_title)
+        val sheetDescription = currentContext.getString(R.string.update_manage_desc)
+        val versionTitle = currentContext.getString(R.string.update_ignore_version)
+        val versionDescription = versionRule?.let {
+            currentContext.getString(R.string.update_ignore_version_desc, it.versionLabel)
+        }
+        val allTitle = currentContext.getString(R.string.update_ignore_all)
+        val allDescription = currentContext.getString(R.string.update_ignore_all_desc)
+        val cancelTitle = currentContext.getString(R.string.action_cancel)
+
         ModalBottomSheet(
             onDismissRequest = { showSheet = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
             containerColor = colors.surface
         ) {
-            Column(
-                modifier = Modifier.fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp)
-                    .padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+            CompositionLocalProvider(
+                LocalContext provides currentContext,
+                LocalConfiguration provides currentConfiguration,
+                LocalLayoutDirection provides currentLayoutDirection,
+                LocalDensity provides currentDensity
             ) {
-                Text(
-                    stringResource(R.string.update_manage_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.onSurface
-                )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)
+                Column(
+                    modifier = Modifier.fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 24.dp)
+                        .padding(bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    CatalogAppIcon(app, Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            app.name,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.onSurface,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            stringResource(R.string.update_manage_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.onSurfaceVariant
+                    Text(
+                        sheetTitle,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.onSurface
+                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)
+                    ) {
+                        CatalogAppIcon(app, Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)))
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                app.name,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.onSurface,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                sheetDescription,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant
+                            )
+                        }
+                    }
+                    if (versionRule != null) {
+                        UpdatePreferenceOption(
+                            icon = Icons.Default.Update,
+                            title = versionTitle,
+                            description = versionDescription.orEmpty(),
+                            onClick = {
+                                showSheet = false
+                                viewModel.ignoreUpdate(versionRule)
+                            }
                         )
                     }
-                }
-                if (versionRule != null) {
                     UpdatePreferenceOption(
-                        icon = Icons.Default.Update,
-                        title = stringResource(R.string.update_ignore_version),
-                        description = stringResource(R.string.update_ignore_version_desc, versionRule.versionLabel),
+                        icon = Icons.Default.Pause,
+                        title = allTitle,
+                        description = allDescription,
                         onClick = {
                             showSheet = false
-                            viewModel.ignoreUpdate(versionRule)
+                            viewModel.ignoreUpdate(packageRule)
                         }
                     )
-                }
-                UpdatePreferenceOption(
-                    icon = Icons.Default.Pause,
-                    title = stringResource(R.string.update_ignore_all),
-                    description = stringResource(R.string.update_ignore_all_desc),
-                    onClick = {
-                        showSheet = false
-                        viewModel.ignoreUpdate(packageRule)
+                    TextButton(onClick = { showSheet = false }, modifier = Modifier.fillMaxWidth()) {
+                        Text(cancelTitle)
                     }
-                )
-                TextButton(onClick = { showSheet = false }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.action_cancel))
                 }
             }
         }
