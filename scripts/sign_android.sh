@@ -45,7 +45,7 @@ if [[ "$BUILD_TYPE" == release || "$BUILD_TYPE" == all ]]; then
     --out "$out/app-release-sign.apk" "$tmp/aligned.apk"
   "$tools/apksigner" verify --verbose --print-certs "$out/app-release-sign.apk"
   actual="$("$tools/apksigner" verify --print-certs "$out/app-release-sign.apk" |
-    awk -F': ' '/certificate SHA-256 digest/ && !seen++ {print $2}' | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+    awk -F'certificate SHA-256 digest: ' '/certificate SHA-256 digest/ && !seen++ {print $2}' | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
   [[ "$actual" == "$expected_apk_sha256" ]] || { echo "Signed APK certificate mismatch." >&2; exit 1; }
 fi
 if [[ "$BUILD_TYPE" == aab || "$BUILD_TYPE" == all ]]; then
