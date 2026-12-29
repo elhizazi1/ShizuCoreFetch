@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_support">Destekle</string>
+    <string name="settings_support_project">CoreFetch’i destekle</string>
+    <string name="settings_support_message">Desteğiniz, CoreFetch’in ücretsiz kalmasına ve gelişmesine yardımcı olur.</string>
+    <string name="settings_support_link_error">Destek sayfası açılamadı.</string>
+    <string name="settings_catalog_website">Katalog sitesi</string>
+</resources>

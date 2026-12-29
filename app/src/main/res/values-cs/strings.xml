@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="app_name">ShizuCoreFetch</string>
+    <string name="store_name">CoreFetch</string>
+    <string name="nav_store">Obchod</string>
+    <string name="nav_shizuku">Shizuku</string>
+    <string name="nav_library">Knihovna</string>
+    <string name="nav_settings">Nastavení</string>
+
+    <string name="search_placeholder">Hledat aplikace a moduly...</string>
+
+    <!-- Shizuku Status -->
+    <string name="shizuku_active">Aktivní</string>
+    <string name="shizuku_stopped">Zastaveno</string>
+    <string name="shizuku_needed">Vyžadováno</string>
+    <string name="shizuku_granted">Povoleno</string>
+    <string name="shizuku_label">Shizuku</string>
+    <string name="shizucorefetch_label">ShizuCoreFetch</string>
+
+    <!-- Authentication -->
+    <string name="github_login">Přihlásit se</string>
+    <string name="github_logout">Odhlásit se</string>
+
+    <!-- Settings Labels -->
+    <string name="settings_theme_mode">Režim motivu</string>
+    <string name="theme_light">Světlý</string>
+    <string name="theme_dark">Tmavý</string>
+    <string name="theme_system">Systém</string>
+    <string name="settings_custom_hex">Vlastní Hex</string>
+    <string name="settings_ui_scale">Měřítko UI</string>
+    <string name="settings_about">O aplikaci</string>
+
+    <!-- App Details (Base) -->
+    <string name="details_install">Instalovat</string>
+    <string name="details_download">Stáhnout</string>
+    <string name="details_github_link">GitHub</string>
+    <string name="app_details_title">Detaily aplikace</string>
+    <string name="stats_stars">Hvězdičky</string>
+    <string name="stats_downloads">Stažení</string>
+    <string name="stats_category">Kategorie</string>
+    <string name="stats_size">Velikost</string>
+    <string name="btn_github">GitHub</string>
+    <string name="overview_title">Přehled</string>
+    <string name="recent_releases_title">Verze</string>
+    <string name="featured_badge">DOPORUČENO</string>
+    <string name="install_service">Instalační služba</string>
+    <string name="empty_no_repos">Nebyly nalezeny žádné repozitáře</string>
+    <string name="retry">Zkusit znovu</string>
+
+    <!-- Shizuku Hub -->
+    <string name="shizuku_permission_req_title">Vyžadováno oprávnění Shizuku</string>
+    <string name="shizuku_permission_req_desc">Tato aplikace vyžaduje zvýšená systémová oprávnění přes Shizuku binder pro správné fungování a instalaci modulů.</string>
+    <string name="hub_status_running">Služba Shizuku běží</string>
+    <string name="hub_status_stopped">Služba Shizuku je zastavena</string>
+    <string name="hub_permission_label">Stav oprávnění</string>
+    <string name="hub_binder_label">Rozhraní Binder</string>
+    <string name="hub_guide_title">Průvodce nastavením bezdrátového ladění</string>
+    <string name="hub_guide_step1">Povolte Možnosti pro vývojáře v nastavení vašeho zařízení Android.</string>
+    <string name="hub_guide_step2">Zapněte Bezdrátové ladění v Možnostech pro vývojáře.</string>
+    <string name="hub_guide_step3">Otevřete aplikaci Shizuku a spárujte své zařízení pomocí Bezdrátového ladění.</string>
+    <string name="refresh">Obnovit</string>
+
+    <!-- Library -->
+    <string name="library_title">Uložená knihovna</string>
+    <string name="library_empty_title">Vaše knihovna je prázdná</string>
+    <string name="library_empty_desc">Uložte si své oblíbené nástroje a repozitáře Shizuku z Obchodu, abyste k nim měli rychlý a snadný přístup.</string>
+
+    <!-- Settings Explanations -->
+    <string name="settings_appearance">Vzhled a vizuální motiv</string>
+    <string name="settings_preset_color">Hlavní barva motivu</string>
+    <string name="settings_gas_title">Worker API a Load Balancer</string>
+    <string name="settings_gas_endpoint">@string/catalog_worker_url</string>
+    <string name="settings_gas_active">Online</string>
+    <string name="settings_gas_inactive">Offline</string>
+    <string name="settings_gas_checking">Kontrola…</string>
+    <string name="settings_quota_title">Kvóta GitHub API</string>
+    <string name="settings_quota_loading">Načítání skutečných dat o kvótě…</string>
+    <string name="settings_quota_used">Využito %1$d / %2$d</string>
+    <string name="settings_quota_remaining">Zbývá %1$d</string>
+    <string name="settings_quota_reset">Resetuje se v %1$s</string>
+    <string name="github_auth_title">Ověření účtu GitHub</string>
+    <string name="github_auth_desc">Propojte účet GitHub nebo zadejte osobní přístupový token (PAT), abyste mohli komentovat a reagovat.</string>
+    <string name="about_version">ShizuCoreFetch v%1$s</string>
+    <string name="about_package">xyz.siwane.shizucorefetch</string>
+    <string name="theme_mode_title">Režim zobrazení</string>
+    <string name="main_theme_color_title">Paleta barev</string>
+
+    <!-- Colors -->
+    <string name="color_amethyst">Ametyst</string>
+    <string name="color_emerald">Smaragd</string>
+    <string name="color_sapphire">Safír</string>
+    <string name="color_siwane">Siwane</string>
+    <string name="color_crimson">Karmínová</string>
+    <string name="color_sunset">Západ slunce</string>
+
+    <!-- UI Controls -->
+    <string name="btn_dynamic_m3">Dynamické M3</string>
+    <string name="btn_custom_hex">Vlastní Hex</string>
+    <string name="ui_scale_title">Měřítko UI a písma</string>
+    <string name="ui_scale_desc_text">Upravte měřítko prvků uživatelského rozhraní a písma pro optimální pohodlí očí a lepší použitelnost.</string>
+    <string name="settings_language">Jazyk aplikace</string>
+
+    <!-- Developer & Support -->
+    <string name="dev_support_title">Vývojář a podpora</string>
+    <string name="dev_name">Jamal El Hizazi</string>
+    <string name="dev_website">siwane.xyz - Oficiální stránky</string>
+    <string name="dev_github">GitHub - elhizazi1</string>
+    <string name="dev_email">jamal@elhizazi.me</string>
+    <string name="about_app_title">O aplikaci</string>
+    <string name="about_privacy">Zásady ochrany osobních údajů</string>
+    <string name="about_terms">Podmínky použití</string>
+    <string name="about_share">Sdílet aplikaci</string>
+    <string name="about_update">Zkontrolovat aktualizace</string>
+
+    <!-- For Developers -->
+    <string name="for_developers_title">Pro vývojáře</string>
+    <string name="for_developers_desc">Přidejte přesně tato témata do svého GitHub repozitáře, aby byla vaše aplikace Shizuku automaticky indexována v našem Obchodě:</string>
+    <string name="topic_shizuku">shizuku</string>
+    <string name="topic_shizucorefetch">shizucorefetch</string>
+
+    <!-- Custom Hex Popup -->
+    <string name="custom_hex_title">Vlastní barva motivu</string>
+    <string name="custom_hex_label">HEX kód (např. #FF0055)</string>
+    <string name="custom_hex_apply">Použít barvu</string>
+    <string name="custom_hex_invalid">Neplatný HEX kód</string>
+    <string name="color_picker_hint">Klepnutím nebo tažením kdekoli na barevném kruhu si perfektně vyberte svou oblíbenou barvu.</string>
+
+    <!-- Store Categories -->
+    <string name="cat_all">Vše</string>
+    <string name="action_retry">Zkusit znovu</string>
+    <string name="store_no_results">Nebyly nalezeny žádné aplikace</string>
+    <string name="cat_system">Systém</string>
+    <string name="cat_utility">Nástroje</string>
+    <string name="cat_development">Vývoj</string>
+    <string name="cat_customization">Přizpůsobení</string>
+
+    <!-- App Details Actions & Sections -->
+    <string name="action_open">Otevřít</string>
+    <string name="action_update">Aktualizovat</string>
+    <string name="action_uninstall">Odinstalovat</string>
+    <string name="action_website">Webová stránka</string>
+    <string name="app_description_title">O této aplikaci</string>
+    <string name="ai_describe_action">Vysvětlit pomocí AI</string>
+    <string name="ai_explain_changes_action">Vysvětlit změny pomocí AI</string>
+    <string name="ai_generating">Generování…</string>
+    <string name="ai_description_badge">Generováno AI</string>
+    <string name="ai_description_show_original">Zobrazit originál</string>
+    <string name="ai_description_retry">Zkusit znovu</string>
+    <string name="ai_error_no_key">Přidejte svůj Gemini API klíč v Nastavení pro použití této funkce.</string>
+    <string name="ai_error_invalid_key">Neplatný nebo neautorizovaný klíč Gemini API.</string>
+    <string name="ai_error_quota">Překročena kvóta Gemini pro váš klíč. Zkuste to prosím znovu později.</string>
+    <string name="ai_error_quota_hint">Přidejte další klíč v Nastavení, abyste se tomu vyhnuli — aplikace automaticky přepíná klíče.</string>
+    <string name="ai_error_network">Chyba sítě. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="ai_error_generic">Nyní se nepodařilo vygenerovat popis AI.</string>
+    <string name="ai_error_generic_changelog">Nyní se nepodařilo vygenerovat vysvětlení AI.</string>
+    <string name="version_history_title">Historie verzí</string>
+    <string name="check_live_update_button">Zkontrolovat GitHub</string>
+    <string name="check_live_update_up_to_date">Máte nejnovější verzi.</string>
+    <string name="check_live_update_found">Nalezena nová verze: %1$s</string>
+    <string name="version_current_badge">Aktuální</string>
+    <string name="app_screenshots">Snímky obrazovky</string>
+
+    <!-- Rating and Comments -->
+    <string name="app_rating_title">Ohodnotit tuto aplikaci</string>
+    <string name="app_rating_desc">Řekněte ostatním, co si myslíte</string>
+    <string name="comments_title">Hodnocení a recenze</string>
+    <string name="write_comment_hint">Napsat komentář...</string>
+    <string name="post_comment">Publikovat</string>
+
+    <!-- Ads and Suggestions -->
+    <string name="ad_label">Sponzorováno</string>
+    <string name="details_suggested_apps_title">Doporučené aplikace</string>
+
+    <!-- GitHub Authentication -->
+    <string name="github_sheet_title">Ověření GitHubu</string>
+    <string name="github_sheet_desc">Přihlaste se přes GitHub, abyste mohli komentovat a reagovat.</string>
+    <string name="github_oauth_btn">Přihlásit se přes GitHub</string>
+    <string name="github_token_label">Osobní přístupový token (PAT)</string>
+    <string name="github_token_hint">ghp_xxxxxxxxxxxx</string>
+    <string name="github_token_btn">Přihlásit se pomocí Tokenu</string>
+    <string name="github_or_divider">NEBO</string>
+    <string name="github_logged_in_as">Přihlášen jako</string>
+    <string name="github_rate_limit">@string/token_status_active</string>
+
+    <!-- Account & Token Status -->
+    <string name="token_status_active">Aktivní</string>
+    <string name="token_status_inactive">Neaktivní</string>
+    <string name="btn_delete_token">Odstranit token</string>
+    <string name="btn_my_account">Můj účet</string>
+    <string name="github_token_status">Stav tokenu:</string>
+    <string name="account_details_brief">Spravujte svůj profil a repozitáře.</string>
+
+    <!-- My Account Screen -->
+    <string name="account_title">Můj profil</string>
+    <string name="account_repos">Repozitáře</string>
+    <string name="account_followers">Sledující</string>
+    <string name="account_following">Sleduji</string>
+    <string name="account_section_repos">Veřejné repozitáře</string>
+    <string name="btn_view_github">Zobrazit na GitHubu</string>
+    <string name="already_on_account">Nyní si prohlížíte profil svého účtu.</string>
+
+    <!-- Library & APK Manager -->
+    <string name="lib_updates_title">Dostupné aktualizace</string>
+    <string name="lib_installed_title">Nainstalované aplikace</string>
+    <string name="lib_bookmarks_title">Uloženo do knihovny</string>
+    <string name="apk_manager_title">Stažené APK</string>
+    <string name="apk_manager_desc">Spravovat stažené instalační soubory.</string>
+    <string name="apk_manager_empty">Zatím žádné stažené soubory APK.</string>
+    <string name="apk_manager_open_failed">Nepodařilo se otevřít aplikaci.</string>
+    <string name="apk_manager_install_success">Úspěšně nainstalováno.</string>
+    <string name="apk_manager_delete_title">Odstranit soubor</string>
+    <string name="apk_manager_delete_confirm">Odstranit \"%1$s\" z tohoto zařízení? Tuto akci nelze vrátit zpět.</string>
+    <string name="apk_manager_delete_failed">Nepodařilo se odstranit soubor.</string>
+    <string name="apk_manager_open">Otevřít</string>
+    <string name="apk_manager_install">Instalovat</string>
+    <string name="action_cancel">Zrušit</string>
+    <string name="toast_installed">Úspěšně nainstalováno.</string>
+    <string name="toast_uninstalled">Úspěšně odinstalováno.</string>
+    <string name="toast_updated">Úspěšně aktualizováno.</string>
+    <string name="toast_opened">Otevřeno.</string>
+    <string name="store_cannot_open">Nepodařilo se otevřít aplikaci.</string>
+    <string name="store_download_failed">Pro tuto aplikaci momentálně není k dispozici žádný platný odkaz ke stažení.</string>
+    <string name="store_error_generic">Něco se pokazilo. Zkuste to prosím znovu.</string>
+    <string name="apk_path">Cesta: Download/shizucorefetch</string>
+    <string name="apk_action_delete">Odstranit</string>
+    <string name="action_back">Zpět</string>
+    <string name="action_share">Sdílet</string>
+    <string name="action_open_folder">Otevřít složku</string>
+    <string name="error_open_folder">Nepodařilo se otevřít správce souborů.</string>
+    <string name="toast_download_complete">Stahování dokončeno: %1$s</string>
+    <string name="toast_download_failed">Stahování selhalo: %1$s</string>
+
+    <string name="hub_action_check_permission">Zkontrolovat oprávnění</string>
+    <string name="hub_silent_install_title">Způsob instalace</string>
+    <string name="hub_silent_install_enabled">Tichá instalace : Povolena (Shizuku)</string>
+    <string name="hub_silent_install_disabled">Tichá instalace : Zakázána (Systém)</string>
+    <string name="hub_warning_permissions">Ujistěte se, že jsou v nastavení systému udělena všechna požadovaná oprávnění, aby Shizuku a tichá instalace fungovaly bezchybně.</string>
+    <string name="hub_action_open_settings">Otevřít nastavení aplikace</string>
+
+    <string name="dev_profile_title">Profil vývojáře</string>
+    <string name="dev_role_subtitle">Android Vývojář &amp; UI/UX Designér</string>
+    <string name="dev_info_title">Kontaktní informace</string>
+    <string name="dev_email_label">E-mail</string>
+    <string name="dev_website_label">Webová stránka</string>
+    <string name="dev_portfolio_label">Portfolio</string>
+    <string name="dev_social_title">Sociální média</string>
+    <string name="dev_apps_title">Aplikace vývojáře</string>
+
+    <string name="rating_login_warning">Pro ohodnocení této aplikace se prosím přihlaste pomocí GitHubu.</string>
+    <string name="rating_install_required">Nejprve aplikaci nainstalujte, abyste ji mohli po vyzkoušení ohodnotit.</string>
+    <string name="comments_login_warning">Pro zanechání komentáře se prosím přihlaste pomocí GitHubu.</string>
+    <string name="comments_empty">Zatím žádné komentáře. Buďte první, kdo něco napíše!</string>
+    <string name="comment_reply">Odpovědět</string>
+    <string name="comment_delete">Odstranit</string>
+    <string name="comment_edit">Upravit</string>
+    <string name="comment_save">Uložit</string>
+    <string name="comment_cancel">Zrušit</string>
+    <string name="comment_admin_hide">Skrýt z obchodu</string>
+    <string name="comment_admin_unhide">Zobrazit</string>
+    <string name="comment_hidden_badge">Skryto (pouze admin)</string>
+
+    <string name="dev_word_title">Poznámka vývojáře</string>
+    <string name="dev_word_desc">Děkuji za váš zájem o mé aplikace! Tato aplikace byla vytvořena tak, aby uživatelům Shizuku poskytla co nejlepší zážitek se silným důrazem na vysoký výkon a moderní design.</string>
+    <string name="dev_bio_title">O vývojáři</string>
+    <string name="dev_bio_desc">Softwarový inženýr se specializací na vývoj aplikací pro Android a moderní UI/UX design. Hluboce nadšený pro psaní čistého kódu a vytváření inovativních softwarových řešení.</string>
+
+    <string name="github_login_title">github.com</string>
+    <string name="github_error_connection">Nepodařilo se připojit k GitHubu. Zkontrolujte připojení k internetu.</string>
+    <string name="github_error_state_mismatch">Bezpečnostní ověření selhalo (neshoda stavu). Operace byla zrušena pro vaši ochranu.</string>
+    <string name="github_error_no_code">Autorizační kód nebyl z GitHubu přijat.</string>
+
+    <string name="chooser_share_apk">Sdílet APK</string>
+    <string name="chooser_open_folder">Otevřít složku</string>
+
+    <!-- Dynamic sections and popup -->
+    <string name="section_top_downloads">Nejvíce stahované</string>
+    <string name="section_top_rated">Nejlépe hodnocené</string>
+    <string name="section_trusted_apps">Důvěryhodné aplikace (ShizuCoreFetch)</string>
+    <string name="section_all_apps">Všechny aplikace</string>
+    <string name="comments_show_more">Zobrazit více komentářů (%1$d)</string>
+    <string name="comments_hide">Skrýt komentáře</string>
+    <string name="ad_external_link_desc">Opravdu chcete přejít na následující externí odkaz?\n\n%1$s</string>
+    <string name="action_continue">Pokračovat</string>
+    <string name="action_go_to_library">Přejít do knihovny</string>
+    <string name="apk_delete_dialog_title">Odstranit soubor APK</string>
+    <string name="apk_delete_dialog_msg">Opravdu chcete smazat \"%1$s\"? Tuto akci nelze vrátit zpět.</string>
+    <string name="account_no_android_repos_title">Zatím žádné repozitáře pro Android!</string>
+    <string name="account_no_android_repos_desc">Nic není příliš těžké, když se neustále učíte. Pokud se chcete ponořit do kreativity vývoje pro Android, Siwane Blog (siwane.xyz) nabízí perfektní výchozí bod pro vaši cestu.</string>
+    <string name="action_visit_blog">Navštívit blog</string>
+    <string name="hub_binder_root_warning">Verze Binderu starší než 11 striktně vyžadují k řádnému fungování práva Root.</string>
+    <string name="hub_silent_install_requires_shizuku">Vyžaduje, aby byl nejprve povolen Shizuku</string>
+    <string name="hub_guide_main_title">Metody aktivace Shizuku</string>
+    <string name="hub_guide_wireless_title">Bezdrátové ladění (Bez PC)</string>
+    <string name="hub_guide_wireless_step1">Otevřete Možnosti pro vývojáře v nastavení vašeho zařízení.</string>
+    <string name="hub_guide_wireless_step2">Povolte \'Bezdrátové ladění\'.</string>
+    <string name="hub_guide_wireless_step3">Otevřete oficiální aplikaci Shizuku a klepněte na \'Párovat\'.</string>
+    <string name="hub_guide_pc_title">Přes počítač (ADB)</string>
+    <string name="hub_guide_pc_step1">Povolte \'Ladění USB\' v Možnostech pro vývojáře.</string>
+    <string name="hub_guide_pc_step2">Připojte telefon k PC a otevřete Terminál.</string>
+    <string name="hub_guide_pc_step3">Zkopírujte aktivační příkaz z oficiální aplikace Shizuku a vložte jej do terminálu.</string>
+    <string name="hub_guide_root_title">Přes práva Root</string>
+    <string name="hub_guide_root_step1">Otevřete oficiální aplikaci Shizuku.</string>
+    <string name="hub_guide_root_step2">V sekci Root klepněte na \'Start\'.</string>
+    <string name="hub_guide_root_step3">Udělte aplikaci práva root přes Magisk nebo KernelSU.</string>
+    <string name="dev_paypal">PayPal</string>
+    <string name="share_subject">Aplikace ShizuCoreFetch</string>
+    <string name="share_text">Stáhněte si nejnovější verzi ShizuCoreFetch:\nhttps://github.com/elhizazi1/ShizuCoreFetch/releases/latest</string>
+    <string name="share_chooser_title">Sdílet aplikaci přes...</string>
+    <string name="worker_error_prefix">Připojení selhalo: %1$s</string>
+    <string name="update_available">Nejnovější verze k dispozici: %1$s</string>
+    <string name="update_error_http">Nepodařilo se zkontrolovat aktualizace (HTTP %1$d).</string>
+    <string name="update_error_connection">Chyba připojení při kontrole aktualizací.</string>
+    <string name="filter_default">Výchozí</string>
+    <string name="filter_top_rated">Nejlépe hodnocené</string>
+    <string name="filter_top_downloads">Nejvíce stahované</string>
+    <string name="filter_trusted">Důvěryhodné</string>
+    <string name="filter_newest">Nejnovější</string>
+    <string name="notif_channel_ops_name">Operace obchodu</string>
+    <string name="notif_channel_ops_desc">Oznámení o stahování, instalaci a odinstalaci</string>
+    <string name="notif_channel_updates_name">Aktualizace aplikací</string>
+    <string name="notif_channel_updates_desc">Upozornění, když jsou k dispozici nové aktualizace aplikací</string>
+    <string name="notif_download_progress">Stahování: %1$d%%</string>
+    <string name="notif_installing">Instalace na pozadí...</string>
+    <string name="notif_updates_available_title">Jsou k dispozici nové aktualizace</string>
+    <string name="notif_updates_available_msg">%1$d aplikací potřebuje aktualizaci</string>
+    
+    <!-- GitHub API Explanation Dialog -->
+    <string name="github_explanation_title">Transparentnost a limity GitHub API</string>
+    <string name="github_explanation_body">Katalog CoreFetch a veřejné komentáře můžete prohlížet bez přihlášení. Na přímé požadavky na GitHub se stále vztahují jeho limity.\n\nPřihlaste se přes GitHub, abyste mohli komentovat a reagovat.</string>
+    <string name="github_explanation_agree">Rozumím, souhlasím</string>
+    <string name="github_explanation_contact">Kontaktovat vývojáře</string>
+    <string name="details_tech_tags">Štítky</string>
+    <string name="details_tech_min_sdk">Min SDK</string>
+    <string name="details_tech_license">Licence</string>
+    <string name="details_tech_source">Zdroj</string>
+    <string name="details_tech_open_source">Open Source</string>
+    <string name="details_tech_privilege">Oprávnění</string>
+    <string name="details_tech_requires_shizuku">Vyžaduje Shizuku</string>
+    <string name="dev_donate">Podpora a dary</string>
+    <string name="details_tech_target_sdk">Cílové SDK</string>
+    <string name="details_changelog_title">Co je nového</string>
+    <string name="online_status">Online</string>
+    <string name="offline_status">Offline</string>
+    <string name="store_offline_message">Jste offline. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="proxy_info_title">Transparentnost: Jak to funguje</string>
+    <string name="proxy_info_desc">Katalog CoreFetch a veřejné komentáře můžete prohlížet bez přihlášení. Na přímé požadavky na GitHub se stále vztahují jeho limity.\n\nPřihlaste se přes GitHub, abyste mohli komentovat a reagovat.</string>
+
+    <!-- AI Description (Gemini) -->
+    <string name="settings_ai_title">Popis AI (Gemini)</string>
+    <string name="settings_ai_desc">Přidejte své vlastní bezplatné klíče Gemini API, aby aplikace mohla na vyžádání vysvětlit popis jakékoli aplikace ve vašem jazyce. Klíče jsou na vašem zařízení uloženy šifrovaně a jsou odesílány přímo do Googlu — nikdy přes naše servery.</string>
+    <string name="settings_ai_key_label">Klíč Gemini API</string>
+    <string name="settings_ai_key_hint">AIzaSy... (vložte několik, oddělených čárkami)</string>
+    <string name="settings_ai_key_save">Přidat klíč(e)</string>
+    <string name="settings_ai_key_remove">Odstranit</string>
+    <string name="settings_ai_key_get">Získejte bezplatný klíč z Google AI Studio</string>
+    <string name="settings_ai_status_active">Aktivní</string>
+    <string name="settings_ai_status_inactive">Nenastaveno</string>
+    <string name="settings_ai_system_lang_title">Použít jazyk zařízení</string>
+    <string name="settings_ai_system_lang_desc">Generujte popisy AI ve skutečném jazyce vašeho telefonu, i když nepatří mezi podporované jazyky uživatelského rozhraní aplikace.</string>
+    <string name="settings_ai_keys_count">%1$d/%2$d klíčů přidáno</string>
+    <string name="settings_ai_multi_key_desc">Přidejte až 5 klíčů z různých účtů Google, oddělených čárkami. Pokud se kvóta jednoho klíče vyčerpá, aplikace se automaticky přepne na další — to je nejlepší způsob, jak se vyhnout chybám kvóty.</string>
+    <string name="settings_ai_keys_full">Bylo dosaženo maxima 5 klíčů.</string>
+    <string name="settings_ai_remove_all">Odstranit všechny klíče</string>
+    <string name="settings_clear_cache">Vymazat mezipaměť aplikace</string>
+    <string name="settings_clear_cache_ready">Nyní k dispozici! Můžete vymazat mezipaměť.</string>
+    <string name="settings_clear_cache_wait">Z důvodu ochrany serverů k dispozici pouze v minutě %1$s.</string>
+    <string name="shortcut_library">Knihovna</string>
+    <string name="shortcut_apk_manager">Soubory APK</string>
+    <string name="shortcut_settings">Nastavení</string>
+
+    <string name="error_github_no_release">Tento repozitář nemá na GitHubu publikovány žádné verze (releases).</string>
+    <string name="error_github_rate_limit">Nyní se nelze připojit k GitHubu (byl překročen limit požadavků). Zkuste to prosím znovu později.</string>
+    <string name="error_github_empty_response">Od GitHubu byla přijata prázdná odpověď.</string>
+    <string name="error_github_no_apk">V této verzi nebyl nalezen žádný soubor APK.</string>
+
+    <string name="details_permissions_title">Oprávnění aplikace</string>
+    <string name="details_permissions_unknown">Oprávnění této varianty zatím nejsou k dispozici.</string>
+    <string name="details_permissions_none">V tomto APK nejsou deklarována žádná oprávnění.</string>
+    <string name="details_permissions_manifest">Oprávnění jsou uvedena v souboru APK. Nemusí být na zařízení udělena.</string>
+    <string name="details_permissions_hide">Skrýt oprávnění</string>
+    <string name="details_permissions_show">Zobrazit oprávnění (%1$d)</string>
+    <string name="details_permissions_sdk_range">API %1$d–%2$d</string>
+    <string name="details_permissions_sdk_min">API %1$d a vyšší</string>
+    <string name="details_permissions_sdk_max">Do API %1$d</string>
+    <string name="details_permissions_choose">Vyberte variantu</string>
+    <string name="permission_label_shizuku">Přístup k Shizuku</string>
+    <string name="permission_label_google_services">Čtení nastavení služeb Google</string>
+    <string name="moderation_unban_app">Zrušit zákaz aplikace</string>
+    <string name="moderation_ban_app">Zakázat aplikaci v obchodě</string>
+    <string name="moderation_ban_user">Zakázat uživatele %1$s</string>
+    <string name="moderation_ban_user_effect">Po dobu zákazu tento uživatel nemůže přidávat komentáře.</string>
+    <string name="moderation_ban_app_named">Zakázat %1$s v obchodě</string>
+    <string name="moderation_ban_app_effect">Po dobu zákazu bude aplikace v obchodě skryta.</string>
+    <string name="moderation_banned">Zakázáno</string>
+    <string name="moderation_ban_author">Zakázat autora</string>
+    <string name="moderation_reason">Důvod (nepovinný)</string>
+    <string name="moderation_confirm">Potvrdit zákaz</string>
+    <string name="invalid_link">Tento odkaz je neplatný.</string>
+    <string name="moderation_one_day">Jeden den</string>
+    <string name="moderation_days">Počet dní: %1$d</string>
+    <string name="moderation_permanent">Trvalý zákaz</string>
+    <string name="moderation_comments">Správa komentářů</string>
+    <string name="moderation_no_comments">Zatím žádné komentáře.</string>
+    <string name="moderation_unban_author">Zrušit zákaz autora</string>
+    <string name="moderation_delete_comment">Smazat komentář</string>
+    <string name="moderation_delete_irreversible">Smazání nelze vzít zpět.</string>
+    <string name="settings_clear_cache_dev">Režim vývojáře: mezipaměť lze vymazat kdykoli.</string>
+    <string name="settings_clear_cache_done">Mezipaměť vymazána. Obnovte obchod tažením dolů.</string>
+    <string name="apk_public_save_failed">APK se nepodařilo uložit do Download/ShizuCoreFetch.</string>
+    <string name="details_tech_source_type">Typ zdrojového kódu</string>
+    <string name="details_tech_source_available">Zdrojový kód dostupný</string>
+    <string name="details_tech_source_closed">Uzavřený zdrojový kód</string>
+    <string name="details_tech_source_not_found">Veřejný zdrojový kód nenalezen</string>
+    <string name="details_tech_source_unverified">Nepotvrzeno</string>
+    <string name="shizuku_required">Shizuku je vyžadováno</string>
+    <string name="shizuku_optional">Shizuku je volitelné</string>
+    <string name="shizuku_secondary">Shizuku pro doplňkové funkce</string>
+    <string name="comments_rate_limited">Dosažen limit GitHubu. Zkuste to později.</string>
+    <string name="comments_forbidden">GitHub odmítl přístup. Zkontrolujte oprávnění účtu.</string>
+    <string name="comments_unavailable">Komentáře jsou dočasně nedostupné. Zkuste to později.</string>
+    <string name="section_added">Nedávno přidané</string>
+    <string name="section_updated">Nedávno aktualizované</string>
+    <string name="section_stars">Nejvíce hvězdiček na GitHubu</string>
+    <string name="see_all_apps">Zobrazit vše</string>
+    <string name="browse_all_apps">Procházet všechny aplikace</string>
+    <string name="store_home">Úvod obchodu</string>
+    <string name="shizuku_unclassified">Shizuku · nezařazeno</string>
+    <string name="home_classic_selection">Výběr obchodu</string>
+    <string name="shizuku_pending">Shizuku · zatím neověřeno</string>
+    <string name="catalog_download_apk">Stáhnout APK</string>
+    <string name="catalog_saved_to_library">APK uloženo do knihovny</string>
+    <string name="catalog_stats_github_stars">Hvězdičky na GitHubu</string>
+    <string name="catalog_stats_apk_downloads">Stažení APK</string>
+    <string name="hub_bypass_verifier_title">Přeskočit kontrolu Play Protect</string>
+    <string name="hub_bypass_verifier_desc">Dočasně přeskočí kontrolu instalací typu ADB. Používejte pouze u důvěryhodných aplikací.</string>
+    <string name="install_blocked_play_protect">Google Play Protect instalaci zablokoval.</string>
+    <string name="install_blocked_play_protect_bypassed">Google Play Protect instalaci stále blokuje.</string>
+    <string name="install_failed_with_code">Instalace selhala (%1$s)</string>
+    <string name="access_close">Zavřít</string>
+    <string name="access_previous">Předchozí</string>
+    <string name="access_next">Další</string>
+    <string name="access_star">Hvězda %1$d</string>
+    <string name="access_save_library">Uložit do knihovny</string>
+    <string name="access_about">O aplikaci</string>
+    <string name="vt_toggle_details">Zobrazit nebo skrýt podrobnosti detekcí</string>
+    <string name="vt_title">Kontrola VirusTotal</string>
+    <string name="vt_level_clean">Žádné detekce</string>
+    <string name="vt_level_low">Málo detekcí</string>
+    <string name="vt_level_medium">Některé detekce</string>
+    <string name="vt_level_high">Mnoho detekcí</string>
+    <string name="vt_badge_description">VirusTotal: %1$d z %2$d enginů označilo tento soubor</string>
+    <string name="vt_engines">%1$d z %2$d enginů označilo tento soubor</string>
+    <string name="vt_scanned_on">Zkontrolováno: %1$s</string>
+    <string name="vt_open_report">Otevřít zprávu VirusTotal</string>
+    <string name="vt_disclaimer">Automatický výsledek, pouze orientační. Detekce neznamená vždy, že je aplikace škodlivá.</string>
+    <string name="vt_not_scanned">Pro tuto verzi zatím není výsledek VirusTotal. Aplikace z F-Droid, IzzyOnDroid a Google Play se nekontrolují.</string>
+    <string name="vt_stat_malicious">Varování</string>
+    <string name="vt_badge_alerts">Varování: %1$d</string>
+    <string name="vt_stat_suspicious">Podezřelé</string>
+    <string name="vt_stat_harmless">Neškodné</string>
+    <string name="vt_stat_undetected">Nezjištěno</string>
+    <string name="purchase_title">Podrobnosti nákupu</string>
+    <string name="purchase_paid">Placená aplikace. Cenu a nákup zajišťuje vývojář nebo obchod.</string>
+    <string name="purchase_iap">Instalace zdarma, nabízí nákupy v aplikaci.</string>
+    <string name="purchase_open_play">Stránka Google Play</string>
+    <string name="purchase_open_site">Web vývojáře</string>
+    <string name="purchase_note">Ceny se mohou měnit a lišit podle regionu. CoreFetch nezpracovává platby.</string>
+    <string name="catalog_apk_unavailable">Nedostupné</string>
+    <string name="repro_title">Reprodukovatelné sestavení</string>
+    <string name="repro_verified_by">Ověřeno: %1$s</string>
+    <string name="repro_declared">Uvedeno vývojářem</string>
+    <string name="repro_explain">Reprodukovatelné sestavení znamená, že sestavení ze zdrojového kódu aplikace vytvoří stejné APK, jaké je zveřejněno, takže si to může kdokoli nezávisle ověřit.</string>
+    <string name="repro_open_proof">Otevřít důkaz</string>
+    <string name="repro_note_verified">Tento výsledek pochází z externího záznamu. CoreFetch aplikaci sám nesestavil ani neověřil.</string>
+    <string name="repro_note_declared">Jde o prohlášení samotného vývojáře. CoreFetch jej neověřil.</string>
+</resources>

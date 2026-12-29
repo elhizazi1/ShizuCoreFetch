@@ -1,0 +1,3 @@
+<resources>
+    <string name="library_update_badge_description">Available updates: %1$d</string>
+</resources>

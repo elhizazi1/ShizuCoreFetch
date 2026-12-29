@@ -1,1 +1,1 @@
-Shizukuベースの高度なAndroidアプリマネージャー＆インストーラー。
+Shizuku 対応アプリを探し、Android で更新や APK を管理できます。

@@ -1,0 +1,3 @@
+<resources>
+    <string name="library_update_badge_description">可用更新：%1$d</string>
+</resources>

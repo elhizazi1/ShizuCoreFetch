@@ -1,0 +1,16 @@
+<resources>
+    <string name="hub_install_policy_title">Shizuku 安装器</string>
+    <string name="hub_install_policy_ready">Shizuku 已就绪，可以安装和更新应用。</string>
+    <string name="hub_install_policy_waiting">请启动 Shizuku 并授予权限，然后安装或更新应用。</string>
+    <string name="hub_installer_attribution_title">记录的安装器名称</string>
+    <string name="hub_installer_attribution_desc">选择向 Android 报告的安装器名称。此设置不会更改 APK 的实际来源。</string>
+    <string name="hub_installer_attribution_record_corefetch">将 CoreFetch 记录为安装器</string>
+    <string name="hub_installer_attribution_package">安装器软件包名称</string>
+    <string name="hub_installer_attribution_default">系统默认</string>
+    <string name="hub_installer_attribution_corefetch">CoreFetch</string>
+    <string name="hub_auto_update_title">自动更新</string>
+    <string name="hub_auto_update_desc">商店打开时下载并安装可用更新，不改变检查时间。会跳过不兼容或未经验证的更新。</string>
+    <string name="hub_auto_update_off">关闭</string>
+    <string name="hub_auto_update_wifi">仅通过 Wi-Fi</string>
+    <string name="hub_auto_update_mobile">通过 Wi-Fi 和移动数据</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_provider_previous">Previous alternative</string>
+    <string name="catalog_provider_next">Next alternative</string>
+    <string name="catalog_provider_pause">Pause automatic rotation</string>
+    <string name="catalog_provider_resume">Resume automatic rotation</string>
+</resources>

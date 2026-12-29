@@ -1,7 +1,3 @@
-ShizuCoreFetch es una herramienta potente diseñada para gestionar e instalar aplicaciones Android sin problemas. Utilizando la API de Shizuku, te permite eludir las restricciones de instalación estándar y gestionar tus aplicaciones como un profesional.
+Explora el catálogo CoreFetch en Android. Usa la búsqueda y los filtros para encontrar aplicaciones compatibles con Shizuku. Consulta sus notas de versión, variantes de APK y permisos solicitados cuando estén disponibles.
 
-**Características principales:**
-- Instalaciones silenciosas y en segundo plano de APK mediante Shizuku.
-- Obtén y descarga las últimas versiones de aplicaciones directamente desde GitHub.
-- Cartera local de APK para gestionar, extraer y compartir aplicaciones.
-- Interfaz de usuario rápida y adaptable con Material Design.
+Guarda tus APK en la biblioteca y usa Shizuku para instalar o actualizar aplicaciones compatibles. También puedes explorar el catálogo en la [web de CoreFetch](https://corefetch.siwane.xyz/).

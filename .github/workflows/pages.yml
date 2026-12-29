@@ -1,0 +1,40 @@
+name: Deploy public website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate public metadata tools
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node tests/builder.test.js
+      - uses: actions/configure-pages@v5
+      - name: Stage public site only
+        run: python scripts/stage_pages.py "${{ runner.temp }}/public-site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/public-site
+      - uses: actions/deploy-pages@v4
+        id: deployment

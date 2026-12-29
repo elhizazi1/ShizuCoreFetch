@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="app_name">ShizuCoreFetch</string>
+    <string name="store_name">CoreFetch</string>
+    <string name="nav_store">Mağaza</string>
+    <string name="nav_shizuku">Shizuku</string>
+    <string name="nav_library">Kitaplık</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <string name="search_placeholder">Uygulamaları ve modülleri ara...</string>
+
+    <!-- Shizuku Status -->
+    <string name="shizuku_active">Aktif</string>
+    <string name="shizuku_stopped">Durduruldu</string>
+    <string name="shizuku_needed">Gerekli</string>
+    <string name="shizuku_granted">İzin Verildi</string>
+    <string name="shizuku_label">Shizuku</string>
+    <string name="shizucorefetch_label">ShizuCoreFetch</string>
+
+    <!-- Authentication -->
+    <string name="github_login">Giriş Yap</string>
+    <string name="github_logout">Çıkış Yap</string>
+
+    <!-- Settings Labels -->
+    <string name="settings_theme_mode">Tema Modu</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_system">Sistem</string>
+    <string name="settings_custom_hex">Özel Hex</string>
+    <string name="settings_ui_scale">Arayüz Ölçeği</string>
+    <string name="settings_about">Uygulama Hakkında</string>
+
+    <!-- App Details (Base) -->
+    <string name="details_install">Yükle</string>
+    <string name="details_download">İndir</string>
+    <string name="details_github_link">GitHub</string>
+    <string name="app_details_title">Uygulama Detayları</string>
+    <string name="stats_stars">Yıldız</string>
+    <string name="stats_downloads">İndirme</string>
+    <string name="stats_category">Kategori</string>
+    <string name="stats_size">Boyut</string>
+    <string name="btn_github">GitHub</string>
+    <string name="overview_title">Genel Bakış</string>
+    <string name="recent_releases_title">Sürümler</string>
+    <string name="featured_badge">ÖNE ÇIKAN</string>
+    <string name="install_service">Kurulum Hizmeti</string>
+    <string name="empty_no_repos">Depo bulunamadı</string>
+    <string name="retry">Tekrar Dene</string>
+
+    <!-- Shizuku Hub -->
+    <string name="shizuku_permission_req_title">Shizuku İzni Gerekli</string>
+    <string name="shizuku_permission_req_desc">Bu uygulama, düzgün çalışmak ve modülleri yüklemek için Shizuku binder aracılığıyla yüksek sistem ayrıcalıkları gerektirir.</string>
+    <string name="hub_status_running">Shizuku Servisi Çalışıyor</string>
+    <string name="hub_status_stopped">Shizuku Servisi Durduruldu</string>
+    <string name="hub_permission_label">İzin Durumu</string>
+    <string name="hub_binder_label">Binder Arayüzü</string>
+    <string name="hub_guide_title">Kablosuz Hata Ayıklama Kurulum Rehberi</string>
+    <string name="hub_guide_step1">Android cihaz ayarlarınızdan Geliştirici Seçenekleri\'ni etkinleştirin.</string>
+    <string name="hub_guide_step2">Geliştirici Seçenekleri içinden Kablosuz Hata Ayıklama\'yı açın.</string>
+    <string name="hub_guide_step3">Shizuku uygulamasını açın ve Kablosuz Hata Ayıklama\'yı kullanarak cihazınızı eşleştirin.</string>
+    <string name="refresh">Yenile</string>
+
+    <!-- Library -->
+    <string name="library_title">Kaydedilen Kitaplık</string>
+    <string name="library_empty_title">Kitaplığınız boş</string>
+    <string name="library_empty_desc">En sevdiğiniz Shizuku araçlarını ve depolarını Mağaza\'dan buraya hızlı ve kolay bir şekilde erişmek için yer imlerine ekleyin.</string>
+
+    <!-- Settings Explanations -->
+    <string name="settings_appearance">Görünüm ve Görsel Tema</string>
+    <string name="settings_preset_color">Ana Tema Rengi</string>
+    <string name="settings_gas_title">Worker API ve Yük Dengeleyici</string>
+    <string name="settings_gas_endpoint">@string/catalog_worker_url</string>
+    <string name="settings_gas_active">Çevrimiçi</string>
+    <string name="settings_gas_inactive">Çevrimdışı</string>
+    <string name="settings_gas_checking">Kontrol ediliyor…</string>
+    <string name="settings_quota_title">GitHub API Kotası</string>
+    <string name="settings_quota_loading">Gerçek kota verileri yükleniyor…</string>
+    <string name="settings_quota_used">%1$d / %2$d kullanıldı</string>
+    <string name="settings_quota_remaining">%1$d kaldı</string>
+    <string name="settings_quota_reset">%1$s itibarıyla sıfırlanır</string>
+    <string name="github_auth_title">GitHub Hesabı Kimlik Doğrulaması</string>
+    <string name="github_auth_desc">Yorum yapmak ve tepki vermek için GitHub hesabınızı bağlayın veya kişisel erişim belirteci (PAT) girin.</string>
+    <string name="about_version">ShizuCoreFetch v%1$s</string>
+    <string name="about_package">xyz.siwane.shizucorefetch</string>
+    <string name="theme_mode_title">Görüntüleme Modu</string>
+    <string name="main_theme_color_title">Renk Paleti</string>
+
+    <!-- Colors -->
+    <string name="color_amethyst">Ametist</string>
+    <string name="color_emerald">Zümrüt</string>
+    <string name="color_sapphire">Safir</string>
+    <string name="color_siwane">Siwane</string>
+    <string name="color_crimson">Kızıl</string>
+    <string name="color_sunset">Gün Batımı</string>
+
+    <!-- UI Controls -->
+    <string name="btn_dynamic_m3">Dinamik M3</string>
+    <string name="btn_custom_hex">Özel Hex</string>
+    <string name="ui_scale_title">Arayüz ve Yazı Tipi Ölçeği</string>
+    <string name="ui_scale_desc_text">Optimum göz rahatlığı ve daha iyi kullanılabilirlik için arayüz öğelerinin ve yazı tiplerinin ölçeklendirmesini ayarlayın.</string>
+    <string name="settings_language">Uygulama Dili</string>
+
+    <!-- Developer & Support -->
+    <string name="dev_support_title">Geliştirici ve Destek</string>
+    <string name="dev_name">Jamal El Hizazi</string>
+    <string name="dev_website">siwane.xyz - Resmi Site</string>
+    <string name="dev_github">GitHub - elhizazi1</string>
+    <string name="dev_email">jamal@elhizazi.me</string>
+    <string name="about_app_title">Uygulama Hakkında</string>
+    <string name="about_privacy">Gizlilik Politikası</string>
+    <string name="about_terms">Kullanım Şartları</string>
+    <string name="about_share">Uygulamayı Paylaş</string>
+    <string name="about_update">Güncellemeleri Kontrol Et</string>
+
+    <!-- For Developers -->
+    <string name="for_developers_title">Geliştiriciler İçin</string>
+    <string name="for_developers_desc">Shizuku uygulamanızın Mağazamızda otomatik olarak dizine eklenmesi için bu tam konuları GitHub deponuza ekleyin:</string>
+    <string name="topic_shizuku">shizuku</string>
+    <string name="topic_shizucorefetch">shizucorefetch</string>
+
+    <!-- Custom Hex Popup -->
+    <string name="custom_hex_title">Özel Tema Rengi</string>
+    <string name="custom_hex_label">HEX Kodu (örn. #FF0055)</string>
+    <string name="custom_hex_apply">Rengi Uygula</string>
+    <string name="custom_hex_invalid">Geçersiz HEX Kodu</string>
+    <string name="color_picker_hint">Tercih ettiğiniz rengi mükemmel bir şekilde seçmek için renk çarkının herhangi bir yerine dokunun veya sürükleyin.</string>
+
+    <!-- Store Categories -->
+    <string name="cat_all">Tümü</string>
+    <string name="action_retry">Tekrar Dene</string>
+    <string name="store_no_results">Uygulama bulunamadı</string>
+    <string name="cat_system">Sistem</string>
+    <string name="cat_utility">Araçlar</string>
+    <string name="cat_development">Geliştirme</string>
+    <string name="cat_customization">Kişiselleştirme</string>
+
+    <!-- App Details Actions & Sections -->
+    <string name="action_open">Aç</string>
+    <string name="action_update">Güncelle</string>
+    <string name="action_uninstall">Kaldır</string>
+    <string name="action_website">Web Sitesi</string>
+    <string name="app_description_title">Bu uygulama hakkında</string>
+    <string name="ai_describe_action">Yapay Zeka ile Açıkla</string>
+    <string name="ai_explain_changes_action">Değişiklikleri Yapay Zeka ile Açıkla</string>
+    <string name="ai_generating">Oluşturuluyor…</string>
+    <string name="ai_description_badge">Yapay Zeka Tarafından Oluşturuldu</string>
+    <string name="ai_description_show_original">Orijinali Göster</string>
+    <string name="ai_description_retry">Tekrar Dene</string>
+    <string name="ai_error_no_key">Bu özelliği kullanmak için Ayarlar\'dan Gemini API anahtarınızı ekleyin.</string>
+    <string name="ai_error_invalid_key">Geçersiz veya yetkisiz Gemini API anahtarı.</string>
+    <string name="ai_error_quota">Anahtarınız için Gemini kotası aşıldı. Lütfen daha sonra tekrar deneyin.</string>
+    <string name="ai_error_quota_hint">Bunu önlemek için Ayarlar\'a başka bir anahtar ekleyin — uygulama anahtarları otomatik olarak değiştirir.</string>
+    <string name="ai_error_network">Ağ hatası. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="ai_error_generic">Şu anda bir yapay zeka açıklaması oluşturulamadı.</string>
+    <string name="ai_error_generic_changelog">Şu anda bir yapay zeka açıklaması oluşturulamıyor.</string>
+    <string name="version_history_title">Sürüm Geçmişi</string>
+    <string name="check_live_update_button">GitHub\'ı Kontrol Et</string>
+    <string name="check_live_update_up_to_date">En son sürüme sahipsiniz.</string>
+    <string name="check_live_update_found">Yeni sürüm bulundu: %1$s</string>
+    <string name="version_current_badge">Mevcut</string>
+    <string name="app_screenshots">Ekran Görüntüleri</string>
+
+    <!-- Rating and Comments -->
+    <string name="app_rating_title">Bu uygulamayı değerlendir</string>
+    <string name="app_rating_desc">Düşüncelerinizi başkalarıyla paylaşın</string>
+    <string name="comments_title">Puanlar ve incelemeler</string>
+    <string name="write_comment_hint">Bir yorum yazın...</string>
+    <string name="post_comment">Gönder</string>
+
+    <!-- Ads and Suggestions -->
+    <string name="ad_label">Sponsorlu</string>
+    <string name="details_suggested_apps_title">Önerilen uygulamalar</string>
+
+    <!-- GitHub Authentication -->
+    <string name="github_sheet_title">GitHub Kimlik Doğrulaması</string>
+    <string name="github_sheet_desc">Yorum yapmak ve tepki vermek için GitHub ile oturum açın.</string>
+    <string name="github_oauth_btn">GitHub ile Giriş Yap</string>
+    <string name="github_token_label">Kişisel Erişim Simgesi (PAT)</string>
+    <string name="github_token_hint">ghp_xxxxxxxxxxxx</string>
+    <string name="github_token_btn">Token ile Giriş Yap</string>
+    <string name="github_or_divider">VEYA</string>
+    <string name="github_logged_in_as">Olarak giriş yapıldı:</string>
+    <string name="github_rate_limit">@string/token_status_active</string>
+
+    <!-- Account & Token Status -->
+    <string name="token_status_active">Aktif</string>
+    <string name="token_status_inactive">Pasif</string>
+    <string name="btn_delete_token">Token\'ı Kaldır</string>
+    <string name="btn_my_account">Hesabım</string>
+    <string name="github_token_status">Token Durumu:</string>
+    <string name="account_details_brief">Profilinizi ve depolarınızı yönetin.</string>
+
+    <!-- My Account Screen -->
+    <string name="account_title">Profilim</string>
+    <string name="account_repos">Depolar</string>
+    <string name="account_followers">Takipçiler</string>
+    <string name="account_following">Takip Edilenler</string>
+    <string name="account_section_repos">Herkese Açık Depolar</string>
+    <string name="btn_view_github">GitHub\'da Görüntüle</string>
+    <string name="already_on_account">Şu anda hesap profilinizi görüntülüyorsunuz.</string>
+
+    <!-- Library & APK Manager -->
+    <string name="lib_updates_title">Güncellemeler Mevcut</string>
+    <string name="lib_installed_title">Yüklü Uygulamalar</string>
+    <string name="lib_bookmarks_title">Kitaplığa Kaydedilenler</string>
+    <string name="apk_manager_title">İndirilen APK\'lar</string>
+    <string name="apk_manager_desc">İndirilen kurulum dosyalarını yönetin.</string>
+    <string name="apk_manager_empty">Henüz indirilmiş APK dosyası yok.</string>
+    <string name="apk_manager_open_failed">Uygulama açılamadı.</string>
+    <string name="apk_manager_install_success">Başarıyla yüklendi.</string>
+    <string name="apk_manager_delete_title">Dosyayı sil</string>
+    <string name="apk_manager_delete_confirm">Bu cihazdan \"%1$s\" silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="apk_manager_delete_failed">Dosya silinemedi.</string>
+    <string name="apk_manager_open">Aç</string>
+    <string name="apk_manager_install">Yükle</string>
+    <string name="action_cancel">İptal</string>
+    <string name="toast_installed">Başarıyla yüklendi.</string>
+    <string name="toast_uninstalled">Başarıyla kaldırıldı.</string>
+    <string name="toast_updated">Başarıyla güncellendi.</string>
+    <string name="toast_opened">Açıldı.</string>
+    <string name="store_cannot_open">Uygulama açılamadı.</string>
+    <string name="store_download_failed">Bu uygulama için şu anda geçerli bir indirme bağlantısı mevcut değil.</string>
+    <string name="store_error_generic">Bir şeyler ters gitti. Lütfen tekrar deneyin.</string>
+    <string name="apk_path">Yol: Download/shizucorefetch</string>
+    <string name="apk_action_delete">Sil</string>
+    <string name="action_back">Geri</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_open_folder">Klasörü aç</string>
+    <string name="error_open_folder">Dosya yöneticisi açılamadı.</string>
+    <string name="toast_download_complete">İndirme tamamlandı: %1$s</string>
+    <string name="toast_download_failed">İndirme başarısız: %1$s</string>
+
+    <string name="hub_action_check_permission">İzni Kontrol Et</string>
+    <string name="hub_silent_install_title">Yükleme Yöntemi</string>
+    <string name="hub_silent_install_enabled">Sessiz Kurulum : Etkin (Shizuku)</string>
+    <string name="hub_silent_install_disabled">Sessiz Kurulum : Devre Dışı (Sistem)</string>
+    <string name="hub_warning_permissions">Shizuku\'nun ve sessiz kurulumun kusursuz çalışmasını garanti etmek için sistem ayarlarında gerekli tüm izinlerin verildiğinden emin olun.</string>
+    <string name="hub_action_open_settings">Uygulama Ayarlarını Aç</string>
+
+    <string name="dev_profile_title">Geliştirici Profili</string>
+    <string name="dev_role_subtitle">Android Geliştiricisi ve UI/UX Tasarımcısı</string>
+    <string name="dev_info_title">İletişim Bilgileri</string>
+    <string name="dev_email_label">E-posta</string>
+    <string name="dev_website_label">Web Sitesi</string>
+    <string name="dev_portfolio_label">Portföy</string>
+    <string name="dev_social_title">Sosyal Medya</string>
+    <string name="dev_apps_title">Geliştirici Uygulamaları</string>
+
+    <string name="rating_login_warning">Bu uygulamayı değerlendirmek için lütfen GitHub ile giriş yapın.</string>
+    <string name="rating_install_required">Uygulamayı denedikten sonra puanlayabilmek için önce yükleyin.</string>
+    <string name="comments_login_warning">Yorum bırakmak için lütfen GitHub ile giriş yapın.</string>
+    <string name="comments_empty">Henüz yorum yok. İlk yorum yapan siz olun!</string>
+    <string name="comment_reply">Yanıtla</string>
+    <string name="comment_delete">Sil</string>
+    <string name="comment_edit">Düzenle</string>
+    <string name="comment_save">Kaydet</string>
+    <string name="comment_cancel">İptal</string>
+    <string name="comment_admin_hide">Mağazadan gizle</string>
+    <string name="comment_admin_unhide">Göster</string>
+    <string name="comment_hidden_badge">Gizli (sadece yönetici)</string>
+
+    <string name="dev_word_title">Geliştiricinin Notu</string>
+    <string name="dev_word_desc">Uygulamalarıma gösterdiğiniz ilgi için teşekkür ederim! Bu uygulama, yüksek performans ve modern tasarıma güçlü bir odaklanma ile Shizuku kullanıcıları için mümkün olan en iyi deneyimi sunmak üzere oluşturuldu.</string>
+    <string name="dev_bio_title">Geliştirici Hakkında</string>
+    <string name="dev_bio_desc">Android uygulama geliştirme ve modern UI/UX tasarımı konusunda uzmanlaşmış bir yazılım mühendisi. Temiz kod yazma ve yenilikçi yazılım çözümleri oluşturma konusunda derin bir tutkuya sahip.</string>
+
+    <string name="github_login_title">github.com</string>
+    <string name="github_error_connection">GitHub\'a bağlanılamadı. İnternet bağlantınızı kontrol edin.</string>
+    <string name="github_error_state_mismatch">Güvenlik doğrulaması başarısız oldu (durum uyuşmazlığı). Korumak için işlem iptal edildi.</string>
+    <string name="github_error_no_code">Yetkilendirme kodu GitHub\'dan alınamadı.</string>
+
+    <string name="chooser_share_apk">APK\'yı Paylaş</string>
+    <string name="chooser_open_folder">Klasörü Aç</string>
+
+    <!-- Dynamic sections and popup -->
+    <string name="section_top_downloads">En Çok İndirilenler</string>
+    <string name="section_top_rated">En Çok Değerlendirilenler</string>
+    <string name="section_trusted_apps">Güvenilen Uygulamalar (ShizuCoreFetch)</string>
+    <string name="section_all_apps">Tüm Uygulamalar</string>
+    <string name="comments_show_more">Daha fazla yorum göster (%1$d)</string>
+    <string name="comments_hide">Yorumları gizle</string>
+    <string name="ad_external_link_desc">Aşağıdaki harici bağlantıya gitmek istediğinizden emin misiniz?\n\n%1$s</string>
+    <string name="action_continue">Devam Et</string>
+    <string name="action_go_to_library">Kitaplığa Git</string>
+    <string name="apk_delete_dialog_title">APK Dosyasını Sil</string>
+    <string name="apk_delete_dialog_msg">\"%1$s\" silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</string>
+    <string name="account_no_android_repos_title">Henüz Android Deposu Yok!</string>
+    <string name="account_no_android_repos_desc">Öğrenmeye devam ettiğinizde hiçbir şey çok zor değildir. Android geliştirme yaratıcılığına dalmak istiyorsanız, Siwane Blog (siwane.xyz) yolculuğunuz için mükemmel bir başlangıç ​​noktası sunar.</string>
+    <string name="action_visit_blog">Blogu Ziyaret Et</string>
+    <string name="hub_binder_root_warning">11\'den eski Binder sürümleri, düzgün çalışmak için kesinlikle Root izinleri gerektirir.</string>
+    <string name="hub_silent_install_requires_shizuku">Önce Shizuku\'nun etkinleştirilmesini gerektirir</string>
+    <string name="hub_guide_main_title">Shizuku Etkinleştirme Yöntemleri</string>
+    <string name="hub_guide_wireless_title">Kablosuz Hata Ayıklama (PC Yok)</string>
+    <string name="hub_guide_wireless_step1">Cihaz ayarlarınızdan Geliştirici Seçeneklerini açın.</string>
+    <string name="hub_guide_wireless_step2">\'Kablosuz Hata Ayıklama\'yı etkinleştirin.</string>
+    <string name="hub_guide_wireless_step3">Resmi Shizuku uygulamasını açın ve \'Eşleştir\'e dokunun.</string>
+    <string name="hub_guide_pc_title">Bilgisayar (ADB) Üzerinden</string>
+    <string name="hub_guide_pc_step1">Geliştirici Seçeneklerinden \'USB Hata Ayıklama\'yı etkinleştirin.</string>
+    <string name="hub_guide_pc_step2">Telefonunuzu bilgisayara bağlayın ve Terminali açın.</string>
+    <string name="hub_guide_pc_step3">Resmi Shizuku uygulamasından etkinleştirme komutunu kopyalayın ve terminale yapıştırın.</string>
+    <string name="hub_guide_root_title">Root İzinleri Üzerinden</string>
+    <string name="hub_guide_root_step1">Resmi Shizuku uygulamasını açın.</string>
+    <string name="hub_guide_root_step2">Root bölümünün altındaki \'Başlat\'a dokunun.</string>
+    <string name="hub_guide_root_step3">Magisk veya KernelSU aracılığıyla uygulamaya root izinleri verin.</string>
+    <string name="dev_paypal">PayPal</string>
+    <string name="share_subject">ShizuCoreFetch Uygulaması</string>
+    <string name="share_text">ShizuCoreFetch\'in en son sürümünü indirin:\nhttps://github.com/elhizazi1/ShizuCoreFetch/releases/latest</string>
+    <string name="share_chooser_title">Uygulamayı paylaş...</string>
+    <string name="worker_error_prefix">Bağlantı başarısız: %1$s</string>
+    <string name="update_available">En son sürüm mevcut: %1$s</string>
+    <string name="update_error_http">Güncellemeler kontrol edilemedi (HTTP %1$d).</string>
+    <string name="update_error_connection">Güncellemeler kontrol edilirken bağlantı hatası.</string>
+    <string name="filter_default">Varsayılan</string>
+    <string name="filter_top_rated">En çok oylanan</string>
+    <string name="filter_top_downloads">En çok indirilen</string>
+    <string name="filter_trusted">Güvenilen</string>
+    <string name="filter_newest">En Yeniler</string>
+    <string name="notif_channel_ops_name">Mağaza İşlemleri</string>
+    <string name="notif_channel_ops_desc">İndirme, yükleme ve kaldırma bildirimleri</string>
+    <string name="notif_channel_updates_name">Uygulama Güncellemeleri</string>
+    <string name="notif_channel_updates_desc">Yeni uygulama güncellemeleri mevcut olduğunda uyarılar</string>
+    <string name="notif_download_progress">İndiriliyor: %1$d%%</string>
+    <string name="notif_installing">Arka planda yükleniyor...</string>
+    <string name="notif_updates_available_title">Yeni Güncellemeler Mevcut</string>
+    <string name="notif_updates_available_msg">%1$d uygulamanın güncellenmesi gerekiyor</string>
+    
+    <!-- GitHub API Explanation Dialog -->
+    <string name="github_explanation_title">Şeffaflık ve GitHub API Sınırları</string>
+    <string name="github_explanation_body">CoreFetch kataloğuna göz atmak ve herkese açık yorumları okumak için oturum açmanız gerekmez. Doğrudan GitHub isteklerinde hizmetin sınırları geçerlidir.\n\nYorum yapmak ve tepki vermek için GitHub ile oturum açın.</string>
+    <string name="github_explanation_agree">Anladım, Kabul Ediyorum</string>
+    <string name="github_explanation_contact">Geliştiriciyle İletişime Geç</string>
+    <string name="details_tech_tags">Etiketler</string>
+    <string name="details_tech_min_sdk">Min SDK</string>
+    <string name="details_tech_license">Lisans</string>
+    <string name="details_tech_source">Kaynak</string>
+    <string name="details_tech_open_source">Açık Kaynak</string>
+    <string name="details_tech_privilege">Ayrıcalık</string>
+    <string name="details_tech_requires_shizuku">Shizuku Gerektirir</string>
+    <string name="dev_donate">Destek Ol ve Bağış Yap</string>
+    <string name="details_tech_target_sdk">Hedef SDK</string>
+    <string name="details_changelog_title">Yenilikler</string>
+    <string name="online_status">Çevrimiçi</string>
+    <string name="offline_status">Çevrimdışı</string>
+    <string name="store_offline_message">Çevrimdışısınız. Bağlantınızı kontrol edin ve tekrar deneyin.</string>
+    <string name="proxy_info_title">Şeffaflık: Nasıl çalışır</string>
+    <string name="proxy_info_desc">CoreFetch kataloğuna göz atmak ve herkese açık yorumları okumak için oturum açmanız gerekmez. Doğrudan GitHub isteklerinde hizmetin sınırları geçerlidir.\n\nYorum yapmak ve tepki vermek için GitHub ile oturum açın.</string>
+
+    <!-- AI Description (Gemini) -->
+    <string name="settings_ai_title">Yapay Zeka Açıklaması (Gemini)</string>
+    <string name="settings_ai_desc">Uygulamanın isteğe bağlı olarak herhangi bir uygulamanın açıklamasını kendi dilinizde açıklamasına olanak sağlamak için kendi ücretsiz Gemini API anahtar(lar)ınızı ekleyin. Anahtarlar cihazınızda şifrelenmiş olarak saklanır ve sunucularımız üzerinden asla değil, doğrudan Google\'a gönderilir.</string>
+    <string name="settings_ai_key_label">Gemini API Anahtarı</string>
+    <string name="settings_ai_key_hint">AIzaSy... (virgülle ayırarak birkaç tane yapıştırın)</string>
+    <string name="settings_ai_key_save">Anahtar(lar) Ekle</string>
+    <string name="settings_ai_key_remove">Kaldır</string>
+    <string name="settings_ai_key_get">Google AI Studio\'dan ücretsiz bir anahtar alın</string>
+    <string name="settings_ai_status_active">Aktif</string>
+    <string name="settings_ai_status_inactive">Ayarlanmadı</string>
+    <string name="settings_ai_system_lang_title">Cihaz dilini kullan</string>
+    <string name="settings_ai_system_lang_desc">Uygulamanın desteklenen UI dillerinden biri olmasa bile, yapay zeka açıklamalarını telefonunuzun gerçek dilinde oluşturun.</string>
+    <string name="settings_ai_keys_count">%1$d/%2$d anahtar eklendi</string>
+    <string name="settings_ai_multi_key_desc">Farklı Google hesaplarından virgülle ayrılmış en fazla 5 anahtar ekleyin. Bir anahtarın kotası dolarsa uygulama otomatik olarak diğerine geçer — bu kota hatalarından kaçınmanın en iyi yoludur.</string>
+    <string name="settings_ai_keys_full">Maksimum 5 anahtara ulaşıldı.</string>
+    <string name="settings_ai_remove_all">Tüm anahtarları kaldır</string>
+    <string name="settings_clear_cache">Uygulama Önbelleğini Temizle</string>
+    <string name="settings_clear_cache_ready">Şimdi mevcut! Önbelleği temizleyebilirsiniz.</string>
+    <string name="settings_clear_cache_wait">Sunucuları korumak için sadece %1$s. dakikada kullanılabilir.</string>
+    <string name="shortcut_library">Kitaplık</string>
+    <string name="shortcut_apk_manager">APK Dosyaları</string>
+    <string name="shortcut_settings">Ayarlar</string>
+
+    <string name="error_github_no_release">Bu deponun GitHub\'da yayınlanmış bir sürümü (release) yok.</string>
+    <string name="error_github_rate_limit">Şu anda GitHub\'a bağlanılamıyor (istek sınırı aşıldı). Lütfen daha sonra tekrar deneyin.</string>
+    <string name="error_github_empty_response">GitHub\'dan boş bir yanıt alındı.</string>
+    <string name="error_github_no_apk">Bu sürümde herhangi bir APK dosyası bulunamadı.</string>
+
+    <string name="details_permissions_title">Uygulama izinleri</string>
+    <string name="details_permissions_unknown">Bu varyant için izin bilgisi henüz mevcut değil.</string>
+    <string name="details_permissions_none">Bu APK’da hiçbir izin bildirilmemiş.</string>
+    <string name="details_permissions_manifest">Bu APK’da bildirilen izinlerdir. Cihazınızda verilmiş oldukları anlamına gelmez.</string>
+    <string name="details_permissions_hide">İzinleri gizle</string>
+    <string name="details_permissions_show">İzinleri göster (%1$d)</string>
+    <string name="details_permissions_sdk_range">API %1$d–%2$d</string>
+    <string name="details_permissions_sdk_min">API %1$d ve üzeri</string>
+    <string name="details_permissions_sdk_max">API %1$d düzeyine kadar</string>
+    <string name="details_permissions_choose">Bir varyant seçin</string>
+    <string name="permission_label_shizuku">Shizuku’ya eriş</string>
+    <string name="permission_label_google_services">Google hizmet yapılandırmasını oku</string>
+    <string name="moderation_unban_app">Uygulama yasağını kaldır</string>
+    <string name="moderation_ban_app">Uygulamayı mağazada yasakla</string>
+    <string name="moderation_ban_user">%1$s kullanıcısını yasakla</string>
+    <string name="moderation_ban_user_effect">Bu kullanıcı yasak süresince yeni yorum yazamaz.</string>
+    <string name="moderation_ban_app_named">%1$s uygulamasını mağazada yasakla</string>
+    <string name="moderation_ban_app_effect">Yasak süresince bu uygulama mağazada gizlenir.</string>
+    <string name="moderation_banned">Yasaklı</string>
+    <string name="moderation_ban_author">Yazarı yasakla</string>
+    <string name="moderation_reason">Neden (isteğe bağlı)</string>
+    <string name="moderation_confirm">Yasağı onayla</string>
+    <string name="invalid_link">Bu bağlantı geçersiz.</string>
+    <string name="moderation_one_day">Bir gün</string>
+    <string name="moderation_days">%1$d gün</string>
+    <string name="moderation_permanent">Kalıcı yasak</string>
+    <string name="moderation_comments">Yorumları yönet</string>
+    <string name="moderation_no_comments">Henüz yorum yok.</string>
+    <string name="moderation_unban_author">Yazarın yasağını kaldır</string>
+    <string name="moderation_delete_comment">Yorumu sil</string>
+    <string name="moderation_delete_irreversible">Bu silme işlemi geri alınamaz.</string>
+    <string name="settings_clear_cache_dev">Geliştirici modu: Önbellek her zaman temizlenebilir.</string>
+    <string name="settings_clear_cache_done">Önbellek temizlendi. Yenilemek için mağazada aşağı çekin.</string>
+    <string name="apk_public_save_failed">APK, Download/ShizuCoreFetch konumuna kaydedilemedi.</string>
+    <string name="details_tech_source_type">Kaynak türü</string>
+    <string name="details_tech_source_available">Kaynak kodu erişilebilir</string>
+    <string name="details_tech_source_closed">Kapalı kaynak</string>
+    <string name="details_tech_source_not_found">Herkese açık kaynak kodu bulunamadı</string>
+    <string name="details_tech_source_unverified">Doğrulanmadı</string>
+    <string name="shizuku_required">Shizuku gerekli</string>
+    <string name="shizuku_optional">Shizuku isteğe bağlı</string>
+    <string name="shizuku_secondary">Ek özellikler için Shizuku</string>
+    <string name="comments_rate_limited">GitHub istek sınırına ulaşıldı. Daha sonra tekrar deneyin.</string>
+    <string name="comments_forbidden">GitHub erişimi reddetti. Hesap izinlerinizi kontrol edin.</string>
+    <string name="comments_unavailable">Yorumlar geçici olarak kullanılamıyor. Daha sonra tekrar deneyin.</string>
+    <string name="section_added">Son eklenenler</string>
+    <string name="section_updated">Son güncellenenler</string>
+    <string name="section_stars">GitHub’da en çok yıldız alanlar</string>
+    <string name="see_all_apps">Tümünü gör</string>
+    <string name="browse_all_apps">Tüm uygulamalara göz at</string>
+    <string name="store_home">Mağaza ana sayfası</string>
+    <string name="shizuku_unclassified">Shizuku · Sınıflandırılmadı</string>
+    <string name="home_classic_selection">Mağaza seçkisi</string>
+    <string name="shizuku_pending">Shizuku · Henüz doğrulanmadı</string>
+    <string name="catalog_download_apk">APK indir</string>
+    <string name="catalog_saved_to_library">APK kitaplığa kaydedildi</string>
+    <string name="catalog_stats_github_stars">GitHub yıldızları</string>
+    <string name="catalog_stats_apk_downloads">APK indirmeleri</string>
+    <string name="hub_bypass_verifier_title">Play Protect kontrolünü atla</string>
+    <string name="hub_bypass_verifier_desc">ADB tarzı yüklemelerde denetimi geçici olarak atlar. Yalnızca güvendiğiniz uygulamalarda kullanın.</string>
+    <string name="install_blocked_play_protect">Google Play Protect bu yüklemeyi engelledi.</string>
+    <string name="install_blocked_play_protect_bypassed">Google Play Protect bu yüklemeyi hâlâ engelliyor.</string>
+    <string name="install_failed_with_code">Yükleme başarısız (%1$s)</string>
+    <string name="access_close">Kapat</string>
+    <string name="access_previous">Önceki</string>
+    <string name="access_next">Sonraki</string>
+    <string name="access_star">%1$d. yıldız</string>
+    <string name="access_save_library">Kitaplığa kaydet</string>
+    <string name="access_about">Hakkında</string>
+    <string name="vt_toggle_details">Tespit ayrıntılarını göster veya gizle</string>
+    <string name="vt_title">VirusTotal taraması</string>
+    <string name="vt_level_clean">Tespit yok</string>
+    <string name="vt_level_low">Az tespit</string>
+    <string name="vt_level_medium">Bazı tespitler</string>
+    <string name="vt_level_high">Çok tespit</string>
+    <string name="vt_badge_description">VirusTotal: %2$d motordan %1$d tanesi bu dosyayı işaretledi</string>
+    <string name="vt_engines">%2$d motordan %1$d tanesi bu dosyayı işaretledi</string>
+    <string name="vt_scanned_on">Tarama tarihi: %1$s</string>
+    <string name="vt_open_report">VirusTotal raporunu aç</string>
+    <string name="vt_disclaimer">Otomatik sonuçtur, yalnızca yol göstericidir. Bir tespit her zaman uygulamanın zararlı olduğu anlamına gelmez.</string>
+    <string name="vt_not_scanned">Bu sürüm için henüz VirusTotal sonucu yok. F-Droid, IzzyOnDroid ve Google Play uygulamaları taranmaz.</string>
+    <string name="vt_stat_malicious">Uyarı</string>
+    <string name="vt_badge_alerts">Uyarı: %1$d</string>
+    <string name="vt_stat_suspicious">Şüpheli</string>
+    <string name="vt_stat_harmless">Zararsız</string>
+    <string name="vt_stat_undetected">Tespit yok</string>
+    <string name="purchase_title">Satın alma ayrıntıları</string>
+    <string name="purchase_paid">Ücretli bir uygulama. Fiyat ve satın alma geliştirici veya mağaza tarafından yönetilir.</string>
+    <string name="purchase_iap">Kurulumu ücretsiz, uygulama içi satın alımlar sunuyor.</string>
+    <string name="purchase_open_play">Google Play sayfası</string>
+    <string name="purchase_open_site">Geliştirici web sitesi</string>
+    <string name="purchase_note">Fiyatlar değişebilir ve bölgeye göre farklı olabilir. CoreFetch ödeme işlemez.</string>
+    <string name="catalog_apk_unavailable">Kullanılamıyor</string>
+    <string name="repro_title">Yeniden üretilebilir derleme</string>
+    <string name="repro_verified_by">%1$s tarafından doğrulandı</string>
+    <string name="repro_declared">Geliştirici tarafından beyan edildi</string>
+    <string name="repro_explain">Yeniden üretilebilir derleme, uygulamanın kaynak kodunu derlediğinizde yayımlanan APK ile aynı dosyanın çıkması demektir; böylece herkes bunu bağımsız olarak doğrulayabilir.</string>
+    <string name="repro_open_proof">Kanıtı aç</string>
+    <string name="repro_note_verified">Bu sonuç harici bir kayıttan gelir. CoreFetch uygulamayı kendisi derlemedi veya doğrulamadı.</string>
+    <string name="repro_note_declared">Bu, geliştiricinin kendi beyanıdır. CoreFetch bunu doğrulamadı.</string>
+</resources>

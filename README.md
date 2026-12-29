@@ -8,14 +8,14 @@
   <a href="https://github.com/elhizazi1/ShizuCoreFetch/stargazers"><img src="https://img.shields.io/github/stars/elhizazi1/ShizuCoreFetch?style=flat-square&amp;label=stars&amp;color=2D6B73" alt="GitHub stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-58666A?style=flat-square" alt="GNU GPL v3 license"></a>
   <p><strong><a href="https://corefetch.siwane.xyz">Browse the catalog</a> · <a href="https://github.com/elhizazi1/ShizuCoreFetch/releases">Android releases</a></strong><br>
-  <a href="https://docshizu.siwane.xyz/">Developer docs</a> · <a href="https://t.me/shizucorefetch">Telegram</a> · <a href="README.ar.md" lang="ar">العربية</a></p>
+  <a href="https://shizucorefetch.siwane.xyz/doc/">Developer docs</a> · <a href="https://elhizazi1.github.io/CoreFetch-Scanner/">Scanner</a> · <a href="https://github.com/elhizazi1/CoreFetch-Community">Suggest an app</a> · <a href="https://t.me/shizucorefetch">Telegram</a> · <a href="README.ar.md" lang="ar">العربية</a></p>
 </div>
 
-## What’s new in 2.5.0
+## About Shizu CoreFetch
 
-**Android · Version code 11 · Android 7.0 (API 24) or later**
+**Source version: 2.5.4 (version code 15) · Android 7.0 (API 24) or later**
 
-Version 2.5.0 moves Shizu CoreFetch to the **CoreFetch catalog** shared by the Android app and the web. If the store stopped loading on an older version, updating to 2.5.0 reconnects it to the new catalog.
+Shizu CoreFetch uses the shared **CoreFetch catalog** to help users discover Shizuku-compatible apps and manage APKs on Android. The release badge above shows the latest published APK; the source version may be newer. See [Releases](https://github.com/elhizazi1/ShizuCoreFetch/releases) for the latest available downloads and release notes.
 
 | Area | What you can do |
 | :--- | :--- |
@@ -39,9 +39,13 @@ Version 2.5.0 moves Shizu CoreFetch to the **CoreFetch catalog** shared by the A
 | :--- | :--- |
 | [**CoreFetch on the web**](https://corefetch.siwane.xyz) | Browse public listings and share app details without installing the Android app. |
 | [**Android app**](https://github.com/elhizazi1/ShizuCoreFetch/releases) | Check your installed versions, manage saved APKs, and use supported Shizuku actions. |
+| [**CoreFetch Scanner**](https://elhizazi1.github.io/CoreFetch-Scanner/) | Review available VirusTotal results for indexed APKs. Results are guidance, not a safety guarantee. |
+| [**CoreFetch Community**](https://github.com/elhizazi1/CoreFetch-Community) | Suggest a missing Shizuku-compatible app for catalog review. |
 | [**Public catalog JSON**](https://corefetch.siwane.xyz/catalog.json) | Read the catalog data in structured form. |
 
 ### Install or update on Android
+
+> **Important for v2.5.4:** the official APK uses a new signing certificate. Updating an installation signed with the previous certificate requires a one-time uninstall and reinstall. Back up important local data and files before uninstalling. See the [signing notice and certificate fingerprint](CHANGES-2.5.4.md#important-apk-signing-certificate-change).
 
 1. Open [GitHub Releases](https://github.com/elhizazi1/ShizuCoreFetch/releases) and choose the APK attached to the published version you want. The release badge at the top tracks what GitHub has actually published.
 2. Install the APK. If you’re upgrading and the signatures match, install over the current version; there’s no need to uninstall first. If Android rejects the update, check the APK source and signing compatibility before removing the installed app.
@@ -62,7 +66,7 @@ The Android client is built with **Kotlin**, **Jetpack Compose**, and **Material
 
 If you maintain an app, add a valid `shizu_store.json` at the root of its GitHub repository to provide descriptions, translations, artwork, and developer information. The catalog may also use localized descriptions from Fastlane when available. Metadata improves a listing but does not by itself guarantee inclusion.
 
-**[Read the metadata guide](https://docshizu.siwane.xyz/)** · [Browse the public catalog](https://corefetch.siwane.xyz)
+**[Read the metadata guide](https://shizucorefetch.siwane.xyz/doc/)** · [Browse the public catalog](https://corefetch.siwane.xyz)
 
 ## Community & credits
 
@@ -81,7 +85,7 @@ If you maintain an app, add a valid `shizu_store.json` at the root of its GitHub
 
 </details>
 
-Thanks to everyone who tests releases, reports bugs, and translates the app. Special thanks to [AhmetCanArslan](https://github.com/AhmetCanArslan) for Turkish and [Jakub K. (@kouzelnik3)](https://github.com/kouzelnik3) for Czech. See [Contributors](contributors.html) for more.
+Thanks to everyone who tests releases, reports bugs, and translates the app. Special thanks to [AhmetCanArslan](https://github.com/AhmetCanArslan) for Turkish and [Jakub K. (@kouzelnik3)](https://github.com/kouzelnik3) for Czech.
 
 [Report a bug or suggest a feature](https://github.com/elhizazi1/ShizuCoreFetch/issues) · [Report a security issue privately](SECURITY.md) · [Join the Telegram community](https://t.me/shizucorefetch)
 

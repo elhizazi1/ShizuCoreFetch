@@ -1,0 +1,24 @@
+# Build output
+build/
+.gradle/
+*.apk
+*.aab
+# Local / private files - never commit
+local.properties
+google-services.json
+*.jks
+*.keystore
+keystore.properties
+.env
+.idea/
+*.iml
+.DS_Store
+
+# Local signing and staging artifacts
+signed-artifacts/
+public-site/
+__pycache__/
+*.p12
+*.pem
+*.key
+.env.*

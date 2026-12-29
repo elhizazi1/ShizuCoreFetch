@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_refreshing">正在刷新目录</string>
+    <string name="catalog_refresh_failed">无法刷新目录，请重试。</string>
+</resources>

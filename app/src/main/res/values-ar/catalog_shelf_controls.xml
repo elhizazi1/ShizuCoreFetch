@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_provider_previous">البديل السابق</string>
+    <string name="catalog_provider_next">البديل التالي</string>
+    <string name="catalog_provider_pause">إيقاف التنقل التلقائي مؤقتًا</string>
+    <string name="catalog_provider_resume">استئناف التنقل التلقائي</string>
+</resources>

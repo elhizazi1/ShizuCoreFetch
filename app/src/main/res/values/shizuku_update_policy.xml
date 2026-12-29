@@ -1,0 +1,21 @@
+<resources>
+    <string name="hub_install_policy_title">Shizuku installer</string>
+    <string name="hub_install_policy_ready">Shizuku is ready to install and update apps.</string>
+    <string name="hub_install_policy_waiting">Start Shizuku and grant it access before installing or updating apps.</string>
+    <string name="hub_installer_attribution_title">Installer name</string>
+    <string name="hub_installer_attribution_desc">Choose the installer name reported to Android. Defaults to this app. This does not change where the APK comes from.</string>
+    <string name="hub_installer_attribution_record_corefetch">Use a custom installer name</string>
+    <string name="hub_installer_attribution_package">Installer package</string>
+    <string name="hub_installer_attribution_default">System default</string>
+    <string name="hub_installer_attribution_corefetch">CoreFetch</string>
+    <string name="hub_auto_update_title">Automatic updates</string>
+    <string name="hub_auto_update_desc">Downloads and installs available updates while the store is open. It does not change when updates are checked. Incompatible and unverified updates are skipped.</string>
+    <string name="hub_auto_update_off">Off</string>
+    <string name="hub_auto_update_wifi">Wi-Fi only</string>
+    <string name="hub_auto_update_mobile">Wi-Fi and mobile data</string>
+    <string name="hub_custom_installer_hint">Applied to the next silent (Shizuku) install</string>
+    <string name="hub_installer_attribution_needs_shizuku">Start Shizuku and grant permission to edit</string>
+    <string name="hub_custom_installer_invalid">Invalid package name</string>
+    <string name="hub_custom_installer_save">Save</string>
+    <string name="hub_custom_installer_clear">Reset</string>
+</resources>

@@ -1,0 +1,3 @@
+<resources>
+    <string name="install_requires_shizuku">请先启动 Shizuku 并授予权限，再安装此应用。</string>
+</resources>

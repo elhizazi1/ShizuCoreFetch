@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_refreshing">جارٍ تحديث الفهرس</string>
+    <string name="catalog_refresh_failed">تعذّر تحديث الفهرس. حاول مجددًا.</string>
+</resources>

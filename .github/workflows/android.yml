@@ -1,0 +1,162 @@
+name: Android build
+
+run-name: Android build · ${{ inputs.build_type }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: Select build output
+        type: choice
+        required: true
+        default: debug
+        options:
+          - debug
+          - release
+          - aab
+          - all
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK 37
+        shell: bash
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager)"
+          fi
+
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses
+          set -o pipefail
+
+          "$SDKMANAGER" --install \
+            "platform-tools" \
+            "platforms;android-37.0" \
+            "build-tools;37.0.0"
+
+          test -f "$ANDROID_HOME/platforms/android-37.0/android.jar"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Firebase config
+        shell: bash
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          BUILD_TYPE: ${{ inputs.build_type }}
+        run: |
+          if [ "$BUILD_TYPE" = "debug" ]; then
+            python3 scripts/prepare_firebase.py
+          else
+            python3 scripts/prepare_firebase.py --release
+          fi
+
+      - name: Require signing secrets for release builds
+        if: inputs.build_type != 'debug'
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing repository secret: $name"
+              exit 1
+            fi
+          done
+
+      - name: Grant Gradle permissions
+        run: chmod +x gradlew
+
+      - name: Test and build
+        shell: bash
+        run: |
+          case "${{ inputs.build_type }}" in
+            debug)
+              TASKS="assembleDebug"
+              ;;
+            release)
+              TASKS="assembleRelease"
+              ;;
+            aab)
+              TASKS="bundleRelease"
+              ;;
+            all)
+              TASKS="assembleDebug assembleRelease bundleRelease"
+              ;;
+            *)
+              exit 1
+              ;;
+          esac
+
+          ./gradlew --no-daemon \
+            --stacktrace \
+            testDebugUnitTest $TASKS
+
+      - name: Sign and verify release artifacts
+        if: inputs.build_type != 'debug'
+        shell: bash
+        env:
+          BUILD_TYPE: ${{ inputs.build_type }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_SIGNING_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: bash scripts/sign_android.sh
+
+      - name: Upload Debug APK
+        if: inputs.build_type == 'debug' || inputs.build_type == 'all'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShizuCoreFetch-Debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload Release APK
+        if: inputs.build_type == 'release' || inputs.build_type == 'all'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShizuCoreFetch-Release
+          path: signed-artifacts/app-release-sign.apk
+          if-no-files-found: error
+
+      - name: Upload Release AAB
+        if: inputs.build_type == 'aab' || inputs.build_type == 'all'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShizuCoreFetch-AAB
+          path: signed-artifacts/app-release.aab
+          if-no-files-found: error
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-Test-Reports
+          path: app/build/reports/tests/
+          if-no-files-found: ignore

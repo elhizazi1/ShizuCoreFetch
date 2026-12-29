@@ -1,0 +1,4 @@
+<resources>
+    <string name="details_history_latest_published">Nejnovější vydání</string>
+    <string name="details_history_catalog_version">Verze v katalogu</string>
+</resources>

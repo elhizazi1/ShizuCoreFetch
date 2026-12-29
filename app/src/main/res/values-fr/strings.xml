@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="app_name">ShizuCoreFetch</string>
+    <string name="store_name">CoreFetch</string>
+    <string name="nav_store">Boutique</string>
+    <string name="nav_shizuku">Shizuku</string>
+    <string name="nav_library">Bibliothèque</string>
+    <string name="nav_settings">Paramètres</string>
+
+    <string name="search_placeholder">Rechercher des applications et des modules...</string>
+
+    <!-- Shizuku Status -->
+    <string name="shizuku_active">Actif</string>
+    <string name="shizuku_stopped">Arrêté</string>
+    <string name="shizuku_needed">Requis</string>
+    <string name="shizuku_granted">Autorisé</string>
+    <string name="shizuku_label">Shizuku</string>
+    <string name="shizucorefetch_label">ShizuCoreFetch</string>
+
+    <!-- Authentication -->
+    <string name="github_login">Se connecter</string>
+    <string name="github_logout">Se déconnecter</string>
+
+    <!-- Settings Labels -->
+    <string name="settings_theme_mode">Mode du thème</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_system">Système</string>
+    <string name="settings_custom_hex">Hex personnalisé</string>
+    <string name="settings_ui_scale">Échelle de l\'interface</string>
+    <string name="settings_about">À propos de l\'application</string>
+
+    <!-- App Details (Base) -->
+    <string name="details_install">Installer</string>
+    <string name="details_download">Télécharger</string>
+    <string name="details_github_link">GitHub</string>
+    <string name="app_details_title">Détails de l\'application</string>
+    <string name="stats_stars">Étoiles</string>
+    <string name="stats_downloads">Téléchargements</string>
+    <string name="stats_category">Catégorie</string>
+    <string name="stats_size">Taille</string>
+    <string name="btn_github">GitHub</string>
+    <string name="overview_title">Aperçu</string>
+    <string name="recent_releases_title">Versions</string>
+    <string name="featured_badge">EN VEDETTE</string>
+    <string name="install_service">Service d\'installation</string>
+    <string name="empty_no_repos">Aucun dépôt trouvé</string>
+    <string name="retry">Réessayer</string>
+
+    <!-- Shizuku Hub -->
+    <string name="shizuku_permission_req_title">Autorisation Shizuku requise</string>
+    <string name="shizuku_permission_req_desc">Cette application nécessite des privilèges système élevés via le binder Shizuku pour fonctionner correctement et installer des modules.</string>
+    <string name="hub_status_running">Service Shizuku en cours d\'exécution</string>
+    <string name="hub_status_stopped">Service Shizuku arrêté</string>
+    <string name="hub_permission_label">État de l\'autorisation</string>
+    <string name="hub_binder_label">Interface Binder</string>
+    <string name="hub_guide_title">Guide de configuration du débogage sans fil</string>
+    <string name="hub_guide_step1">Activez les Options pour les développeurs dans les paramètres de votre appareil Android.</string>
+    <string name="hub_guide_step2">Activez le Débogage sans fil dans les Options pour les développeurs.</string>
+    <string name="hub_guide_step3">Ouvrez l\'application Shizuku et associez votre appareil en utilisant le Débogage sans fil.</string>
+    <string name="refresh">Actualiser</string>
+
+    <!-- Library -->
+    <string name="library_title">Bibliothèque enregistrée</string>
+    <string name="library_empty_title">Votre bibliothèque est vide</string>
+    <string name="library_empty_desc">Ajoutez vos outils et dépôts Shizuku favoris depuis la Boutique pour y accéder rapidement et facilement ici.</string>
+
+    <!-- Settings Explanations -->
+    <string name="settings_appearance">Apparence et thème visuel</string>
+    <string name="settings_preset_color">Couleur du thème principal</string>
+    <string name="settings_gas_title">API Worker et équilibreur de charge</string>
+    <string name="settings_gas_endpoint">@string/catalog_worker_url</string>
+    <string name="settings_gas_active">En ligne</string>
+    <string name="settings_gas_inactive">Hors ligne</string>
+    <string name="settings_gas_checking">Vérification…</string>
+    <string name="settings_quota_title">Quota de l\'API GitHub</string>
+    <string name="settings_quota_loading">Chargement des données de quota réelles…</string>
+    <string name="settings_quota_used">%1$d / %2$d utilisés</string>
+    <string name="settings_quota_remaining">%1$d restants</string>
+    <string name="settings_quota_reset">Se réinitialise à %1$s</string>
+    <string name="github_auth_title">Authentification du compte GitHub</string>
+    <string name="github_auth_desc">Associez votre compte GitHub ou saisissez un jeton d’accès personnel (PAT) pour commenter et réagir.</string>
+    <string name="about_version">ShizuCoreFetch v%1$s</string>
+    <string name="about_package">xyz.siwane.shizucorefetch</string>
+    <string name="theme_mode_title">Mode d\'affichage</string>
+    <string name="main_theme_color_title">Palette de couleurs</string>
+
+    <!-- Colors -->
+    <string name="color_amethyst">Améthyste</string>
+    <string name="color_emerald">Émeraude</string>
+    <string name="color_sapphire">Saphir</string>
+    <string name="color_siwane">Siwane</string>
+    <string name="color_crimson">Cramoisi</string>
+    <string name="color_sunset">Coucher de soleil</string>
+
+    <!-- UI Controls -->
+    <string name="btn_dynamic_m3">Dynamique M3</string>
+    <string name="btn_custom_hex">Hex personnalisé</string>
+    <string name="ui_scale_title">Échelle de l\'interface et des polices</string>
+    <string name="ui_scale_desc_text">Ajustez la mise à l\'échelle des éléments de l\'interface et des polices pour un confort visuel optimal et une meilleure ergonomie.</string>
+    <string name="settings_language">Langue de l\'application</string>
+
+    <!-- Developer & Support -->
+    <string name="dev_support_title">Développeur et Support</string>
+    <string name="dev_name">Jamal El Hizazi</string>
+    <string name="dev_website">siwane.xyz - Site Officiel</string>
+    <string name="dev_github">GitHub - elhizazi1</string>
+    <string name="dev_email">jamal@elhizazi.me</string>
+    <string name="about_app_title">À propos de l\'application</string>
+    <string name="about_privacy">Politique de confidentialité</string>
+    <string name="about_terms">Conditions d\'utilisation</string>
+    <string name="about_share">Partager l\'application</string>
+    <string name="about_update">Vérifier les mises à jour</string>
+
+    <!-- For Developers -->
+    <string name="for_developers_title">Pour les développeurs</string>
+    <string name="for_developers_desc">Ajoutez exactement ces sujets à votre dépôt GitHub pour que votre application Shizuku soit indexée automatiquement dans notre Boutique :</string>
+    <string name="topic_shizuku">shizuku</string>
+    <string name="topic_shizucorefetch">shizucorefetch</string>
+
+    <!-- Custom Hex Popup -->
+    <string name="custom_hex_title">Couleur de thème personnalisée</string>
+    <string name="custom_hex_label">Code HEX (ex. #FF0055)</string>
+    <string name="custom_hex_apply">Appliquer la couleur</string>
+    <string name="custom_hex_invalid">Code HEX invalide</string>
+    <string name="color_picker_hint">Touchez ou faites glisser n\'importe où sur la roue des couleurs pour choisir parfaitement votre couleur préférée.</string>
+
+    <!-- Store Categories -->
+    <string name="cat_all">Tout</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="store_no_results">Aucune application trouvée</string>
+    <string name="cat_system">Système</string>
+    <string name="cat_utility">Utilitaire</string>
+    <string name="cat_development">Développement</string>
+    <string name="cat_customization">Personnalisation</string>
+
+    <!-- App Details Actions & Sections -->
+    <string name="action_open">Ouvrir</string>
+    <string name="action_update">Mettre à jour</string>
+    <string name="action_uninstall">Désinstaller</string>
+    <string name="action_website">Site web</string>
+    <string name="app_description_title">À propos de cette application</string>
+    <string name="ai_describe_action">Expliquer avec l\'IA</string>
+    <string name="ai_explain_changes_action">Expliquer les changements avec l\'IA</string>
+    <string name="ai_generating">Génération…</string>
+    <string name="ai_description_badge">Généré par l\'IA</string>
+    <string name="ai_description_show_original">Afficher l\'original</string>
+    <string name="ai_description_retry">Réessayer</string>
+    <string name="ai_error_no_key">Ajoutez votre clé d\'API Gemini dans les paramètres pour utiliser cette fonctionnalité.</string>
+    <string name="ai_error_invalid_key">Clé d\'API Gemini invalide ou non autorisée.</string>
+    <string name="ai_error_quota">Quota Gemini dépassé pour votre clé. Réessayez plus tard.</string>
+    <string name="ai_error_quota_hint">Ajoutez une autre clé dans les paramètres pour éviter cela — l\'application change de clé automatiquement.</string>
+    <string name="ai_error_network">Erreur réseau. Vérifiez votre connexion et réessayez.</string>
+    <string name="ai_error_generic">Impossible de générer une description par l\'IA pour le moment.</string>
+    <string name="ai_error_generic_changelog">Impossible de générer une explication par l\'IA pour le moment.</string>
+    <string name="version_history_title">Historique des versions</string>
+    <string name="check_live_update_button">Vérifier sur GitHub</string>
+    <string name="check_live_update_up_to_date">Vous avez la dernière version.</string>
+    <string name="check_live_update_found">Nouvelle version trouvée : %1$s</string>
+    <string name="version_current_badge">Actuelle</string>
+    <string name="app_screenshots">Captures d\'écran</string>
+
+    <!-- Rating and Comments -->
+    <string name="app_rating_title">Évaluer cette application</string>
+    <string name="app_rating_desc">Dites aux autres ce que vous en pensez</string>
+    <string name="comments_title">Évaluations et avis</string>
+    <string name="write_comment_hint">Écrire un commentaire...</string>
+    <string name="post_comment">Publier</string>
+
+    <!-- Ads and Suggestions -->
+    <string name="ad_label">Sponsorisé</string>
+    <string name="details_suggested_apps_title">Applications suggérées</string>
+
+    <!-- GitHub Authentication -->
+    <string name="github_sheet_title">Authentification GitHub</string>
+    <string name="github_sheet_desc">Connectez-vous avec GitHub pour commenter et réagir.</string>
+    <string name="github_oauth_btn">Se connecter via GitHub</string>
+    <string name="github_token_label">Jeton d\'accès personnel (PAT)</string>
+    <string name="github_token_hint">ghp_xxxxxxxxxxxx</string>
+    <string name="github_token_btn">Se connecter avec un jeton</string>
+    <string name="github_or_divider">OU</string>
+    <string name="github_logged_in_as">Connecté en tant que</string>
+    <string name="github_rate_limit">@string/token_status_active</string>
+
+    <!-- Account & Token Status -->
+    <string name="token_status_active">Actif</string>
+    <string name="token_status_inactive">Inactif</string>
+    <string name="btn_delete_token">Supprimer le jeton</string>
+    <string name="btn_my_account">Mon compte</string>
+    <string name="github_token_status">État du jeton :</string>
+    <string name="account_details_brief">Gérez votre profil et vos dépôts.</string>
+
+    <!-- My Account Screen -->
+    <string name="account_title">Mon profil</string>
+    <string name="account_repos">Dépôts</string>
+    <string name="account_followers">Abonnés</string>
+    <string name="account_following">Abonnements</string>
+    <string name="account_section_repos">Dépôts publics</string>
+    <string name="btn_view_github">Voir sur GitHub</string>
+    <string name="already_on_account">Vous consultez actuellement le profil de votre compte.</string>
+
+    <!-- Library & APK Manager -->
+    <string name="lib_updates_title">Mises à jour disponibles</string>
+    <string name="lib_installed_title">Applications installées</string>
+    <string name="lib_bookmarks_title">Enregistré dans la bibliothèque</string>
+    <string name="apk_manager_title">APK téléchargés</string>
+    <string name="apk_manager_desc">Gérer les fichiers d\'installation téléchargés.</string>
+    <string name="apk_manager_empty">Aucun fichier APK téléchargé pour le moment.</string>
+    <string name="apk_manager_open_failed">Impossible d\'ouvrir l\'application.</string>
+    <string name="apk_manager_install_success">Installé avec succès.</string>
+    <string name="apk_manager_delete_title">Supprimer le fichier</string>
+    <string name="apk_manager_delete_confirm">Supprimer \"%1$s\" de cet appareil ? Cette action est irréversible.</string>
+    <string name="apk_manager_delete_failed">Impossible de supprimer le fichier.</string>
+    <string name="apk_manager_open">Ouvrir</string>
+    <string name="apk_manager_install">Installer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="toast_installed">Installé avec succès.</string>
+    <string name="toast_uninstalled">Désinstallé avec succès.</string>
+    <string name="toast_updated">Mis à jour avec succès.</string>
+    <string name="toast_opened">Ouvert.</string>
+    <string name="store_cannot_open">Impossible d\'ouvrir l\'application.</string>
+    <string name="store_download_failed">Aucun lien de téléchargement valide n\'est disponible pour cette application en ce moment.</string>
+    <string name="store_error_generic">Un problème est survenu. Veuillez réessayer.</string>
+    <string name="apk_path">Chemin : Download/shizucorefetch</string>
+    <string name="apk_action_delete">Supprimer</string>
+    <string name="action_back">Retour</string>
+    <string name="action_share">Partager</string>
+    <string name="action_open_folder">Ouvrir le dossier</string>
+    <string name="error_open_folder">Impossible d\'ouvrir le gestionnaire de fichiers.</string>
+    <string name="toast_download_complete">Téléchargement terminé : %1$s</string>
+    <string name="toast_download_failed">Échec du téléchargement : %1$s</string>
+
+    <string name="hub_action_check_permission">Vérifier l\'autorisation</string>
+    <string name="hub_silent_install_title">Méthode d\'installation</string>
+    <string name="hub_silent_install_enabled">Installation silencieuse : Activée (Shizuku)</string>
+    <string name="hub_silent_install_disabled">Installation silencieuse : Désactivée (Système)</string>
+    <string name="hub_warning_permissions">Assurez-vous que toutes les autorisations requises sont accordées dans les paramètres du système pour garantir le bon fonctionnement de Shizuku et de l\'installation silencieuse.</string>
+    <string name="hub_action_open_settings">Ouvrir les paramètres de l\'application</string>
+
+    <string name="dev_profile_title">Profil du développeur</string>
+    <string name="dev_role_subtitle">Développeur Android &amp; Designer UI/UX</string>
+    <string name="dev_info_title">Coordonnées</string>
+    <string name="dev_email_label">E-mail</string>
+    <string name="dev_website_label">Site web</string>
+    <string name="dev_portfolio_label">Portfolio</string>
+    <string name="dev_social_title">Réseaux sociaux</string>
+    <string name="dev_apps_title">Applications du développeur</string>
+
+    <string name="rating_login_warning">Veuillez vous connecter avec GitHub pour évaluer cette application.</string>
+    <string name="rating_install_required">Installez d’abord cette application pour pouvoir la noter après l’avoir essayée.</string>
+    <string name="comments_login_warning">Veuillez vous connecter avec GitHub pour laisser un commentaire.</string>
+    <string name="comments_empty">Aucun commentaire pour le moment. Soyez le premier à commenter !</string>
+    <string name="comment_reply">Répondre</string>
+    <string name="comment_delete">Supprimer</string>
+    <string name="comment_edit">Modifier</string>
+    <string name="comment_save">Enregistrer</string>
+    <string name="comment_cancel">Annuler</string>
+    <string name="comment_admin_hide">Masquer de la boutique</string>
+    <string name="comment_admin_unhide">Afficher</string>
+    <string name="comment_hidden_badge">Masqué (administrateur uniquement)</string>
+
+    <string name="dev_word_title">Note du développeur</string>
+    <string name="dev_word_desc">Merci de l\'intérêt que vous portez à mes applications ! Cette application a été conçue pour offrir la meilleure expérience possible aux utilisateurs de Shizuku, en mettant l\'accent sur les hautes performances et un design moderne.</string>
+    <string name="dev_bio_title">À propos du développeur</string>
+    <string name="dev_bio_desc">Ingénieur logiciel spécialisé dans le développement d\'applications Android et le design moderne d\'interface utilisateur (UI/UX). Profondément passionné par l\'écriture de code propre et la création de solutions logicielles innovantes.</string>
+
+    <string name="github_login_title">github.com</string>
+    <string name="github_error_connection">Échec de la connexion à GitHub. Vérifiez votre connexion internet.</string>
+    <string name="github_error_state_mismatch">Échec de la vérification de sécurité (non-concordance d\'état). Opération annulée pour votre protection.</string>
+    <string name="github_error_no_code">Le code d\'autorisation n\'a pas été reçu de GitHub.</string>
+
+    <string name="chooser_share_apk">Partager l\'APK</string>
+    <string name="chooser_open_folder">Ouvrir le dossier</string>
+
+    <!-- Dynamic sections and popup -->
+    <string name="section_top_downloads">Meilleurs téléchargements</string>
+    <string name="section_top_rated">Mieux notés</string>
+    <string name="section_trusted_apps">Applications de confiance (ShizuCoreFetch)</string>
+    <string name="section_all_apps">Toutes les applications</string>
+    <string name="comments_show_more">Afficher plus de commentaires (%1$d)</string>
+    <string name="comments_hide">Masquer les commentaires</string>
+    <string name="ad_external_link_desc">Êtes-vous sûr de vouloir naviguer vers le lien externe suivant ?\n\n%1$s</string>
+    <string name="action_continue">Continuer</string>
+    <string name="action_go_to_library">Aller à la bibliothèque</string>
+    <string name="apk_delete_dialog_title">Supprimer le fichier APK</string>
+    <string name="apk_delete_dialog_msg">Êtes-vous sûr de vouloir supprimer \"%1$s\" ? Cette action est irréversible.</string>
+    <string name="account_no_android_repos_title">Aucun dépôt Android pour l\'instant !</string>
+    <string name="account_no_android_repos_desc">Rien n\'est trop difficile quand on continue d\'apprendre. Si vous souhaitez plonger dans la créativité du développement Android, le blog Siwane (siwane.xyz) offre un point de départ idéal pour votre voyage.</string>
+    <string name="action_visit_blog">Visiter le blog</string>
+    <string name="hub_binder_root_warning">Les versions de Binder antérieures à 11 nécessitent strictement les privilèges Root pour fonctionner correctement.</string>
+    <string name="hub_silent_install_requires_shizuku">Nécessite l\'activation préalable de Shizuku</string>
+    <string name="hub_guide_main_title">Méthodes d\'activation de Shizuku</string>
+    <string name="hub_guide_wireless_title">Débogage sans fil (Sans PC)</string>
+    <string name="hub_guide_wireless_step1">Ouvrez les Options pour les développeurs dans les paramètres de votre appareil.</string>
+    <string name="hub_guide_wireless_step2">Activez le \'Débogage sans fil\'.</string>
+    <string name="hub_guide_wireless_step3">Ouvrez l\'application officielle Shizuku et appuyez sur \'Associer\'.</string>
+    <string name="hub_guide_pc_title">Via ordinateur (ADB)</string>
+    <string name="hub_guide_pc_step1">Activez le \'Débogage USB\' dans les Options pour les développeurs.</string>
+    <string name="hub_guide_pc_step2">Connectez votre téléphone au PC et ouvrez le Terminal.</string>
+    <string name="hub_guide_pc_step3">Copiez la commande d\'activation depuis l\'application officielle Shizuku et collez-la dans le terminal.</string>
+    <string name="hub_guide_root_title">Via les privilèges Root</string>
+    <string name="hub_guide_root_step1">Ouvrez l\'application officielle Shizuku.</string>
+    <string name="hub_guide_root_step2">Dans la section Root, appuyez sur \'Démarrer\'.</string>
+    <string name="hub_guide_root_step3">Accordez les privilèges root à l\'application via Magisk ou KernelSU.</string>
+    <string name="dev_paypal">PayPal</string>
+    <string name="share_subject">Application ShizuCoreFetch</string>
+    <string name="share_text">Téléchargez la dernière version de ShizuCoreFetch :\nhttps://github.com/elhizazi1/ShizuCoreFetch/releases/latest</string>
+    <string name="share_chooser_title">Partager l\'application via...</string>
+    <string name="worker_error_prefix">Échec de la connexion : %1$s</string>
+    <string name="update_available">Dernière version disponible : %1$s</string>
+    <string name="update_error_http">Échec de la vérification des mises à jour (HTTP %1$d).</string>
+    <string name="update_error_connection">Erreur de connexion lors de la vérification des mises à jour.</string>
+    <string name="filter_default">Par défaut</string>
+    <string name="filter_top_rated">Mieux notés</string>
+    <string name="filter_top_downloads">Meilleurs téléchargements</string>
+    <string name="filter_trusted">De confiance</string>
+    <string name="filter_newest">Les plus récents</string>
+    <string name="notif_channel_ops_name">Opérations de la boutique</string>
+    <string name="notif_channel_ops_desc">Notifications de téléchargement, d\'installation et de désinstallation</string>
+    <string name="notif_channel_updates_name">Mises à jour d\'applications</string>
+    <string name="notif_channel_updates_desc">Alertes lorsque de nouvelles mises à jour d\'applications sont disponibles</string>
+    <string name="notif_download_progress">Téléchargement en cours : %1$d%%</string>
+    <string name="notif_installing">Installation en arrière-plan...</string>
+    <string name="notif_updates_available_title">Nouvelles mises à jour disponibles</string>
+    <string name="notif_updates_available_msg">%1$d applications doivent être mises à jour</string>
+    
+    <!-- GitHub API Explanation Dialog -->
+    <string name="github_explanation_title">Transparence et limites de l\'API GitHub</string>
+    <string name="github_explanation_body">Le catalogue CoreFetch et les commentaires publics sont accessibles sans connexion. Les requêtes directes à GitHub restent soumises à ses limites.\n\nConnectez-vous avec GitHub pour commenter et réagir.</string>
+    <string name="github_explanation_agree">Compris, j\'accepte</string>
+    <string name="github_explanation_contact">Contacter le développeur</string>
+    <string name="details_tech_tags">Tags</string>
+    <string name="details_tech_min_sdk">SDK Min</string>
+    <string name="details_tech_license">Licence</string>
+    <string name="details_tech_source">Source</string>
+    <string name="details_tech_open_source">Open Source</string>
+    <string name="details_tech_privilege">Privilège</string>
+    <string name="details_tech_requires_shizuku">Nécessite Shizuku</string>
+    <string name="dev_donate">Soutenir et faire un don</string>
+    <string name="details_tech_target_sdk">SDK Cible</string>
+    <string name="details_changelog_title">Nouveautés</string>
+    <string name="online_status">En ligne</string>
+    <string name="offline_status">Hors ligne</string>
+    <string name="store_offline_message">Vous êtes hors ligne. Vérifiez votre connexion et réessayez.</string>
+    <string name="proxy_info_title">Transparence : Comment ça marche</string>
+    <string name="proxy_info_desc">Le catalogue CoreFetch et les commentaires publics sont accessibles sans connexion. Les requêtes directes à GitHub restent soumises à ses limites.\n\nConnectez-vous avec GitHub pour commenter et réagir.</string>
+
+    <!-- AI Description (Gemini) -->
+    <string name="settings_ai_title">Description IA (Gemini)</string>
+    <string name="settings_ai_desc">Ajoutez votre ou vos propres clés d\'API Gemini gratuites pour permettre à l\'application d\'expliquer la description de n\'importe quelle application dans votre langue, à la demande. Les clés sont stockées chiffrées sur votre appareil et sont envoyées directement à Google — jamais via nos serveurs.</string>
+    <string name="settings_ai_key_label">Clé d\'API Gemini</string>
+    <string name="settings_ai_key_hint">AIzaSy... (collez-en plusieurs, séparées par des virgules)</string>
+    <string name="settings_ai_key_save">Ajouter la(les) clé(s)</string>
+    <string name="settings_ai_key_remove">Supprimer</string>
+    <string name="settings_ai_key_get">Obtenir une clé gratuite de Google AI Studio</string>
+    <string name="settings_ai_status_active">Actif</string>
+    <string name="settings_ai_status_inactive">Non défini</string>
+    <string name="settings_ai_system_lang_title">Utiliser la langue de l\'appareil</string>
+    <string name="settings_ai_system_lang_desc">Générez des descriptions IA dans la langue réelle de votre téléphone, même si elle ne fait pas partie des langues d\'interface prises en charge par l\'application.</string>
+    <string name="settings_ai_keys_count">%1$d/%2$d clés ajoutées</string>
+    <string name="settings_ai_multi_key_desc">Ajoutez jusqu\'à 5 clés de différents comptes Google, séparées par des virgules. Si le quota d\'une clé est épuisé, l\'application passe automatiquement à la suivante — c\'est le meilleur moyen d\'éviter les erreurs de quota.</string>
+    <string name="settings_ai_keys_full">Maximum de 5 clés atteint.</string>
+    <string name="settings_ai_remove_all">Supprimer toutes les clés</string>
+    <string name="settings_clear_cache">Vider le cache de l\'application</string>
+    <string name="settings_clear_cache_ready">Disponible maintenant ! Vous pouvez vider le cache.</string>
+    <string name="settings_clear_cache_wait">Pour protéger les serveurs, disponible uniquement à la minute %1$s.</string>
+    <string name="shortcut_library">Bibliothèque</string>
+    <string name="shortcut_apk_manager">Fichiers APK</string>
+    <string name="shortcut_settings">Paramètres</string>
+    <string name="error_github_no_release">Ce dépôt n\'a aucune version publiée sur GitHub.</string>
+    <string name="error_github_rate_limit">Impossible de se connecter à GitHub pour le moment (limite de requêtes dépassée). Veuillez réessayer plus tard.</string>
+    <string name="error_github_empty_response">Réponse vide reçue de GitHub.</string>
+    <string name="error_github_no_apk">Aucun fichier APK n\'a été trouvé dans cette version.</string>
+
+    <string name="details_permissions_title">Autorisations de l’application</string>
+    <string name="details_permissions_unknown">Les autorisations de cette variante ne sont pas encore disponibles.</string>
+    <string name="details_permissions_none">Cet APK ne déclare aucune autorisation.</string>
+    <string name="details_permissions_manifest">Déclarées dans cet APK. Elles ne sont pas nécessairement accordées sur votre appareil.</string>
+    <string name="details_permissions_hide">Masquer les autorisations</string>
+    <string name="details_permissions_show">Afficher les autorisations (%1$d)</string>
+    <string name="details_permissions_sdk_range">API %1$d–%2$d</string>
+    <string name="details_permissions_sdk_min">À partir de l’API %1$d</string>
+    <string name="details_permissions_sdk_max">Jusqu’à l’API %1$d</string>
+    <string name="details_permissions_choose">Choisissez une variante</string>
+    <string name="permission_label_shizuku">Accéder à Shizuku</string>
+    <string name="permission_label_google_services">Lire la configuration des services Google</string>
+    <string name="moderation_unban_app">Réintégrer l’application</string>
+    <string name="moderation_ban_app">Bannir l’application du magasin</string>
+    <string name="moderation_ban_user">Bannir %1$s</string>
+    <string name="moderation_ban_user_effect">Cette personne ne pourra pas commenter pendant le bannissement.</string>
+    <string name="moderation_ban_app_named">Bannir %1$s du magasin</string>
+    <string name="moderation_ban_app_effect">Cette application sera masquée dans le magasin pendant le bannissement.</string>
+    <string name="moderation_banned">Banni</string>
+    <string name="moderation_ban_author">Bannir l’auteur</string>
+    <string name="moderation_reason">Motif (facultatif)</string>
+    <string name="moderation_confirm">Confirmer le bannissement</string>
+    <string name="invalid_link">Ce lien est invalide.</string>
+    <string name="moderation_one_day">Un jour</string>
+    <string name="moderation_days">%1$d jours</string>
+    <string name="moderation_permanent">Bannissement définitif</string>
+    <string name="moderation_comments">Gérer les commentaires</string>
+    <string name="moderation_no_comments">Aucun commentaire pour le moment.</string>
+    <string name="moderation_unban_author">Lever le bannissement de l’auteur</string>
+    <string name="moderation_delete_comment">Supprimer le commentaire</string>
+    <string name="moderation_delete_irreversible">Cette suppression est irréversible.</string>
+    <string name="settings_clear_cache_dev">Mode développeur : le cache peut être vidé à tout moment.</string>
+    <string name="settings_clear_cache_done">Cache vidé. Balayez vers le bas dans le magasin pour actualiser.</string>
+    <string name="apk_public_save_failed">Impossible d’enregistrer l’APK dans Download/ShizuCoreFetch.</string>
+    <string name="details_tech_source_type">Type de code source</string>
+    <string name="details_tech_source_available">Code source disponible</string>
+    <string name="details_tech_source_closed">Code source fermé</string>
+    <string name="details_tech_source_not_found">Aucun code source public trouvé</string>
+    <string name="details_tech_source_unverified">Non confirmé</string>
+    <string name="shizuku_required">Shizuku requis</string>
+    <string name="shizuku_optional">Shizuku facultatif</string>
+    <string name="shizuku_secondary">Shizuku pour les fonctions complémentaires</string>
+    <string name="comments_rate_limited">Limite GitHub atteinte. Réessayez plus tard.</string>
+    <string name="comments_forbidden">GitHub a refusé l’accès. Vérifiez vos autorisations.</string>
+    <string name="comments_unavailable">Les commentaires sont temporairement indisponibles. Réessayez plus tard.</string>
+    <string name="section_added">Ajouts récents</string>
+    <string name="section_updated">Mises à jour récentes</string>
+    <string name="section_stars">Les plus étoilées sur GitHub</string>
+    <string name="see_all_apps">Voir tout</string>
+    <string name="browse_all_apps">Parcourir toutes les applications</string>
+    <string name="store_home">Accueil du magasin</string>
+    <string name="shizuku_unclassified">Shizuku · Non classé</string>
+    <string name="home_classic_selection">Sélection du magasin</string>
+    <string name="shizuku_pending">Shizuku · Pas encore vérifié</string>
+    <string name="catalog_download_apk">Télécharger l’APK</string>
+    <string name="catalog_saved_to_library">APK enregistré dans la bibliothèque</string>
+    <string name="catalog_stats_github_stars">Étoiles GitHub</string>
+    <string name="catalog_stats_apk_downloads">Téléchargements de l’APK</string>
+    <string name="hub_bypass_verifier_title">Ignorer la vérification Play Protect</string>
+    <string name="hub_bypass_verifier_desc">Ignore temporairement la vérification des installations de type ADB. À utiliser uniquement avec des applications de confiance.</string>
+    <string name="install_blocked_play_protect">Google Play Protect a bloqué cette installation.</string>
+    <string name="install_blocked_play_protect_bypassed">Google Play Protect bloque toujours cette installation.</string>
+    <string name="install_failed_with_code">Échec de l’installation (%1$s)</string>
+    <string name="access_close">Fermer</string>
+    <string name="access_previous">Précédent</string>
+    <string name="access_next">Suivant</string>
+    <string name="access_star">Étoile %1$d</string>
+    <string name="access_save_library">Enregistrer dans la bibliothèque</string>
+    <string name="access_about">À propos</string>
+    <string name="vt_toggle_details">Afficher ou masquer les détails des détections</string>
+    <string name="vt_title">Analyse VirusTotal</string>
+    <string name="vt_level_clean">Aucune détection</string>
+    <string name="vt_level_low">Peu de détections</string>
+    <string name="vt_level_medium">Quelques détections</string>
+    <string name="vt_level_high">Beaucoup de détections</string>
+    <string name="vt_badge_description">VirusTotal : %1$d moteurs sur %2$d ont signalé ce fichier</string>
+    <string name="vt_engines">%1$d moteurs sur %2$d ont signalé ce fichier</string>
+    <string name="vt_scanned_on">Analysé le %1$s</string>
+    <string name="vt_open_report">Ouvrir le rapport VirusTotal</string>
+    <string name="vt_disclaimer">Résultat automatique, à titre indicatif. Une détection ne signifie pas toujours que l’application est dangereuse.</string>
+    <string name="vt_not_scanned">Pas encore de résultat VirusTotal pour cette version. Les applications de F-Droid, IzzyOnDroid et Google Play ne sont pas analysées.</string>
+    <string name="vt_stat_malicious">Alerte</string>
+    <string name="vt_badge_alerts">Alertes : %1$d</string>
+    <string name="vt_stat_suspicious">Suspect</string>
+    <string name="vt_stat_harmless">Inoffensif</string>
+    <string name="vt_stat_undetected">Non détecté</string>
+    <string name="purchase_title">Détails d’achat</string>
+    <string name="purchase_paid">Application payante. Le prix et l’achat sont gérés par le développeur ou la boutique.</string>
+    <string name="purchase_iap">Installation gratuite, avec des achats intégrés proposés.</string>
+    <string name="purchase_open_play">Page Google Play</string>
+    <string name="purchase_open_site">Site du développeur</string>
+    <string name="purchase_note">Les prix peuvent changer et varier selon la région. CoreFetch ne traite aucun paiement.</string>
+    <string name="catalog_apk_unavailable">Indisponible</string>
+    <string name="repro_title">Build reproductible</string>
+    <string name="repro_verified_by">Vérifié par %1$s</string>
+    <string name="repro_declared">Déclaré par le développeur</string>
+    <string name="repro_explain">Un build reproductible signifie que compiler le code source de l\'application donne le même APK que celui publié, ce que chacun peut vérifier de manière indépendante.</string>
+    <string name="repro_open_proof">Ouvrir la preuve</string>
+    <string name="repro_note_verified">Ce résultat provient d\'un journal externe. CoreFetch n\'a ni compilé ni vérifié l\'application lui-même.</string>
+    <string name="repro_note_declared">Il s\'agit de la déclaration du développeur. CoreFetch ne l\'a pas vérifiée.</string>
+</resources>

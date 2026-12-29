@@ -1,0 +1,6 @@
+### 2.5.3
+
+- Store keeps the open app page when you switch tabs.
+- Installed apps are listed once; fewer wrong "installed" matches.
+- VirusTotal guidance badge and details section.
+- Tags and purchase details on the app page.

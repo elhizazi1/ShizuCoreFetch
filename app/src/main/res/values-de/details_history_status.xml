@@ -1,0 +1,4 @@
+<resources>
+    <string name="details_history_latest_published">Neueste Veröffentlichung</string>
+    <string name="details_history_catalog_version">Katalogversion</string>
+</resources>

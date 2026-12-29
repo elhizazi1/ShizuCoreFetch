@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_featured_verified">تطبيقات موثّقة مميّزة</string>
+    <string name="catalog_badge_verified_short">موثّق</string>
+    <string name="catalog_source_github">GitHub</string>
+    <string name="catalog_source_fdroid">F-Droid</string>
+    <string name="catalog_source_izzy">IzzyOnDroid</string>
+    <string name="catalog_source_play">Google Play</string>
+    <string name="catalog_source_other">مصدر آخر</string>
+    <string name="catalog_source_gitlab">GitLab</string>
+    <string name="catalog_price_free">مجاني</string>
+    <string name="catalog_price_iap">مشتريات داخلية</string>
+    <string name="catalog_price_paid">مدفوع</string>
+    <string name="details_tech_price">السعر</string>
+</resources>

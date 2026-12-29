@@ -1,0 +1,12 @@
+<resources>
+    <string name="details_permissions_title">应用权限</string>
+    <string name="details_permissions_unknown">此版本的权限数据暂不可用。</string>
+    <string name="details_permissions_none">此 APK 未声明任何权限。</string>
+    <string name="details_permissions_manifest">这些是此 APK 声明的权限，不代表您的设备已授予这些权限。</string>
+    <string name="details_permissions_hide">隐藏权限</string>
+    <string name="details_permissions_show">显示权限（%1$d）</string>
+    <string name="details_permissions_sdk_range">API %1$d–%2$d</string>
+    <string name="details_permissions_sdk_min">API %1$d 及以上</string>
+    <string name="details_permissions_sdk_max">最高 API %1$d</string>
+    <string name="details_permissions_choose">选择版本</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_featured_verified">Verified highlights</string>
+    <string name="catalog_badge_verified_short">Verified</string>
+    <string name="catalog_source_github">GitHub</string>
+    <string name="catalog_source_fdroid">F-Droid</string>
+    <string name="catalog_source_izzy">IzzyOnDroid</string>
+    <string name="catalog_source_play">Google Play</string>
+    <string name="catalog_source_other">Other source</string>
+    <string name="catalog_source_gitlab">GitLab</string>
+    <string name="catalog_price_free">Free</string>
+    <string name="catalog_price_iap">In-app purchases</string>
+    <string name="catalog_price_paid">Paid</string>
+    <string name="details_tech_price">Price</string>
+</resources>

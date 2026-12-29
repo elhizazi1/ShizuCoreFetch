@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_layout_rails">横向浏览</string>
+    <string name="catalog_layout_grid">网格视图</string>
+    <string name="catalog_layout_list">列表视图</string>
+    <string name="catalog_section_stable">稳定版应用</string>
+    <string name="catalog_section_pending">依赖关系尚未验证</string>
+    <string name="catalog_section_beta">测试版</string>
+    <string name="catalog_filter">筛选</string>
+    <string name="catalog_all_categories">全部类别</string>
+    <string name="catalog_shizuku_services">Shizuku 及替代方案</string>
+    <string name="catalog_shizuku_subtitle">比较不同服务，再选择要安装的版本。</string>
+    <string name="catalog_shizuku_official">Shizuku 官方版</string>
+    <string name="catalog_shizuku_alternative">替代方案</string>
+    <string name="catalog_open_play_short">Google Play</string>
+    <string name="catalog_search_apps">搜索应用</string>
+    <string name="catalog_search_clear">清除搜索</string>
+    <string name="catalog_search_close">关闭搜索</string>
+    <string name="catalog_verified_developer">已验证开发者</string>
+    <string name="catalog_badge_required">必需</string>
+    <string name="catalog_badge_optional">可选</string>
+    <string name="catalog_badge_secondary">辅助</string>
+    <string name="catalog_badge_pending">未验证</string>
+    <string name="catalog_badge_unknown">未分类</string>
+</resources>

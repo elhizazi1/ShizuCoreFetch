@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_section_verified">تطبيقات موثَّقة من المطوّر</string>
+    <string name="catalog_card_github_stars">نجوم GitHub</string>
+    <string name="catalog_card_downloads_unavailable">عدد التنزيلات غير متاح</string>
+    <string name="catalog_card_stars_unavailable">عدد نجوم GitHub غير متاح</string>
+</resources>

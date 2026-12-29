@@ -1,0 +1,21 @@
+<resources>
+    <string name="hub_install_policy_title">مثبّت Shizuku</string>
+    <string name="hub_install_policy_ready">خدمة Shizuku جاهزة لتثبيت التطبيقات وتحديثها.</string>
+    <string name="hub_install_policy_waiting">شغّل Shizuku وامنحه الإذن قبل تثبيت التطبيقات أو تحديثها.</string>
+    <string name="hub_installer_attribution_title">اسم المثبّت المسجّل</string>
+    <string name="hub_installer_attribution_desc">اختر اسم المثبّت المسجّل في أندرويد. لا يغيّر هذا الخيار مصدر ملف APK.</string>
+    <string name="hub_installer_attribution_record_corefetch">استخدام اسم مثبّت مخصص</string>
+    <string name="hub_installer_attribution_package">اسم حزمة المثبّت</string>
+    <string name="hub_installer_attribution_default">الافتراضي في النظام</string>
+    <string name="hub_installer_attribution_corefetch">كورفيتش</string>
+    <string name="hub_auto_update_title">التحديثات التلقائية</string>
+    <string name="hub_auto_update_desc">يُنزّل التحديثات المتاحة ويثبّتها أثناء فتح المتجر دون تغيير مواعيد الفحص. يتخطّى التحديثات غير المتوافقة أو غير الموثّقة.</string>
+    <string name="hub_auto_update_off">متوقّفة</string>
+    <string name="hub_auto_update_wifi">عبر Wi-Fi فقط</string>
+    <string name="hub_auto_update_mobile">عبر Wi-Fi وبيانات الهاتف</string>
+    <string name="hub_custom_installer_hint">يُطبَّق على التثبيت الصامت التالي عبر Shizuku</string>
+    <string name="hub_installer_attribution_needs_shizuku">شغّل Shizuku وامنح الصلاحية لتتمكن من التعديل</string>
+    <string name="hub_custom_installer_invalid">اسم حزمة غير صالح</string>
+    <string name="hub_custom_installer_save">حفظ</string>
+    <string name="hub_custom_installer_clear">إعادة ضبط</string>
+</resources>

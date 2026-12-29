@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_layout_rails">العرض الأفقي</string>
+    <string name="catalog_layout_grid">عرض الشبكة</string>
+    <string name="catalog_layout_list">عرض القائمة</string>
+    <string name="catalog_section_stable">التطبيقات المستقرة</string>
+    <string name="catalog_section_pending">اعتماد غير مؤكّد</string>
+    <string name="catalog_section_beta">تجريبي</string>
+    <string name="catalog_filter">التصفية</string>
+    <string name="catalog_all_categories">جميع التصنيفات</string>
+    <string name="catalog_shizuku_services">شيزوكو والبدائل</string>
+    <string name="catalog_shizuku_subtitle">قارن بين مزوّدي الخدمة قبل اختيار النسخة التي تريد تثبيتها.</string>
+    <string name="catalog_shizuku_official">شيزوكو الرسمي</string>
+    <string name="catalog_shizuku_alternative">بديل</string>
+    <string name="catalog_open_play_short">Google Play</string>
+    <string name="catalog_search_apps">البحث عن التطبيقات</string>
+    <string name="catalog_search_clear">مسح البحث</string>
+    <string name="catalog_search_close">إغلاق البحث</string>
+    <string name="catalog_verified_developer">مطوّر موثّق</string>
+    <string name="catalog_badge_required">إلزامي</string>
+    <string name="catalog_badge_optional">اختياري</string>
+    <string name="catalog_badge_secondary">ثانوي</string>
+    <string name="catalog_badge_pending">غير مؤكّد</string>
+    <string name="catalog_badge_unknown">غير مصنّف</string>
+</resources>

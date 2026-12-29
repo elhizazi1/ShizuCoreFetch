@@ -8,26 +8,17 @@
     try { localStorage.setItem(key, value); } catch {}
   };
   let lang = read('cf-site-lang') === 'en' ? 'en' : 'ar';
-  const savedTheme = read('theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
   const markLanguage = () => {
     root.lang = lang;
     root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   };
   markLanguage();
+  if (!read('cf-site-lang')) store('cf-site-lang', lang);
   document.addEventListener('DOMContentLoaded', () => {
     const langButton = document.getElementById('lang-switch');
-    const themeButton = document.getElementById('theme-switch');
-    const tools = document.querySelector('.tools');
+    const tools = document.querySelector('.cf-controls');
     const arabicTitle = document.title;
     const englishTitle = document.body.dataset.titleEn + ' · Shizu CoreFetch';
-    const syncTheme = () => {
-      const dark = root.dataset.theme
-        ? root.dataset.theme === 'dark'
-        : matchMedia('(prefers-color-scheme:dark)').matches;
-      themeButton.setAttribute('aria-pressed', String(dark));
-      return dark;
-    };
     function applyLanguage() {
       markLanguage();
       document.querySelectorAll('[data-label-ar]').forEach(node => {
@@ -43,19 +34,12 @@
       document.title = lang === 'ar' ? arabicTitle : englishTitle;
     }
     applyLanguage();
-    syncTheme();
     tools.hidden = false;
     langButton.addEventListener('click', () => {
       lang = lang === 'ar' ? 'en' : 'ar';
       store('cf-site-lang', lang);
+      store('shizu_lang', lang);
       applyLanguage();
     });
-    themeButton.addEventListener('click', () => {
-      const next = syncTheme() ? 'light' : 'dark';
-      root.dataset.theme = next;
-      store('theme', next);
-      syncTheme();
-    });
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
   });
 })();

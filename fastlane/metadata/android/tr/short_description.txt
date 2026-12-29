@@ -1,1 +1,1 @@
-Gelişmiş Shizuku tabanlı Android uygulama yöneticisi ve yükleyicisi.
+Shizuku uygulamalarını keşfedin, Android’de güncellemeleri ve APK’ları yönetin.

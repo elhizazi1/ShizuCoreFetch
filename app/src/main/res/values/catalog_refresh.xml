@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_refreshing">Refreshing catalog</string>
+    <string name="catalog_refresh_failed">Couldn’t refresh the catalog. Try again.</string>
+</resources>

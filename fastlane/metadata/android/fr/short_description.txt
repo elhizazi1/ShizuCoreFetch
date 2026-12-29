@@ -1,1 +1,1 @@
-Un gestionnaire et installateur d'applications Android avancé basé sur Shizuku.
+Découvrez les applications Shizuku et gérez leurs mises à jour et APK sur Android.

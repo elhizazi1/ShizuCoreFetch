@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="moderation_hide_comment">إخفاء التعليق</string>
+    <string name="moderation_restore_comment">إظهار التعليق</string>
+    <string name="moderation_hidden_comment">مخفي</string>
+    <string name="moderation_action_failed">تعذّر تنفيذ إجراء الإشراف.</string>
+    <string name="moderation_banned_users_list">المستخدمون المحظورون</string>
+    <string name="moderation_access_unavailable">الوصول إلى إدارة التعليقات غير متاح.</string>
+    <string name="moderation_menu">الإشراف</string>
+    <string name="moderation_search">بحث فالتعليقات أو الكتّاب أو التطبيقات</string>
+    <string name="moderation_filter_all">الكل</string>
+    <string name="moderation_filter_hidden">المخفية</string>
+    <string name="moderation_filter_banned">كتّاب محظورون</string>
+    <string name="moderation_no_results">ماكاين حتى تعليق مطابق.</string>
+</resources>

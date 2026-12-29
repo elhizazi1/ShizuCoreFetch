@@ -1,0 +1,18 @@
+<resources>
+    <string name="details_history_show_more">Show more (%1$d)</string>
+    <string name="details_history_show_less">Show less</string>
+    <string name="details_history_show_notes">Release notes</string>
+    <string name="details_history_hide_notes">Hide notes</string>
+    <string name="details_history_loading">Loading release history…</string>
+    <string name="details_history_unavailable">The complete release history is unavailable right now.</string>
+    <string name="details_history_no_apk">No matching APK is available for this release.</string>
+    <string name="details_edition_library_hint">APK files are saved to your library without installing.</string>
+    <string name="details_edition_universal">Universal edition</string>
+    <string name="details_edition_beta_warning">This beta may be unstable. The APK is saved to your library and is not installed automatically.</string>
+    <string name="details_edition_tv_warning">For Android TV. It may not work on this phone.</string>
+    <string name="details_edition_phone_warning">For phones. It may not work on this TV.</string>
+    <string name="details_edition_signer_warning">Different signing key. This APK cannot directly update the installed app.</string>
+    <string name="details_edition_more">Show more (%1$d)</string>
+    <string name="details_edition_hide">Show less</string>
+    <string name="details_permissions_swipe_editions">Swipe to see all %1$d editions</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="details_history_show_more">عرض المزيد (%1$d)</string>
+    <string name="details_history_show_less">عرض أقل</string>
+    <string name="details_history_show_notes">ملاحظات الإصدار</string>
+    <string name="details_history_hide_notes">إخفاء الملاحظات</string>
+    <string name="details_history_loading">جارٍ تحميل سجل الإصدارات…</string>
+    <string name="details_history_unavailable">سجل الإصدارات الكامل غير متاح الآن.</string>
+    <string name="details_history_no_apk">لا يتوفر ملف APK مطابق لهذا الإصدار.</string>
+    <string name="details_edition_library_hint">تُحفظ ملفات APK في مكتبتك دون تثبيتها.</string>
+    <string name="details_edition_universal">نسخة لجميع الأجهزة</string>
+    <string name="details_edition_beta_warning">قد يكون هذا الإصدار التجريبي غير مستقر. يُحفظ ملف APK في مكتبتك ولا يُثبَّت تلقائيًا.</string>
+    <string name="details_edition_tv_warning">مخصّصة لأجهزة Android TV، وقد لا تعمل على هذا الهاتف.</string>
+    <string name="details_edition_phone_warning">مخصّصة للهواتف، وقد لا تعمل على هذا التلفاز.</string>
+    <string name="details_edition_signer_warning">مفتاح التوقيع مختلف. لا يمكن لهذا الملف تحديث التطبيق المثبّت مباشرةً.</string>
+    <string name="details_edition_more">عرض المزيد (%1$d)</string>
+    <string name="details_edition_hide">عرض أقل</string>
+    <string name="details_permissions_swipe_editions">مرّر أفقيًا لعرض النسخ (%1$d)</string>
+</resources>

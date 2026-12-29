@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="app_name">ShizuCoreFetch</string>
+    <string name="store_name">CoreFetch</string>
+    <string name="nav_store">商店</string>
+    <string name="nav_shizuku">Shizuku</string>
+    <string name="nav_library">库</string>
+    <string name="nav_settings">设置</string>
+
+    <string name="search_placeholder">搜索应用和模块...</string>
+
+    <!-- Shizuku Status -->
+    <string name="shizuku_active">已激活</string>
+    <string name="shizuku_stopped">已停止</string>
+    <string name="shizuku_needed">需要</string>
+    <string name="shizuku_granted">已授权</string>
+    <string name="shizuku_label">Shizuku</string>
+    <string name="shizucorefetch_label">ShizuCoreFetch</string>
+
+    <!-- Authentication -->
+    <string name="github_login">登录</string>
+    <string name="github_logout">登出</string>
+
+    <!-- Settings Labels -->
+    <string name="settings_theme_mode">主题模式</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_system">系统</string>
+    <string name="settings_custom_hex">自定义十六进制</string>
+    <string name="settings_ui_scale">UI 缩放</string>
+    <string name="settings_about">关于应用</string>
+
+    <!-- App Details (Base) -->
+    <string name="details_install">安装</string>
+    <string name="details_download">下载</string>
+    <string name="details_github_link">GitHub</string>
+    <string name="app_details_title">应用详情</string>
+    <string name="stats_stars">星标</string>
+    <string name="stats_downloads">下载量</string>
+    <string name="stats_category">类别</string>
+    <string name="stats_size">大小</string>
+    <string name="btn_github">GitHub</string>
+    <string name="overview_title">概览</string>
+    <string name="recent_releases_title">版本发布</string>
+    <string name="featured_badge">精选</string>
+    <string name="install_service">安装服务</string>
+    <string name="empty_no_repos">未找到存储库</string>
+    <string name="retry">重试</string>
+
+    <!-- Shizuku Hub -->
+    <string name="shizuku_permission_req_title">需要 Shizuku 权限</string>
+    <string name="shizuku_permission_req_desc">此应用程序需要通过 Shizuku binder 获得提升的系统权限才能正常运行并安装模块。</string>
+    <string name="hub_status_running">Shizuku 服务正在运行</string>
+    <string name="hub_status_stopped">Shizuku 服务已停止</string>
+    <string name="hub_permission_label">权限状态</string>
+    <string name="hub_binder_label">Binder 接口</string>
+    <string name="hub_guide_title">无线调试设置指南</string>
+    <string name="hub_guide_step1">在您的 Android 设备设置中启用“开发者选项”。</string>
+    <string name="hub_guide_step2">在开发者选项中打开“无线调试”。</string>
+    <string name="hub_guide_step3">打开 Shizuku 应用并使用无线调试配对您的设备。</string>
+    <string name="refresh">刷新</string>
+
+    <!-- Library -->
+    <string name="library_title">已保存的库</string>
+    <string name="library_empty_title">您的库是空的</string>
+    <string name="library_empty_desc">将您最喜欢的 Shizuku 工具和存储库从商店添加到书签，以便在此处快速轻松地访问它们。</string>
+
+    <!-- Settings Explanations -->
+    <string name="settings_appearance">外观与视觉主题</string>
+    <string name="settings_preset_color">主主题色</string>
+    <string name="settings_gas_title">Worker API 与负载均衡器</string>
+    <string name="settings_gas_endpoint">@string/catalog_worker_url</string>
+    <string name="settings_gas_active">在线</string>
+    <string name="settings_gas_inactive">离线</string>
+    <string name="settings_gas_checking">检查中…</string>
+    <string name="settings_quota_title">GitHub API 配额</string>
+    <string name="settings_quota_loading">正在加载实际配额数据…</string>
+    <string name="settings_quota_used">已用 %1$d / %2$d</string>
+    <string name="settings_quota_remaining">剩余 %1$d</string>
+    <string name="settings_quota_reset">将于 %1$s 重置</string>
+    <string name="github_auth_title">GitHub 帐户身份验证</string>
+    <string name="github_auth_desc">关联 GitHub 账户或输入个人访问令牌（PAT），即可发表评论和添加回应。</string>
+    <string name="about_version">ShizuCoreFetch v%1$s</string>
+    <string name="about_package">xyz.siwane.shizucorefetch</string>
+    <string name="theme_mode_title">显示模式</string>
+    <string name="main_theme_color_title">调色板</string>
+
+    <!-- Colors -->
+    <string name="color_amethyst">紫水晶</string>
+    <string name="color_emerald">祖母绿</string>
+    <string name="color_sapphire">蓝宝石</string>
+    <string name="color_siwane">Siwane</string>
+    <string name="color_crimson">深红</string>
+    <string name="color_sunset">日落</string>
+
+    <!-- UI Controls -->
+    <string name="btn_dynamic_m3">动态 M3</string>
+    <string name="btn_custom_hex">自定义十六进制</string>
+    <string name="ui_scale_title">UI 和字体缩放比例</string>
+    <string name="ui_scale_desc_text">调整 UI 元素和字体的缩放比例，以获得最佳的视觉舒适度和更好的可用性。</string>
+    <string name="settings_language">应用语言</string>
+
+    <!-- Developer & Support -->
+    <string name="dev_support_title">开发者与支持</string>
+    <string name="dev_name">Jamal El Hizazi</string>
+    <string name="dev_website">siwane.xyz - 官方网站</string>
+    <string name="dev_github">GitHub - elhizazi1</string>
+    <string name="dev_email">jamal@elhizazi.me</string>
+    <string name="about_app_title">关于应用程序</string>
+    <string name="about_privacy">隐私政策</string>
+    <string name="about_terms">使用条款</string>
+    <string name="about_share">分享应用</string>
+    <string name="about_update">检查更新</string>
+
+    <!-- For Developers -->
+    <string name="for_developers_title">面向开发者</string>
+    <string name="for_developers_desc">将这些确切的主题添加到您的 GitHub 存储库，以使您的 Shizuku 应用程序在我们的商店中自动被索引：</string>
+    <string name="topic_shizuku">shizuku</string>
+    <string name="topic_shizucorefetch">shizucorefetch</string>
+
+    <!-- Custom Hex Popup -->
+    <string name="custom_hex_title">自定义主题色</string>
+    <string name="custom_hex_label">十六进制代码 (例如 #FF0055)</string>
+    <string name="custom_hex_apply">应用颜色</string>
+    <string name="custom_hex_invalid">无效的十六进制代码</string>
+    <string name="color_picker_hint">在色轮上的任何位置点击或拖动即可完美选择您喜欢的颜色。</string>
+
+    <!-- Store Categories -->
+    <string name="cat_all">全部</string>
+    <string name="action_retry">重试</string>
+    <string name="store_no_results">未找到应用</string>
+    <string name="cat_system">系统</string>
+    <string name="cat_utility">工具</string>
+    <string name="cat_development">开发</string>
+    <string name="cat_customization">个性化</string>
+
+    <!-- App Details Actions & Sections -->
+    <string name="action_open">打开</string>
+    <string name="action_update">更新</string>
+    <string name="action_uninstall">卸载</string>
+    <string name="action_website">网站</string>
+    <string name="app_description_title">关于此应用</string>
+    <string name="ai_describe_action">使用 AI 解释</string>
+    <string name="ai_explain_changes_action">使用 AI 解释更改</string>
+    <string name="ai_generating">生成中…</string>
+    <string name="ai_description_badge">AI 生成</string>
+    <string name="ai_description_show_original">显示原文</string>
+    <string name="ai_description_retry">重试</string>
+    <string name="ai_error_no_key">在设置中添加您的 Gemini API 密钥以使用此功能。</string>
+    <string name="ai_error_invalid_key">无效或未经授权的 Gemini API 密钥。</string>
+    <string name="ai_error_quota">您的密钥已超出 Gemini 配额。请稍后再试。</string>
+    <string name="ai_error_quota_hint">在设置中添加另一个密钥以避免这种情况 — 应用程序会自动切换密钥。</string>
+    <string name="ai_error_network">网络错误。请检查您的连接并重试。</string>
+    <string name="ai_error_generic">目前无法生成 AI 描述。</string>
+    <string name="ai_error_generic_changelog">目前无法生成 AI 解释。</string>
+    <string name="version_history_title">版本历史</string>
+    <string name="check_live_update_button">检查 GitHub</string>
+    <string name="check_live_update_up_to_date">您拥有最新版本。</string>
+    <string name="check_live_update_found">发现新版本: %1$s</string>
+    <string name="version_current_badge">当前</string>
+    <string name="app_screenshots">屏幕截图</string>
+
+    <!-- Rating and Comments -->
+    <string name="app_rating_title">评价此应用</string>
+    <string name="app_rating_desc">告诉其他人您的想法</string>
+    <string name="comments_title">评分和评论</string>
+    <string name="write_comment_hint">写评论...</string>
+    <string name="post_comment">发布</string>
+
+    <!-- Ads and Suggestions -->
+    <string name="ad_label">赞助</string>
+    <string name="details_suggested_apps_title">推荐应用</string>
+
+    <!-- GitHub Authentication -->
+    <string name="github_sheet_title">GitHub 身份验证</string>
+    <string name="github_sheet_desc">使用 GitHub 登录以发表评论和添加回应。</string>
+    <string name="github_oauth_btn">通过 GitHub 登录</string>
+    <string name="github_token_label">个人访问令牌 (PAT)</string>
+    <string name="github_token_hint">ghp_xxxxxxxxxxxx</string>
+    <string name="github_token_btn">使用令牌登录</string>
+    <string name="github_or_divider">或</string>
+    <string name="github_logged_in_as">登录身份</string>
+    <string name="github_rate_limit">@string/token_status_active</string>
+
+    <!-- Account & Token Status -->
+    <string name="token_status_active">有效</string>
+    <string name="token_status_inactive">无效</string>
+    <string name="btn_delete_token">移除令牌</string>
+    <string name="btn_my_account">我的帐户</string>
+    <string name="github_token_status">令牌状态：</string>
+    <string name="account_details_brief">管理您的个人资料和存储库。</string>
+
+    <!-- My Account Screen -->
+    <string name="account_title">我的个人资料</string>
+    <string name="account_repos">存储库</string>
+    <string name="account_followers">关注者</string>
+    <string name="account_following">正在关注</string>
+    <string name="account_section_repos">公共存储库</string>
+    <string name="btn_view_github">在 GitHub 上查看</string>
+    <string name="already_on_account">您当前正在查看您的帐户个人资料。</string>
+
+    <!-- Library & APK Manager -->
+    <string name="lib_updates_title">可用更新</string>
+    <string name="lib_installed_title">已安装应用</string>
+    <string name="lib_bookmarks_title">已保存到库</string>
+    <string name="apk_public_save_failed">无法将 APK 保存到 Download/ShizuCoreFetch。</string>
+    <string name="apk_manager_title">已下载的 APK</string>
+    <string name="apk_manager_desc">管理已下载的安装文件。</string>
+    <string name="apk_manager_empty">暂无已下载的 APK 文件。</string>
+    <string name="apk_manager_open_failed">无法打开应用。</string>
+    <string name="apk_manager_install_success">安装成功。</string>
+    <string name="apk_manager_delete_title">删除文件</string>
+    <string name="apk_manager_delete_confirm">从该设备中删除 \"%1$s\" 吗？此操作无法撤销。</string>
+    <string name="apk_manager_delete_failed">无法删除文件。</string>
+    <string name="apk_manager_open">打开</string>
+    <string name="apk_manager_install">安装</string>
+    <string name="action_cancel">取消</string>
+    <string name="toast_installed">安装成功。</string>
+    <string name="toast_uninstalled">卸载成功。</string>
+    <string name="toast_updated">更新成功。</string>
+    <string name="toast_opened">已打开。</string>
+    <string name="store_cannot_open">无法打开应用。</string>
+    <string name="store_download_failed">目前该应用没有有效的下载链接。</string>
+    <string name="store_error_generic">出了些问题，请重试。</string>
+    <string name="apk_path">路径: Download/shizucorefetch</string>
+    <string name="apk_action_delete">删除</string>
+    <string name="action_back">返回</string>
+    <string name="action_share">分享</string>
+    <string name="action_open_folder">打开文件夹</string>
+    <string name="error_open_folder">无法打开文件管理器。</string>
+    <string name="toast_download_complete">下载完成: %1$s</string>
+    <string name="toast_download_failed">下载失败: %1$s</string>
+
+    <string name="hub_action_check_permission">检查权限</string>
+    <string name="hub_silent_install_title">安装方法</string>
+    <string name="hub_silent_install_enabled">静默安装 : 已启用 (Shizuku)</string>
+    <string name="hub_silent_install_disabled">静默安装 : 已禁用 (系统)</string>
+    <string name="hub_warning_permissions">请确保在系统设置中授予了所有必需的权限，以保证 Shizuku 和静默安装完美运行。</string>
+    <string name="hub_action_open_settings">打开应用设置</string>
+
+    <string name="dev_profile_title">开发者资料</string>
+    <string name="dev_role_subtitle">Android 开发者与 UI/UX 设计师</string>
+    <string name="dev_info_title">联系信息</string>
+    <string name="dev_email_label">电子邮件</string>
+    <string name="dev_website_label">网站</string>
+    <string name="dev_portfolio_label">作品集</string>
+    <string name="dev_social_title">社交媒体</string>
+    <string name="dev_apps_title">开发者应用</string>
+
+    <string name="rating_login_warning">请使用 GitHub 登录以评价此应用。</string>
+    <string name="rating_install_required">请先安装并体验此应用，再为它评分。</string>
+    <string name="comments_login_warning">请使用 GitHub 登录以发表评论。</string>
+    <string name="comments_empty">暂无评论。成为第一个发表评论的人吧！</string>
+    <string name="comment_reply">回复</string>
+    <string name="comment_delete">删除</string>
+    <string name="comment_edit">编辑</string>
+    <string name="comment_save">保存</string>
+    <string name="comment_cancel">取消</string>
+    <string name="comment_admin_hide">从商店隐藏</string>
+    <string name="comment_admin_unhide">取消隐藏</string>
+    <string name="comment_hidden_badge">已隐藏（仅限管理员）</string>
+
+    <string name="dev_word_title">开发者留言</string>
+    <string name="dev_word_desc">感谢您对我的应用感兴趣！创建此应用程序是为了给 Shizuku 用户提供最佳体验，并特别注重高性能和现代设计。</string>
+    <string name="dev_bio_title">关于开发者</string>
+    <string name="dev_bio_desc">一名软件工程师，专攻 Android 应用程序开发和现代 UI/UX 设计。对编写简洁的代码和打造创新的软件解决方案充满热情。</string>
+
+    <string name="github_login_title">github.com</string>
+    <string name="github_error_connection">连接 GitHub 失败。请检查您的互联网连接。</string>
+    <string name="github_error_state_mismatch">安全验证失败（状态不匹配）。为保护您的安全，操作已取消。</string>
+    <string name="github_error_no_code">未收到来自 GitHub 的授权代码。</string>
+
+    <string name="chooser_share_apk">分享 APK</string>
+    <string name="chooser_open_folder">打开文件夹</string>
+
+    <!-- Dynamic sections and popup -->
+    <string name="section_top_downloads">下载排行</string>
+    <string name="section_top_rated">评分最高</string>
+    <string name="section_trusted_apps">受信任应用 (ShizuCoreFetch)</string>
+    <string name="section_all_apps">所有应用</string>
+    <string name="comments_show_more">显示更多评论 (%1$d)</string>
+    <string name="comments_hide">隐藏评论</string>
+    <string name="ad_external_link_desc">您确定要导航至以下外部链接吗？\n\n%1$s</string>
+    <string name="action_continue">继续</string>
+    <string name="action_go_to_library">前往库</string>
+    <string name="apk_delete_dialog_title">删除 APK 文件</string>
+    <string name="apk_delete_dialog_msg">您确定要删除 \"%1$s\" 吗？此操作无法撤销。</string>
+    <string name="account_no_android_repos_title">暂无 Android 存储库！</string>
+    <string name="account_no_android_repos_desc">只要不断学习，没有什么太难。如果您想沉浸在 Android 开发的创造力中，Siwane 博客 (siwane.xyz) 为您的旅程提供了一个完美的起点。</string>
+    <string name="action_visit_blog">访问博客</string>
+    <string name="hub_binder_root_warning">旧于 11 的 Binder 版本严格要求 Root 权限才能正常运行。</string>
+    <string name="hub_silent_install_requires_shizuku">需要先启用 Shizuku</string>
+    <string name="hub_guide_main_title">Shizuku 激活方法</string>
+    <string name="hub_guide_wireless_title">无线调试（无需电脑）</string>
+    <string name="hub_guide_wireless_step1">在设备设置中打开开发者选项。</string>
+    <string name="hub_guide_wireless_step2">启用“无线调试”。</string>
+    <string name="hub_guide_wireless_step3">打开官方 Shizuku 应用并点击“配对”。</string>
+    <string name="hub_guide_pc_title">通过电脑 (ADB)</string>
+    <string name="hub_guide_pc_step1">从开发者选项中启用“USB 调试”。</string>
+    <string name="hub_guide_pc_step2">将您的手机连接到 PC 并打开终端。</string>
+    <string name="hub_guide_pc_step3">从官方 Shizuku 应用复制激活命令并将其粘贴到终端中。</string>
+    <string name="hub_guide_root_title">通过 Root 权限</string>
+    <string name="hub_guide_root_step1">打开官方 Shizuku 应用。</string>
+    <string name="hub_guide_root_step2">在 Root 部分下，点击“启动”。</string>
+    <string name="hub_guide_root_step3">通过 Magisk 或 KernelSU 授予应用 root 权限。</string>
+    <string name="dev_paypal">PayPal</string>
+    <string name="share_subject">ShizuCoreFetch 应用</string>
+    <string name="share_text">下载最新版本的 ShizuCoreFetch：\nhttps://github.com/elhizazi1/ShizuCoreFetch/releases/latest</string>
+    <string name="share_chooser_title">通过...分享应用</string>
+    <string name="worker_error_prefix">连接失败: %1$s</string>
+    <string name="update_available">可用最新版本: %1$s</string>
+    <string name="update_error_http">检查更新失败 (HTTP %1$d)。</string>
+    <string name="update_error_connection">检查更新时出现连接错误。</string>
+    <string name="filter_default">默认</string>
+    <string name="filter_top_rated">评分最高</string>
+    <string name="filter_top_downloads">下载最多</string>
+    <string name="filter_trusted">受信任</string>
+    <string name="filter_newest">最新</string>
+    <string name="notif_channel_ops_name">商店操作</string>
+    <string name="notif_channel_ops_desc">下载、安装和卸载通知</string>
+    <string name="notif_channel_updates_name">应用更新</string>
+    <string name="notif_channel_updates_desc">有新的应用更新可用时发出提醒</string>
+    <string name="notif_download_progress">正在下载: %1$d%%</string>
+    <string name="notif_installing">正在后台安装...</string>
+    <string name="notif_updates_available_title">有可用新更新</string>
+    <string name="notif_updates_available_msg">有 %1$d 个应用需要更新</string>
+    
+    <!-- GitHub API Explanation Dialog -->
+    <string name="github_explanation_title">透明度与 GitHub API 限制</string>
+    <string name="github_explanation_body">无需登录即可浏览 CoreFetch 目录并阅读公开评论。直接向 GitHub 发送的请求仍受 GitHub 的限制。\n\n使用 GitHub 登录以发表评论和添加回应。</string>
+    <string name="github_explanation_agree">了解，我同意</string>
+    <string name="github_explanation_contact">联系开发者</string>
+    <string name="details_tech_tags">标签</string>
+    <string name="details_tech_min_sdk">最低 SDK</string>
+    <string name="details_tech_license">许可证</string>
+    <string name="details_tech_source">源码</string>
+    <string name="details_tech_open_source">开源</string>
+    <string name="details_tech_privilege">权限</string>
+    <string name="details_tech_requires_shizuku">需要 Shizuku</string>
+    <string name="dev_donate">支持与赞助</string>
+    <string name="details_tech_target_sdk">目标 SDK</string>
+    <string name="details_changelog_title">更新日志</string>
+    <string name="online_status">在线</string>
+    <string name="offline_status">离线</string>
+    <string name="store_offline_message">您已离线。请检查连接后重试。</string>
+    <string name="proxy_info_title">透明度：它是如何工作的</string>
+    <string name="proxy_info_desc">无需登录即可浏览 CoreFetch 目录并阅读公开评论。直接向 GitHub 发送的请求仍受 GitHub 的限制。\n\n使用 GitHub 登录以发表评论和添加回应。</string>
+
+    <!-- AI Description (Gemini) -->
+    <string name="settings_ai_title">AI 描述 (Gemini)</string>
+    <string name="settings_ai_desc">添加您自己的免费 Gemini API 密钥，以便应用程序按需用您的语言解释任何应用程序的描述。密钥在您的设备上加密存储，并直接发送给 Google — 绝不通过我们的服务器。</string>
+    <string name="settings_ai_key_label">Gemini API 密钥</string>
+    <string name="settings_ai_key_hint">AIzaSy... (粘贴多个，用逗号分隔)</string>
+    <string name="settings_ai_key_save">添加密钥</string>
+    <string name="settings_ai_key_remove">移除</string>
+    <string name="settings_ai_key_get">从 Google AI Studio 获取免费密钥</string>
+    <string name="settings_ai_status_active">有效</string>
+    <string name="settings_ai_status_inactive">未设置</string>
+    <string name="settings_ai_system_lang_title">使用设备语言</string>
+    <string name="settings_ai_system_lang_desc">使用您手机的实际语言生成 AI 描述，即使它不是应用程序支持的 UI 语言之一。</string>
+    <string name="settings_ai_keys_count">已添加 %1$d/%2$d 个密钥</string>
+    <string name="settings_ai_multi_key_desc">最多添加 5 个来自不同 Google 帐户的密钥，用逗号分隔。如果一个密钥的配额用完，应用会自动切换到下一个 — 这是避免配额错误的最佳方法。</string>
+    <string name="settings_ai_keys_full">已达到最多 5 个密钥。</string>
+    <string name="settings_ai_remove_all">移除所有密钥</string>
+    <string name="settings_clear_cache">清除应用缓存</string>
+    <string name="settings_clear_cache_ready">现已可用！您可以清除缓存。</string>
+    <string name="settings_clear_cache_wait">为保护服务器，仅在第 %1$s 分钟可用。</string>
+    <string name="shortcut_library">库</string>
+    <string name="shortcut_apk_manager">APK 文件</string>
+    <string name="shortcut_settings">设置</string>
+
+    <string name="error_github_no_release">此存储库在 GitHub 上没有发布任何版本。</string>
+    <string name="error_github_rate_limit">目前无法连接到 GitHub（超出请求限制）。请稍后再试。</string>
+    <string name="error_github_empty_response">收到来自 GitHub 的空响应。</string>
+    <string name="error_github_no_apk">在此版本中未找到任何 APK 文件。</string>
+
+    <string name="catalog_stats_github_stars">GitHub 星标</string>
+    <string name="catalog_stats_apk_downloads">APK 下载量</string>
+    <string name="details_permissions_title">应用权限</string>
+    <string name="details_permissions_unknown">此版本的权限信息暂不可用。</string>
+    <string name="details_permissions_none">此 APK 未声明任何权限。</string>
+    <string name="details_permissions_manifest">这些权限在此 APK 中声明，不代表您的设备已授予这些权限。</string>
+    <string name="details_permissions_hide">隐藏权限</string>
+    <string name="details_permissions_show">显示权限（%1$d）</string>
+    <string name="details_permissions_sdk_range">API %1$d–%2$d</string>
+    <string name="details_permissions_sdk_min">API %1$d 及以上</string>
+    <string name="details_permissions_sdk_max">最高 API %1$d</string>
+    <string name="details_permissions_choose">选择版本</string>
+    <string name="permission_label_shizuku">访问 Shizuku</string>
+    <string name="permission_label_google_services">读取 Google 服务配置</string>
+    <string name="moderation_unban_app">解除应用封禁</string>
+    <string name="moderation_ban_app">在商店中封禁应用</string>
+    <string name="moderation_ban_user">封禁 %1$s</string>
+    <string name="moderation_ban_user_effect">封禁期间，此用户无法发表新评论。</string>
+    <string name="moderation_ban_app_named">在商店中封禁 %1$s</string>
+    <string name="moderation_ban_app_effect">封禁期间，此应用不会在商店中显示。</string>
+    <string name="moderation_banned">已封禁</string>
+    <string name="moderation_ban_author">封禁作者</string>
+    <string name="moderation_reason">原因（可选）</string>
+    <string name="moderation_confirm">确认封禁</string>
+    <string name="invalid_link">此链接无效。</string>
+    <string name="moderation_one_day">一天</string>
+    <string name="moderation_days">%1$d 天</string>
+    <string name="moderation_permanent">永久封禁</string>
+    <string name="moderation_comments">管理评论</string>
+    <string name="moderation_no_comments">暂无评论。</string>
+    <string name="moderation_unban_author">解除作者封禁</string>
+    <string name="moderation_delete_comment">删除评论</string>
+    <string name="moderation_delete_irreversible">此删除操作无法撤销。</string>
+    <string name="settings_clear_cache_dev">开发者模式：可随时清除缓存。</string>
+    <string name="settings_clear_cache_done">已清除缓存。在商店中下拉刷新。</string>
+    <string name="details_tech_source_type">源代码类型</string>
+    <string name="details_tech_source_available">源代码可用</string>
+    <string name="details_tech_source_closed">闭源</string>
+    <string name="details_tech_source_not_found">未找到公开源代码</string>
+    <string name="details_tech_source_unverified">未确认</string>
+    <string name="shizuku_required">需要 Shizuku</string>
+    <string name="shizuku_optional">可选用 Shizuku</string>
+    <string name="shizuku_secondary">额外功能使用 Shizuku</string>
+    <string name="comments_rate_limited">已达到 GitHub 请求上限。请稍后重试。</string>
+    <string name="comments_forbidden">GitHub 拒绝访问。请检查账户权限。</string>
+    <string name="comments_unavailable">评论暂不可用。请稍后重试。</string>
+    <string name="section_added">最近添加</string>
+    <string name="section_updated">最近更新</string>
+    <string name="section_stars">GitHub 获星最多</string>
+    <string name="see_all_apps">查看全部</string>
+    <string name="browse_all_apps">浏览所有应用</string>
+    <string name="store_home">商店首页</string>
+    <string name="shizuku_unclassified">Shizuku · 未分类</string>
+    <string name="home_classic_selection">商店精选</string>
+    <string name="shizuku_pending">Shizuku · 尚未验证</string>
+    <string name="catalog_download_apk">下载 APK</string>
+    <string name="catalog_saved_to_library">APK 已保存到资料库</string>
+    <string name="hub_bypass_verifier_title">跳过 Play Protect 检查</string>
+    <string name="hub_bypass_verifier_desc">临时跳过对 ADB 类安装的检查。请仅用于可信应用。</string>
+    <string name="install_blocked_play_protect">Google Play Protect 已阻止此安装。</string>
+    <string name="install_blocked_play_protect_bypassed">Google Play Protect 仍在阻止此安装。</string>
+    <string name="install_failed_with_code">安装失败（%1$s）</string>
+    <string name="access_close">关闭</string>
+    <string name="access_previous">上一个</string>
+    <string name="access_next">下一个</string>
+    <string name="access_star">第 %1$d 颗星</string>
+    <string name="access_save_library">保存到资料库</string>
+    <string name="access_about">关于</string>
+    <string name="vt_toggle_details">显示或隐藏检出详情</string>
+    <string name="vt_title">VirusTotal 扫描</string>
+    <string name="vt_level_clean">未检出</string>
+    <string name="vt_level_low">少量检出</string>
+    <string name="vt_level_medium">部分检出</string>
+    <string name="vt_level_high">大量检出</string>
+    <string name="vt_badge_description">VirusTotal：%2$d 个引擎中有 %1$d 个标记了此文件</string>
+    <string name="vt_engines">%2$d 个引擎中有 %1$d 个标记了此文件</string>
+    <string name="vt_scanned_on">扫描日期：%1$s</string>
+    <string name="vt_open_report">打开 VirusTotal 报告</string>
+    <string name="vt_disclaimer">自动结果，仅供参考。检出并不一定代表应用有害。</string>
+    <string name="vt_not_scanned">此版本暂无 VirusTotal 结果。来自 F-Droid、IzzyOnDroid 和 Google Play 的应用不会被扫描。</string>
+    <string name="vt_stat_malicious">警告</string>
+    <string name="vt_badge_alerts">警告：%1$d</string>
+    <string name="vt_stat_suspicious">可疑</string>
+    <string name="vt_stat_harmless">无害</string>
+    <string name="vt_stat_undetected">未检出</string>
+    <string name="purchase_title">购买详情</string>
+    <string name="purchase_paid">这是付费应用。价格和购买由开发者或应用商店负责。</string>
+    <string name="purchase_iap">可免费安装，提供应用内购买。</string>
+    <string name="purchase_open_play">Google Play 页面</string>
+    <string name="purchase_open_site">开发者网站</string>
+    <string name="purchase_note">价格可能变动，也可能因地区而异。CoreFetch 不处理付款。</string>
+    <string name="catalog_apk_unavailable">不可用</string>
+    <string name="repro_title">可重现构建</string>
+    <string name="repro_verified_by">由 %1$s 核验</string>
+    <string name="repro_declared">开发者声明</string>
+    <string name="repro_explain">可重现构建是指用应用的源代码构建出的 APK 与已发布的 APK 完全一致，任何人都可以独立核验。</string>
+    <string name="repro_open_proof">打开证明</string>
+    <string name="repro_note_verified">此结果来自外部日志。CoreFetch 并未自行构建或验证该应用。</string>
+    <string name="repro_note_declared">这是开发者自己的声明，CoreFetch 未对其验证。</string>
+</resources>

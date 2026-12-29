@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_featured_verified">已验证精选</string>
+    <string name="catalog_badge_verified_short">已验证</string>
+    <string name="catalog_source_github">GitHub</string>
+    <string name="catalog_source_fdroid">F-Droid</string>
+    <string name="catalog_source_izzy">IzzyOnDroid</string>
+    <string name="catalog_source_play">Google Play</string>
+    <string name="catalog_source_other">其他来源</string>
+    <string name="catalog_source_gitlab">GitLab</string>
+    <string name="catalog_price_free">免费</string>
+    <string name="catalog_price_iap">应用内购买</string>
+    <string name="catalog_price_paid">付费</string>
+    <string name="details_tech_price">价格</string>
+</resources>

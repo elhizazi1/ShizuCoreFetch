@@ -1,0 +1,10 @@
+<resources>
+    <string name="catalog_open_play">فتح Google Play</string>
+    <string name="catalog_edition_heading">النسخ ومصادر التنزيل</string>
+    <string name="catalog_tv_edition">نسخة Android TV</string>
+    <string name="catalog_phone_edition">نسخة الهاتف</string>
+    <string name="catalog_beta_download_note">إصدار تجريبي: الحفظ في المكتبة فقط.</string>
+    <string name="catalog_pending_download_note">نوع اعتماد Shizuku غير مؤكّد بعد. يمكنك تثبيته مع ذلك، وقد لا يحتاج Shizuku.</string>
+    <string name="catalog_worker_heading">فهرس كورفيتش</string>
+    <string name="catalog_worker_url">مصدر التطبيقات في متجر أندرويد</string>
+</resources>

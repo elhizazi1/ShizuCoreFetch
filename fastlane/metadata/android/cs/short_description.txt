@@ -1,1 +1,1 @@
-Pokročilý správce a instalátor aplikací pro Android založený na Shizuku.
+Objevujte aplikace pro Shizuku a spravujte aktualizace a APK na Androidu.

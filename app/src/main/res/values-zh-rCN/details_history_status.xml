@@ -1,0 +1,4 @@
+<resources>
+    <string name="details_history_latest_published">最新发布</string>
+    <string name="details_history_catalog_version">目录版本</string>
+</resources>

@@ -1,0 +1,18 @@
+<resources>
+    <string name="details_history_show_more">显示更多（%1$d）</string>
+    <string name="details_history_show_less">收起</string>
+    <string name="details_history_show_notes">版本说明</string>
+    <string name="details_history_hide_notes">隐藏说明</string>
+    <string name="details_history_loading">正在加载版本记录…</string>
+    <string name="details_history_unavailable">暂时无法获取完整的版本记录。</string>
+    <string name="details_history_no_apk">此版本没有匹配的 APK。</string>
+    <string name="details_edition_library_hint">APK 将保存到资料库，不会自动安装。</string>
+    <string name="details_edition_universal">通用版本</string>
+    <string name="details_edition_beta_warning">此测试版可能不稳定。APK 将保存到资料库，不会自动安装。</string>
+    <string name="details_edition_tv_warning">适用于 Android TV，可能无法在此手机上运行。</string>
+    <string name="details_edition_phone_warning">适用于手机，可能无法在此电视上运行。</string>
+    <string name="details_edition_signer_warning">签名密钥不同，无法直接更新已安装的应用。</string>
+    <string name="details_edition_more">显示更多（%1$d）</string>
+    <string name="details_edition_hide">收起</string>
+    <string name="details_permissions_swipe_editions">横向滑动查看全部 %1$d 个版本</string>
+</resources>

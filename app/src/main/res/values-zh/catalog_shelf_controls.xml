@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_provider_previous">上一个替代版本</string>
+    <string name="catalog_provider_next">下一个替代版本</string>
+    <string name="catalog_provider_pause">暂停自动轮播</string>
+    <string name="catalog_provider_resume">继续自动轮播</string>
+</resources>

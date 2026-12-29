@@ -1,0 +1,10 @@
+<resources>
+    <string name="catalog_open_play">Open Google Play</string>
+    <string name="catalog_edition_heading">Editions and download sources</string>
+    <string name="catalog_tv_edition">Android TV edition</string>
+    <string name="catalog_phone_edition">Phone edition</string>
+    <string name="catalog_beta_download_note">Beta: save to the library only.</string>
+    <string name="catalog_pending_download_note">The Shizuku dependency type is not confirmed yet. You can still install it; it may not need Shizuku.</string>
+    <string name="catalog_worker_heading">CoreFetch catalog</string>
+    <string name="catalog_worker_url">Source used by the Android storefront</string>
+</resources>

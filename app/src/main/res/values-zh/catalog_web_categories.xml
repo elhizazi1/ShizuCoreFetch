@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_category_adb">ADB 与终端</string>
+    <string name="catalog_category_system">系统工具</string>
+    <string name="catalog_category_custom">个性化</string>
+    <string name="catalog_category_net">网络</string>
+    <string name="catalog_category_media">媒体与屏幕</string>
+    <string name="catalog_category_game">游戏与输入</string>
+    <string name="catalog_category_files">文件与备份</string>
+    <string name="catalog_category_inst">安装与更新</string>
+    <string name="catalog_category_power">电源与性能</string>
+    <string name="catalog_category_misc">其他</string>
+</resources>

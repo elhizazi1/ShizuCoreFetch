@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page_title">shizu_store.json — Developer Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../site-ui.css?v=3">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header class="cf-header"><div class="cf-shell"><a class="cf-brand" href="../index.html"><img src="../assets/icon.png" width="38" height="38" alt=""><span><bdi>Shizu CoreFetch</bdi><small>ANDROID · OPEN SOURCE</small></span></a><nav class="cf-navigation" aria-label="Main navigation" data-i18n-aria="site_main_navigation"><a href="../index.html" data-i18n="site_nav_home">Home</a><a href="https://corefetch.siwane.xyz" data-i18n="site_nav_catalog">Catalog</a><a href="https://elhizazi1.github.io/CoreFetch-Scanner/" data-i18n="site_nav_scanner">Scanner</a><a href="index.html" data-i18n="site_nav_docs" aria-current="page">Developer docs</a><a href="builder.html" data-i18n="site_nav_builder">JSON Builder</a></nav><div class="cf-controls"><select id="langSw" class="lang-select">
+    <option value="en">English</option>
+    <option value="ar">العربية</option>
+    <option value="fr">Français</option>
+    <option value="es">Español</option>
+    <option value="pt">Português</option>
+    <option value="ru">Русский</option>
+    <option value="zh">中文</option>
+    <option value="ja">日本語</option>
+    <option value="hi">हिन्दी</option>
+  </select><button type="button" id="theme-switch" class="cf-theme" aria-label="Toggle color theme" data-i18n-aria="site_theme_toggle" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 13.2A9.3 9.3 0 0 1 10.8 3 9 9 0 1 0 21 13.2Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></div></div></header>
+
+<header class="docs-hero">
+  <div class="badge">
+    <span class="badge-dot"></span>
+    <span data-i18n="badge_text">Shizu Store Developer Docs</span>
+  </div>
+  <h1>
+    <span class="mono">shizu_store.json</span><br />
+    <span data-i18n="hero_title">Reference Guide</span>
+  </h1>
+  <p class="subtitle" data-i18n="hero_sub">
+    Everything you need to know to customize your Shizuku-based app's presence on the Shizu CoreFetch Store. Override default GitHub data, configure your developer portfolio, add localized text, and target your custom ads.
+  </p>
+  
+  <div class="hAct">
+    <a href="builder.html" class="btn btnP" data-i18n="btn_builder">Open JSON Builder</a>
+    <a href="shizu_store.json" class="btn btnP" data-i18n="btn_example">View Example JSON</a>
+    <a href="schema.json" class="btn btnS" data-i18n="btn_schema">Download Schema</a>
+    <a href="README.md" class="btn btnS" data-i18n="btn_readme">View README</a>
+    <a href="shizu_store.json" class="btn btnS" target="_blank" data-i18n="btn_raw_json">Raw JSON</a>
+    <a href="schema.json" class="btn btnS" target="_blank" data-i18n="btn_raw_schema">Raw Schema</a>
+  </div>
+</header>
+
+<nav class="docs-nav" aria-label="Documentation sections">
+  <a href="#what-is" data-i18n="nav_what">What Is It?</a>
+  <a href="#placement" data-i18n="nav_place">Placement</a>
+  <a href="#required" data-i18n="nav_req">Required Fields</a>
+  <a href="#optional" data-i18n="nav_ext">Extended Fields</a>
+  <a href="#ads" data-i18n="nav_ads">Ads & Monetization</a>
+  <a href="#locales" data-i18n="nav_lang">Languages</a>
+  <a href="#architecture" data-i18n="nav_arch">Architecture & Disclaimer</a>
+  <a href="#validate" data-i18n="nav_val">Validation</a>
+  <a href="#mistakes" data-i18n="nav_err">Mistakes</a>
+  <a href="#security" data-i18n="nav_sec">Security</a>
+  <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    
+
+</nav>
+
+<main>
+
+  <section id="what-is">
+    <h2 data-i18n="what_title">What is shizu_store.json?</h2>
+    <p data-i18n="what_p1">
+      <code>shizu_store.json</code> is a manifest file that tells the <strong>Shizu CoreFetch</strong> Android app how to beautifully display your application — overriding the default GitHub data with your custom name, description, icon, developer info, and ads.
+    </p>
+    <p data-i18n="what_p2">
+      The Shizu Store automatically discovers and lists Shizuku-based apps. If you don't provide this file, your app will still appear, but it will use your GitHub profile picture as the icon and fetch basic details from your repository description and README. Adding a <code>shizu_store.json</code> unlocks a clean, tailored UI/UX experience for your users.
+    </p>
+    <div class="callout callout-info">
+      <div>
+        <p data-i18n="what_callout">To apply custom branding, the store scans for a file named <strong>exactly</strong> <code>shizu_store.json</code> at the root of your GitHub repository. The filename is case-sensitive.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="placement">
+    <h2 data-i18n="place_title">File Placement</h2>
+    <p data-i18n="place_p1">Place <code>shizu_store.json</code> at the <strong>root level</strong> of your GitHub repository — the same level as your <code>README.md</code>.</p>
+
+    <div class="code-wrap">
+      <span class="code-label" data-i18n="lbl_repo_struct">Repository Structure</span>
+      <pre><span class="c"># [PASS] Correct — file is at the root</span>
+my-shizuku-app/
+├── <span class="s">shizu_store.json</span>   ← here
+├── README.md
+├── app/
+│   └── src/...
+└── build.gradle
+
+<span class="c"># [FAIL] Wrong — file is in a subdirectory</span>
+my-shizuku-app/
+├── docs/
+│   └── shizu_store.json   ← NOT here
+└── ...</pre>
+    </div>
+
+    <p data-i18n="place_p2">
+      The raw URL to your file will be something like:<br />
+      <code>https://raw.githubusercontent.com/&lt;user&gt;/&lt;repo&gt;/main/shizu_store.json</code>
+    </p>
+  </section>
+
+  <section id="required">
+    <h2 data-i18n="req_title">Required Fields</h2>
+    <p data-i18n="req_p1">If you choose to create a <code>shizu_store.json</code> file for custom branding, it must include these four fields at minimum. If any are missing or invalid, the store will ignore the file and fall back to your default GitHub repository data.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="th_field">Field</th>
+            <th data-i18n="th_type">Type</th>
+            <th data-i18n="th_desc">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>app_name</code></td>
+            <td><code>string</code></td>
+            <td data-i18n="req_desc_app_name">Display name of your application.</td>
+          </tr>
+          <tr>
+            <td><code>package_name</code></td>
+            <td><code>string</code></td>
+            <td data-i18n="req_desc_pkg">Android package name (e.g. <code>xyz.siwane.myapp</code>). Must be valid Java package format.</td>
+          </tr>
+          <tr>
+            <td><code>short_description</code></td>
+            <td><code>string</code></td>
+            <td data-i18n="req_desc_short">One-line description shown in listings. Max 200 characters.</td>
+          </tr>
+          <tr>
+            <td><code>icon_url</code></td>
+            <td><code>string</code> (URL)</td>
+            <td data-i18n="req_desc_icon">Absolute HTTPS URL to your app's icon. Square PNG or WebP recommended.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 data-i18n="req_min_ex">Minimal valid example</h3>
+    <div class="code-wrap">
+      <span class="code-label">JSON</span>
+      <pre><span class="p">{</span>
+  <span class="k">"app_name"</span><span class="p">:</span> <span class="s">"My Shizuku App"</span><span class="p">,</span>
+  <span class="k">"package_name"</span><span class="p">:</span> <span class="s">"xyz.siwane.myapp"</span><span class="p">,</span>
+  <span class="k">"short_description"</span><span class="p">:</span> <span class="s">"Does something cool with Shizuku."</span><span class="p">,</span>
+  <span class="k">"icon_url"</span><span class="p">:</span> <span class="s">"https://raw.githubusercontent.com/you/repo/main/icon.png"</span>
+<span class="p">}</span></pre>
+    </div>
+  </section>
+
+  <section id="optional">
+    <h2 data-i18n="opt_title">Extended Fields</h2>
+    <p data-i18n="opt_p1">These fields enhance how your app appears in the store, including your developer portfolio and community integration.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="th_field">Field</th>
+            <th data-i18n="th_type">Type</th>
+            <th data-i18n="th_desc">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>schema_version</code></td><td><code>integer</code></td><td data-i18n="opt_desc_schema_version">Schema version. Must be 1 for the current specification.</td></tr>
+          <tr><td><code>category</code></td><td><code>string</code></td><td data-i18n="opt_desc_cat">App category for store browsing (e.g. 'System Tools').</td></tr>
+          <tr><td><code>detailed_description</code></td><td><code>string</code></td><td data-i18n="opt_desc_det">Long-form description. Supports <code>\n</code> and Markdown <code>**bold**</code>.</td></tr>
+          <tr><td><code>developer_message</code></td><td><code>string</code></td><td data-i18n="opt_desc_msg">A personal message to your users displayed in a dedicated card.</td></tr>
+          <tr><td><code>version_name</code></td><td><code>string</code></td><td data-i18n="opt_desc_ver_name">Human-readable version string (e.g. '1.4.2').</td></tr>
+          <tr><td><code>version_code</code></td><td><code>integer</code></td><td data-i18n="opt_desc_ver_code">Integer version code used internally by Android.</td></tr>
+          <tr><td><code>min_sdk</code></td><td><code>integer</code></td><td data-i18n="opt_desc_min_sdk">Minimum Android SDK version required to install the app.</td></tr>
+          <tr><td><code>target_sdk</code></td><td><code>integer</code></td><td data-i18n="opt_desc_target_sdk">Target Android SDK version the app was built against.</td></tr>
+          <tr><td><code>min_shizuku_version</code></td><td><code>integer</code></td><td data-i18n="opt_desc_min_shizuku">Minimum Shizuku version code required to run the app.</td></tr>
+          <tr><td><code>license</code></td><td><code>string</code></td><td data-i18n="opt_desc_license">Software license identifier (e.g. 'GPL-3.0', 'MIT').</td></tr>
+          <tr><td><code>requires_shizuku</code></td><td><code>boolean</code></td><td data-i18n="opt_desc_req_shizuku">Whether the app requires Shizuku to function. Defaults to true.</td></tr>
+          <tr><td><code>open_source</code></td><td><code>boolean</code></td><td data-i18n="opt_desc_open_source">Whether the app's source code is publicly available.</td></tr>
+          <tr><td><code>reproducible</code></td><td><code>boolean | object</code></td><td data-i18n="opt_desc_reproducible">Declare that your APK can be rebuilt from the public source: <code>true</code>, or <code>{"url": "https://proof"}</code>. Shown as "declared by the developer"; CoreFetch does not verify it.</td></tr>
+          <tr><td><code>tags</code></td><td><code>array</code></td><td data-i18n="opt_desc_tags">Array of keyword tags used for search and discovery. Max 15.</td></tr>
+          <tr><td><code>changelog</code></td><td><code>string</code></td><td data-i18n="opt_desc_changelog">Changelog for the current version. Supports <code>\n</code> and Markdown-style formatting.</td></tr>
+          <tr><td><code>banner_url</code></td><td><code>string</code></td><td data-i18n="opt_desc_ban">Absolute URL to a banner image (16:9 recommended).</td></tr>
+          <tr><td><code>screenshots</code></td><td><code>array</code></td><td data-i18n="opt_desc_scr">Array of absolute URLs to screenshot images.</td></tr>
+          <tr><td><code>repo_url</code></td><td><code>string</code></td><td data-i18n="opt_desc_repo">Direct link to the GitHub repository.</td></tr>
+          <tr><td><code>app_website</code></td><td><code>string</code></td><td data-i18n="opt_desc_web">Official website for your app.</td></tr>
+          <tr><td><code>download_url</code></td><td><code>string</code> (URL)</td><td data-i18n="opt_desc_download">Absolute URL to the APK file. Must end in .apk.</td></tr>
+          <tr><td><code>donate_url</code></td><td><code>string</code></td><td data-i18n="opt_desc_donate">Absolute URL to a donation page for the app.</td></tr>
+          <tr><td><code>store_issue_number</code></td><td><code>integer</code></td><td data-i18n="opt_desc_iss">The GitHub Issue number used to fetch and display user comments natively.</td></tr>
+          <tr><td><code>has_ads</code></td><td><code>boolean</code></td><td data-i18n="opt_desc_has_ads">Set to <code>true</code> to enable custom ad banners in your app details. Replaces the deprecated <code>ad</code> field.</td></tr>
+          <tr><td><code>ads</code></td><td><code>array</code></td><td data-i18n="opt_desc_ads">Array containing your custom ad configurations (See Monetization section).</td></tr>
+          <tr><td><code>developer</code></td><td><code>object</code></td><td data-i18n="opt_desc_dev">Rich developer portfolio info. See below.</td></tr>
+          <tr><td><code>locales</code></td><td><code>object</code></td><td data-i18n="opt_desc_loc">Translated strings per language code. See Languages section.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 data-i18n="opt_dev_title">Developer Portfolio Object</h3>
+    <p data-i18n="opt_dev_p">The <code>developer</code> object powers the developer dashboard in the store, showing your banner, website, and other apps.</p>
+    <div class="code-wrap">
+      <span class="code-label">JSON</span>
+      <pre><span class="k">"developer"</span><span class="p">: {</span>
+  <span class="k">"name"</span><span class="p">:</span>        <span class="s">"Jamal El Hizazi"</span><span class="p">,</span>
+  <span class="k">"banner_url"</span><span class="p">:</span>  <span class="s">"https://domain.com/coverture.jpg"</span><span class="p">,</span>
+  <span class="k">"account_url"</span><span class="p">:</span> <span class="s">"https://github.com/elhizazi1"</span><span class="p">,</span>
+  <span class="k">"email"</span><span class="p">:</span>       <span class="s">"jamal@elhizazi.me"</span><span class="p">,</span>
+  <span class="k">"website"</span><span class="p">:</span>     <span class="s">"https://siwane.xyz"</span><span class="p">,</span>
+  <span class="k">"portfolio"</span><span class="p">:</span>   <span class="s">"https://jamal.elhizazi.me"</span><span class="p">,</span>
+  <span class="k">"donate_url"</span><span class="p">:</span> <span class="s">"https://paypal.me/yourname"</span><span class="p">,</span>
+  <span class="k">"socials"</span><span class="p">: {</span>
+    <span class="k">"facebook"</span><span class="p">:</span>  <span class="s">"https://fb.com/elhizazi2"</span><span class="p">,</span>
+    <span class="k">"instagram"</span><span class="p">:</span> <span class="s">"https://instagram.com/elhizazi1"</span><span class="p">,</span>
+    <span class="k">"x"</span><span class="p">:</span>         <span class="s">"https://x.com/elhizazi1"</span><span class="p">,</span>
+    <span class="k">"youtube"</span><span class="p">:</span>   <span class="s">"https://youtube.com/@si1xyz"</span><span class="p">,</span>
+    <span class="k">"github"</span><span class="p">:</span>    <span class="s">"https://github.com/elhizazi1"</span><span class="p">,</span>
+    <span class="k">"telegram"</span><span class="p">:</span>  <span class="s">"https://t.me/elhizazi1"</span>
+  <span class="p">}</span>
+<span class="p">}</span></pre>
+    </div>
+  </section>
+
+  <section id="ads">
+    <h2 data-i18n="ads_title">Ads & Monetization</h2>
+    <p data-i18n="ads_p1">
+      Shizu CoreFetch empowers developers by allowing them to display their own custom ads directly inside their app's details page. 
+      You keep 100% of the traffic. Set <code>'has_ads': true</code> and configure the <code>ads</code> array.
+    </p>
+
+    <div class="code-wrap">
+      <span class="code-label">JSON</span>
+      <pre><span class="k">"has_ads"</span><span class="p">:</span> <span class="b">true</span><span class="p">,</span>
+<span class="k">"ads"</span><span class="p">:</span> <span class="p">[</span>
+  <span class="p">{</span>
+    <span class="k">"position"</span><span class="p">:</span> <span class="s">"top"</span><span class="p">,</span>
+    <span class="k">"image_url"</span><span class="p">:</span> <span class="s">"https://yourdomain.com/ad_top.webp"</span><span class="p">,</span>
+    <span class="k">"target_url"</span><span class="p">:</span> <span class="s">"https://sponsored-link.com"</span>
+  <span class="p">},</span>
+  <span class="p">{</span>
+    <span class="k">"position"</span><span class="p">:</span> <span class="s">"bottom"</span><span class="p">,</span>
+    <span class="k">"image_url"</span><span class="p">:</span> <span class="s">"https://yourdomain.com/ad_bottom.jpeg"</span><span class="p">,</span>
+    <span class="k">"target_url"</span><span class="p">:</span> <span class="s">"https://wa.me/123456789"</span>
+  <span class="p">}</span>
+<span class="p">]</span></pre>
+    </div>
+
+    <div class="callout callout-danger">
+      <div>
+        <strong data-i18n="ads_pol_title">Ad Policy & Restrictions</strong>
+        <p data-i18n="ads_pol_p">Developers have complete freedom to promote their own products, external links, or sponsors. However, the following categories are strictly prohibited: <strong>Gambling, Alcohol, Drugs, Pornography, and Religious disparities/paradoxes</strong>. Violating this policy will result in the immediate blacklisting of the ad or the application from the store ecosystem.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="locales">
+    <h2 data-i18n="loc_title">Languages &amp; Locales</h2>
+    <p data-i18n="loc_p1">
+      The Shizu Store natively supports <strong>13 languages</strong>. Add translated strings under the
+      <code>locales</code> key using BCP 47 language codes. The store will display the appropriate locale
+      based on the user's device language, falling back to <code>en</code> if unavailable.
+    </p>
+
+    <div class="lang-grid">
+      <div class="lang-chip"><span class="code">ar</span><span class="name" data-i18n="lang_ar">Arabic</span></div>
+      <div class="lang-chip"><span class="code">en</span><span class="name" data-i18n="lang_en">English</span></div>
+      <div class="lang-chip"><span class="code">fr</span><span class="name" data-i18n="lang_fr">French</span></div>
+      <div class="lang-chip"><span class="code">es</span><span class="name" data-i18n="lang_es">Spanish</span></div>
+      <div class="lang-chip"><span class="code">pt</span><span class="name" data-i18n="lang_pt">Portuguese</span></div>
+      <div class="lang-chip"><span class="code">ru</span><span class="name" data-i18n="lang_ru">Russian</span></div>
+      <div class="lang-chip"><span class="code">hi</span><span class="name" data-i18n="lang_hi">Hindi</span></div>
+      <div class="lang-chip"><span class="code">zh</span><span class="name" data-i18n="lang_zh">Chinese</span></div>
+      <div class="lang-chip"><span class="code">ja</span><span class="name" data-i18n="lang_ja">Japanese</span></div>
+      <div class="lang-chip"><span class="code">tr</span><span class="name" data-i18n="lang_tr">Turkish</span></div>
+      <div class="lang-chip"><span class="code">cs</span><span class="name" data-i18n="lang_cs">Czech</span></div>
+      <div class="lang-chip"><span class="code">de</span><span class="name" data-i18n="lang_de">German</span></div>
+      <div class="lang-chip"><span class="code">it</span><span class="name" data-i18n="lang_it">Italian</span></div>
+    </div>
+
+    <div class="callout callout-success">
+      <div>
+        <p data-i18n="loc_callout">You can also add <strong>any other language code</strong> under <code>locales</code> — the schema allows any BCP 47 code. Additional languages beyond the 13 listed may be displayed if the store adds support later.</p>
+      </div>
+    </div>
+
+    <h3 data-i18n="loc_trans_title">What can be translated?</h3>
+    <p data-i18n="loc_trans_p">Each locale object supports these translatable fields:</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th data-i18n="th_field">Field</th><th data-i18n="th_desc">Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>app_name</code></td><td data-i18n="loc_td_app">App name in the target language</td></tr>
+          <tr><td><code>category</code></td><td data-i18n="loc_td_cat">App category in the target language</td></tr>
+          <tr><td><code>short_description</code></td><td data-i18n="loc_td_short">Short listing description</td></tr>
+          <tr><td><code>detailed_description</code></td><td data-i18n="loc_td_det">Long description with formatting</td></tr>
+          <tr><td><code>developer_message</code></td><td data-i18n="loc_td_msg">Translated message from the developer</td></tr>
+          <tr><td><code>developer_name</code></td><td data-i18n="loc_td_dev">Developer's name in target language (e.g. Arabic)</td></tr>
+          <tr><td><code>banner_url</code></td><td data-i18n="loc_td_ban">Localized banner image URL for this language</td></tr>
+          <tr><td><code>changelog</code></td><td data-i18n="loc_td_change">Translated changelog for this language</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <h2 data-i18n="arch_title">Store Architecture & Disclaimer</h2>
+    
+    <p data-i18n="arch_p1">
+      <strong data-i18n="arch_str">Decentralized Auto-Fetching:</strong> The Shizu CoreFetch store acts as an intelligent bridge. It auto-indexes Shizuku applications and fetches metadata and APK releases directly from the developers' GitHub repositories. There is no direct hosting or intervention from the store itself. The ecosystem relies entirely on the open-source community.
+    </p>
+
+    <div class="callout callout-warn">
+      <div>
+        <strong data-i18n="arch_disc_title">Disclaimer of Liability</strong>
+        <p data-i18n="arch_disc_p1">The creator of the Shizu CoreFetch store (<strong>Jamal El Hizazi</strong>) is not responsible for the functionality, safety, or content of any third-party application published in the store. All responsibility lies solely with the respective app developer.</p>
+        <p data-i18n="arch_disc_p2">However, the store administration reserves the absolute right to blacklist or block any application or advertisement if a contradiction with the store's policies is discovered, in order to prevent harm to users.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="validate">
+    <h2 data-i18n="val_title">Validation</h2>
+    <p data-i18n="val_p1">Always validate your <code>shizu_store.json</code> before publishing. Malformed JSON will cause the store to ignore your customizations and display the default GitHub data instead.</p>
+
+    <h3 data-i18n="val_on_title">Online (recommended)</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong data-i18n="val_s1_t">Open the JSON Schema Validator</strong>
+          <p><span data-i18n="val_s1_p">Go to</span> <a href="https://www.jsonschemavalidator.net" target="_blank">jsonschemavalidator.net</a></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong data-i18n="val_s2_t">Paste the schema</strong>
+          <p><span data-i18n="val_s2_p">Copy the contents of</span> <a href="schema.json">schema.json</a> <span data-i18n="val_s2_p2">into the left (Schema) panel.</span></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong data-i18n="val_s3_t">Paste your JSON</strong>
+          <p data-i18n="val_s3_p">Copy your <code>shizu_store.json</code> into the right (Input JSON) panel and check for errors.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 data-i18n="val_cli_title">Command Line with <code>ajv</code></h3>
+    <div class="code-wrap">
+      <span class="code-label" data-i18n="lbl_shell">Shell</span>
+      <pre><span class="c"># Install ajv-cli</span>
+npm install -g ajv-cli
+
+<span class="c"># Validate your file</span>
+ajv validate -s schema.json -d shizu_store.json</pre>
+    </div>
+
+    <h3>Python</h3>
+    <div class="code-wrap">
+      <span class="code-label">Python</span>
+      <pre>pip install jsonschema
+
+python3 - &lt;&lt;'EOF'
+import json, jsonschema
+
+with open("schema.json") as f:
+    schema = json.load(f)
+with open("shizu_store.json") as f:
+    data = json.load(f)
+
+jsonschema.validate(data, schema)
+print("[PASS] Valid!")
+EOF</pre>
+    </div>
+
+    <h3 data-i18n="val_q_title">Quick JSON syntax check</h3>
+    <div class="code-wrap">
+      <span class="code-label" data-i18n="lbl_shell">Shell</span>
+      <pre>python3 -m json.tool shizu_store.json &gt; /dev/null &amp;&amp; echo "[PASS] Valid JSON"</pre>
+    </div>
+  </section>
+
+  <section id="mistakes">
+    <h2 data-i18n="err_title">Common Mistakes</h2>
+
+    <h3 data-i18n="err_1_title">1. Duplicate keys in an object</h3>
+    <p data-i18n="err_1_p">JSON does not allow duplicate keys inside the same object. Most parsers will silently use the last value, which leads to data loss.</p>
+    <div class="mistake-block">
+      <div class="mistake-label bad" data-i18n="lbl_wrong">Wrong</div>
+      <pre><span class="p">{</span>
+  <span class="k">"app_name"</span><span class="p">:</span> <span class="s">"My App"</span><span class="p">,</span>
+  <span class="k">"app_name"</span><span class="p">:</span> <span class="s">"My App Again"</span>  <span class="c">← duplicate key!</span>
+<span class="p">}</span></pre>
+    </div>
+
+    <h3 data-i18n="err_2_title">2. Trailing commas</h3>
+    <p data-i18n="err_2_p">JSON does not allow a comma after the last item in an object or array.</p>
+    <div class="mistake-block">
+      <div class="mistake-label bad" data-i18n="lbl_wrong">Wrong</div>
+      <pre><span class="p">{</span>
+  <span class="k">"app_name"</span><span class="p">:</span> <span class="s">"My App"</span><span class="p">,</span>
+  <span class="k">"package_name"</span><span class="p">:</span> <span class="s">"xyz.siwane.app"</span><span class="p">,</span>  <span class="c">← trailing comma</span>
+<span class="p">}</span></pre>
+      <div class="mistake-label good" style="margin-top:8px" data-i18n="lbl_correct">Correct</div>
+      <pre><span class="p">{</span>
+  <span class="k">"app_name"</span><span class="p">:</span> <span class="s">"My App"</span><span class="p">,</span>
+  <span class="k">"package_name"</span><span class="p">:</span> <span class="s">"xyz.siwane.app"</span>
+<span class="p">}</span></pre>
+    </div>
+
+    <h3 data-i18n="err_3_title">3. Relative URLs</h3>
+    <p data-i18n="err_3_p">All URL fields (<code>icon_url</code>, <code>banner_url</code>, <code>screenshots</code>, etc.) must be <strong>absolute</strong> HTTPS URLs. Relative paths won't work because the store fetches them remotely.</p>
+    <div class="mistake-block">
+      <div class="mistake-label bad" data-i18n="lbl_wrong">Wrong</div>
+      <pre><span class="k">"icon_url"</span><span class="p">:</span> <span class="s">"./assets/icon.png"</span></pre>
+      <div class="mistake-label good" style="margin-top:8px" data-i18n="lbl_correct">Correct</div>
+      <pre><span class="k">"icon_url"</span><span class="p">:</span> <span class="s">"https://raw.githubusercontent.com/you/repo/main/assets/icon.png"</span></pre>
+    </div>
+
+    <h3 data-i18n="err_4_title">4. Wrong file name or location</h3>
+    <p data-i18n="err_4_p">To apply your custom branding, the file must be named exactly <code>shizu_store.json</code> (lowercase, with underscore) and placed at the root of the repository.</p>
+  </section>
+
+  <section id="security">
+    <h2 data-i18n="sec_title">Security Notice</h2>
+
+    <div class="callout callout-danger">
+      <div>
+        <p data-i18n="sec_c1_p"><strong>The Shizu Store installs APKs silently using Shizuku's elevated system permissions.</strong> This is a powerful capability — users who install your app from the store are implicitly trusting you as a developer.</p>
+      </div>
+    </div>
+
+    <p data-i18n="sec_p1">As a developer whose app is listed on the Shizu Store, you agree to act responsibly. This means:</p>
+    <ul>
+      <li data-i18n="sec_li1"><strong>Never serve malware or spyware</strong> through your GitHub releases.</li>
+      <li data-i18n="sec_li2"><strong>Be transparent</strong> about what your app does. Accurately describe all Shizuku permissions your app uses.</li>
+      <li data-i18n="sec_li3"><strong>Publish your source code</strong> when possible. Users and reviewers are far more likely to trust open-source apps.</li>
+      <li data-i18n="sec_li4"><strong>Sign your APKs</strong> with a consistent certificate. Never swap a legitimate APK for a malicious one.</li>
+      <li data-i18n="sec_li5"><strong>Notify users of significant changes</strong> via GitHub releases, especially if you are requesting new permissions.</li>
+    </ul>
+
+    <div class="callout callout-warn">
+      <div>
+        <p data-i18n="sec_c2_p">Shizuku grants apps ADB-level permissions. Apps running under Shizuku can perform sensitive operations like reading private data, modifying system settings, and managing other apps. Always use the minimum permissions necessary.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 data-i18n="faq_title">FAQ</h2>
+
+    <details>
+      <summary data-i18n="faq_1_q">Do I need to submit my app anywhere to be listed?</summary>
+      <div class="faq-body">
+        <p data-i18n="faq_1_a">No submission is required. The store automatically detects Shizuku-based repositories on GitHub. Adding a <code>shizu_store.json</code> simply gives you full control over how your app is presented to users.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq_2_q">Can I use a CDN or my own server instead of GitHub raw URLs?</summary>
+      <div class="faq-body">
+        <p data-i18n="faq_2_a">Yes. Any publicly accessible HTTPS URL is valid for all URL fields. GitHub raw URLs are simply the most common choice because the JSON file lives in your GitHub repo.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq_3_q">What happens if a user's device language isn't in my locales?</summary>
+      <div class="faq-body">
+        <p data-i18n="faq_3_a">The store falls back to the root-level (non-localized) values — i.e., whatever you put in <code>app_name</code>, <code>short_description</code>, etc. at the top level of the JSON. We recommend writing those in English.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq_4_q">Do I have to include all 13 languages?</summary>
+      <div class="faq-body">
+        <p data-i18n="faq_4_a">No. You can include as many or as few locales as you want. Any locale you omit will automatically fall back to the root-level values.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq_5_q">How do I format descriptions with bold text and line breaks?</summary>
+      <div class="faq-body">
+        <p data-i18n="faq_5_a">Use <code>\n</code> for newlines and <code>**text**</code> for bold text within description strings. These are interpreted by the store when rendering the app's detail page.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq_6_q">My app doesn't require Shizuku to run — can I still list it?</summary>
+      <div class="faq-body">
+        <p data-i18n="faq_6_a">The store is designed for Shizuku-based apps. You can list it, but be clear in your description that Shizuku is not required for its core functionality.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq_7_q">Is there a file size limit for the JSON?</summary>
+      <div class="faq-body">
+        <p data-i18n="faq_7_a">There is no hard limit documented, but keep the file reasonable. A few kilobytes is typical. Avoid embedding very long strings directly — link to external resources instead.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="faq_8_q">Can I have multiple apps in the same repository?</summary>
+      <div class="faq-body">
+        <p data-i18n="faq_8_a">No. Each repository represents a single app in the store's auto-indexing logic. To list multiple apps, create separate repositories for each.</p>
+      </div>
+    </details>
+  </section>
+
+</main>
+
+<footer class="docs-footer">
+  <p>
+    <span data-i18n="foot_p1">Shizu Store JSON Reference</span> &mdash;
+    <a href="shizu_store.json" data-i18n="foot_a1">Example JSON</a> &middot;
+    <a href="schema.json" data-i18n="foot_a2">Schema</a> &middot;
+    <a href="README.md" data-i18n="foot_a3">README</a>
+  </p>
+  <p style="margin-top:8px; color: var(--text3);" data-i18n="foot_p2">
+    The Shizu Store uses Shizuku for silent APK installation. Developers are responsible for the safety of their apps.
+  </p>
+</footer>
+<footer class="cf-footer"><div class="cf-shell"><div class="cf-footer-brand"><img src="../assets/icon.png" alt="" width="32" height="32"><div><bdi>Shizu CoreFetch</bdi><p data-i18n="site_footer_tagline">Open-source project for Android</p></div></div><nav class="cf-footer-links" aria-label="Site links" data-i18n-aria="site_footer_navigation"><a href="../privacy.html" data-i18n="site_nav_privacy">Privacy</a><a href="../terms.html" data-i18n="site_nav_terms">Terms</a><a href="https://elhizazi1.github.io/CoreFetch-Scanner/" data-i18n="site_nav_scanner">Scanner</a><a href="../index.html#community" data-i18n="site_nav_suggest">Suggest app</a><a href="../contact.html" data-i18n="site_nav_contact">Contact</a></nav></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

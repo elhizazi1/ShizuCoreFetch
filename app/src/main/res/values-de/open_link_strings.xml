@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="deep_link_app_unavailable">Diese App ist nicht im Katalog verfügbar.</string>
+</resources>

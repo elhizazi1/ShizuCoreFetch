@@ -1,21 +1,17 @@
 # Security Policy
 
-## Supported Versions
+## Supported releases
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Use the [latest published release](https://github.com/elhizazi1/ShizuCoreFetch/releases/latest) from the official GitHub repository. Older versions may lack the latest fixes.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Please report suspected security vulnerabilities privately using GitHub's [security advisory reporting](https://github.com/elhizazi1/ShizuCoreFetch/security/advisories/new) if available, or use the email contact listed on the [project contact page](https://shizucorefetch.siwane.xyz/contact.html).
 
-Use this section to tell people how to report a vulnerability.
+Include the affected app version, Android version, a clear description, and steps to reproduce the issue. Do not include access tokens, API keys, personal data, or exploit details in public issues. If a vulnerability involves a third-party APK, contact its original developer as appropriate.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+For ordinary bugs or feature requests, use the [project issue tracker](https://github.com/elhizazi1/ShizuCoreFetch/issues). For missing catalog entries, use [CoreFetch Community](https://github.com/elhizazi1/CoreFetch-Community).
+
+## Third-party APKs
+
+CoreFetch indexes applications from their original publishers and does not host their APKs. [CoreFetch Scanner](https://elhizazi1.github.io/CoreFetch-Scanner/) provides available VirusTotal results as guidance for the scanned files. A scan is not a guarantee of security.

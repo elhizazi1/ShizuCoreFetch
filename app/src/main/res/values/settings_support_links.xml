@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_catalog_display_url" translatable="false">https://corefetch.siwane.xyz</string>
+    <string name="settings_support_paypal" translatable="false">PayPal</string>
+    <string name="settings_support_kofi" translatable="false">Ko-fi</string>
+    <string name="settings_support_github" translatable="false">GitHub Sponsors</string>
+    <string name="settings_support_coffee" translatable="false">Buy Me a Coffee</string>
+</resources>

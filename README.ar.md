@@ -10,12 +10,13 @@
   <a href="https://github.com/elhizazi1/ShizuCoreFetch/stargazers"><img src="https://img.shields.io/github/stars/elhizazi1/ShizuCoreFetch?style=flat-square&amp;label=stars&amp;color=2D6B73" alt="نجوم GitHub"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-58666A?style=flat-square" alt="رخصة GNU GPL v3"></a>
   <p><strong><a href="https://corefetch.siwane.xyz">تصفّح الفهرس</a> · <a href="https://github.com/elhizazi1/ShizuCoreFetch/releases">إصدارات أندرويد</a></strong><br>
-  <a href="https://docshizu.siwane.xyz/">دليل المطوّرين</a> · <a href="https://t.me/shizucorefetch">تيليغرام</a> · <a href="README.md" lang="en">English</a></p>
+  <a href="https://shizucorefetch.siwane.xyz/doc/">دليل المطوّرين</a> · <a href="https://t.me/shizucorefetch">تيليغرام</a> · <a href="README.md" lang="en">English</a></p>
+<p><a href="https://elhizazi1.github.io/CoreFetch-Scanner/">فاحص التطبيقات</a> · <a href="https://github.com/elhizazi1/CoreFetch-Community">اقتراح تطبيق</a></p>
 </div>
 
-<h2>ما الجديد في الإصدار <bdi>2.5.0</bdi>؟</h2>
-<p><strong>أندرويد · رمز الإصدار 11 · أندرويد 7.0 ‏(<bdi>API 24</bdi>) أو أحدث</strong></p>
-<p>ينتقل شيزو كورفيتش في الإصدار <bdi>2.5.0</bdi> إلى <strong>فهرس كورفيتش</strong> المشترك بين تطبيق أندرويد والويب. إذا توقّف المتجر عن التحميل في إصدار قديم، فحدّثه إلى <bdi>2.5.0</bdi> للاتصال بالفهرس الجديد.</p>
+<h2>نبذة عن شيزو كورفيتش</h2>
+<p><strong>نسخة الشيفرة المصدرية: <bdi>2.5.4</bdi> (رمز الإصدار 15) · أندرويد 7.0 ‏(<bdi>API 24</bdi>) أو أحدث</strong></p>
+<p>يستخدم شيزو كورفيتش <strong>فهرس كورفيتش</strong> المشترك بين تطبيق أندرويد والويب لتسهيل اكتشاف التطبيقات المتوافقة مع Shizuku وإدارة ملفات APK. تُظهر الشارة أعلى الصفحة آخر إصدار APK منشور، وقد تكون الشيفرة المصدرية أحدث منه. راجع <a href="https://github.com/elhizazi1/ShizuCoreFetch/releases">صفحة الإصدارات</a> للاطّلاع على التنزيلات المتاحة وسجلات التغييرات.</p>
 
 <table>
 <thead><tr><th scope="col">القسم</th><th scope="col">ما يتيحه لك</th></tr></thead>
@@ -41,11 +42,14 @@
 <tbody>
 <tr><th scope="row"><a href="https://corefetch.siwane.xyz">فهرس الويب</a></th><td>تصفّح القوائم العامة وشارك تفاصيل التطبيقات دون تثبيت تطبيق أندرويد.</td></tr>
 <tr><th scope="row"><a href="https://github.com/elhizazi1/ShizuCoreFetch/releases">تطبيق أندرويد</a></th><td>تحقّق من الإصدارات المثبّتة، وأدر ملفات APK المحفوظة، ونفّذ عمليات إدارة الحزم المدعومة عبر Shizuku.</td></tr>
+<tr><th scope="row"><a href="https://elhizazi1.github.io/CoreFetch-Scanner/">فاحص كورفيتش</a></th><td>اطّلع على نتائج VirusTotal المتوفرة للملفات المفهرسة. النتائج إرشادية وليست ضمانًا للأمان.</td></tr>
+<tr><th scope="row"><a href="https://github.com/elhizazi1/CoreFetch-Community">مجتمع كورفيتش</a></th><td>اقترح تطبيقًا متوافقًا مع Shizuku وغير موجود في الفهرس لمراجعته.</td></tr>
 <tr><th scope="row"><a href="https://corefetch.siwane.xyz/catalog.json">بيانات الفهرس بصيغة JSON</a></th><td>اقرأ بيانات الفهرس في صيغة مهيكلة.</td></tr>
 </tbody>
 </table>
 
 <h3>التثبيت أو التحديث على أندرويد</h3>
+<blockquote><strong>تنبيه مهم للإصدار <bdi>2.5.4</bdi>:</strong> يستخدم ملف APK الرسمي شهادة توقيع جديدة. لتحديث نسخة موقّعة بالشهادة السابقة، يلزم إلغاء تثبيتها ثم تثبيت الإصدار الجديد مرة واحدة. احفظ نسخة احتياطية من البيانات والملفات المهمة قبل إلغاء التثبيت. راجع <a href="CHANGES-2.5.4.md#important-apk-signing-certificate-change">تنبيه التوقيع وبصمة الشهادة الجديدة</a>.</blockquote>
 <ol>
   <li>افتح <a href="https://github.com/elhizazi1/ShizuCoreFetch/releases">صفحة الإصدارات على GitHub</a> واختر ملف APK المرفق بالإصدار المنشور الذي تريد تثبيته. تُظهر الشارة أعلى الصفحة آخر إصدار منشور فعليًا.</li>
   <li>ثبّت ملف APK. للتحديث، يمكنك التثبيت فوق النسخة الحالية دون إزالة التطبيق إذا تطابق التوقيعان. إذا رفض أندرويد التحديث، فتحقّق من مصدر الملف وتوافق التوقيع قبل إزالة النسخة المثبّتة.</li>
@@ -61,7 +65,7 @@
 <h2>للمطوّرين</h2>
 <p>بُني تطبيق أندرويد باستخدام <strong>Kotlin</strong> و<strong>Jetpack Compose</strong> و<strong>Material 3</strong>. يستخدم فهرس كورفيتش لاكتشاف التطبيقات وخدمة Shizuku لإدارة الحزم المدعومة.</p>
 <p>إذا كنت تطوّر تطبيقًا، فأضف ملف <code>shizu_store.json</code> صالحًا إلى جذر مستودع GitHub لتوفير الوصف والترجمات والصور وبيانات المطوّر. وقد يستخدم الفهرس أيضًا أوصاف Fastlane المترجمة عند توفرها. تساعد البيانات الوصفية على تحسين عرض التطبيق، لكن إضافتها لا تضمن إدراجه.</p>
-<p><strong><a href="https://docshizu.siwane.xyz/">اقرأ دليل البيانات الوصفية</a></strong> · <a href="https://corefetch.siwane.xyz">تصفّح الفهرس العام</a></p>
+<p><strong><a href="https://shizucorefetch.siwane.xyz/doc/">اقرأ دليل البيانات الوصفية</a></strong> · <a href="https://corefetch.siwane.xyz">تصفّح الفهرس العام</a></p>
 
 <h2>المجتمع والمساهمون</h2>
 <div align="center">
@@ -79,7 +83,7 @@
 </ul>
 </details>
 
-<p>شكرًا لكل من اختبر الإصدارات أو أبلغ عن مشكلة أو ساهم في الترجمة. وشكر خاص لـ <a href="https://github.com/AhmetCanArslan">AhmetCanArslan</a> على الترجمة التركية و<a href="https://github.com/kouzelnik3">Jakub K. ‏(@kouzelnik3)</a> على الترجمة التشيكية. راجع <a href="contributors.html">صفحة المساهمين</a> لمزيد من المعلومات.</p>
+<p>شكرًا لكل من اختبر الإصدارات أو أبلغ عن مشكلة أو ساهم في الترجمة. وشكر خاص لـ <a href="https://github.com/AhmetCanArslan">AhmetCanArslan</a> على الترجمة التركية و<a href="https://github.com/kouzelnik3">Jakub K. ‏(@kouzelnik3)</a> على الترجمة التشيكية.</p>
 <p><a href="https://github.com/elhizazi1/ShizuCoreFetch/issues">أبلِغ عن خلل أو اقترح ميزة</a> · <a href="SECURITY.md">أبلِغ عن مشكلة أمنية على نحو خاص</a> · <a href="https://t.me/shizucorefetch">انضم إلى مجتمع تيليغرام</a></p>
 
 <hr>

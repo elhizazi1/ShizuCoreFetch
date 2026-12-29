@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_support">Apoyar</string>
+    <string name="settings_support_project">Apoya a CoreFetch</string>
+    <string name="settings_support_message">Tu apoyo ayuda a mantener CoreFetch gratis y a seguir mejorándolo.</string>
+    <string name="settings_support_link_error">No se pudo abrir la página de apoyo.</string>
+    <string name="settings_catalog_website">Sitio web del catálogo</string>
+</resources>

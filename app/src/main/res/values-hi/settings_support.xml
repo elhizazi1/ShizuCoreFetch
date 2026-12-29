@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_support">सहयोग</string>
+    <string name="settings_support_project">CoreFetch का सहयोग करें</string>
+    <string name="settings_support_message">आपका सहयोग CoreFetch को मुफ़्त बनाए रखने और बेहतर बनाने में मदद करता है।</string>
+    <string name="settings_support_link_error">सहयोग पेज नहीं खोला जा सका।</string>
+    <string name="settings_catalog_website">कैटलॉग की वेबसाइट</string>
+</resources>

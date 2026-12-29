@@ -1,0 +1,3 @@
+Durchsuche den CoreFetch-Katalog auf Android. Mit der Suche und den Filtern findest du Shizuku-kompatible Apps. Versionshinweise, APK-Varianten und angeforderte Berechtigungen werden angezeigt, sofern sie verfügbar sind.
+
+Speichere APKs in der Bibliothek und nutze Shizuku, um kompatible Apps zu installieren oder zu aktualisieren. Den Katalog gibt es auch auf der [CoreFetch-Website](https://corefetch.siwane.xyz/).

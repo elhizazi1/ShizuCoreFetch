@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_category_adb">ADB &amp; terminal</string>
+    <string name="catalog_category_system">System tools</string>
+    <string name="catalog_category_custom">Customization</string>
+    <string name="catalog_category_net">Network</string>
+    <string name="catalog_category_media">Media &amp; screen</string>
+    <string name="catalog_category_game">Games &amp; input</string>
+    <string name="catalog_category_files">Files &amp; backup</string>
+    <string name="catalog_category_inst">Install &amp; update</string>
+    <string name="catalog_category_power">Power &amp; performance</string>
+    <string name="catalog_category_misc">Other</string>
+</resources>

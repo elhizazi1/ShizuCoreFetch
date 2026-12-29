@@ -1,0 +1,4 @@
+<resources>
+    <string name="details_history_latest_published">En yeni sürüm</string>
+    <string name="details_history_catalog_version">Katalog sürümü</string>
+</resources>

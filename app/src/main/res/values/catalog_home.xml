@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_layout_rails">Horizontal view</string>
+    <string name="catalog_layout_grid">Grid view</string>
+    <string name="catalog_layout_list">List view</string>
+    <string name="catalog_section_stable">Stable apps</string>
+    <string name="catalog_section_pending">Unverified dependency</string>
+    <string name="catalog_section_beta">Beta</string>
+    <string name="catalog_filter">Filters</string>
+    <string name="catalog_all_categories">All categories</string>
+    <string name="catalog_shizuku_services">Shizuku and alternatives</string>
+    <string name="catalog_shizuku_subtitle">Compare providers before choosing which service to install.</string>
+    <string name="catalog_shizuku_official">Official Shizuku</string>
+    <string name="catalog_shizuku_alternative">Alternative</string>
+    <string name="catalog_open_play_short">Google Play</string>
+    <string name="catalog_search_apps">Search apps</string>
+    <string name="catalog_search_clear">Clear search</string>
+    <string name="catalog_search_close">Close search</string>
+    <string name="catalog_verified_developer">Verified developer</string>
+    <string name="catalog_badge_required">Required</string>
+    <string name="catalog_badge_optional">Optional</string>
+    <string name="catalog_badge_secondary">Secondary</string>
+    <string name="catalog_badge_pending">Unconfirmed</string>
+    <string name="catalog_badge_unknown">Unclassified</string>
+</resources>

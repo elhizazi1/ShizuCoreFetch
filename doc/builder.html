@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="b_page_title">Shizu Store JSON Builder</title>
+  <!-- دعم خطوط الانجليزية والعربية -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../site-ui.css?v=3">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body { background: var(--bg); color: var(--text); font-family: var(--font); padding: 0; line-height: 1.6; }
+    
+    .container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+    
+    .header { max-width: 1200px; margin: 0 auto 30px; }
+    
+    /* ─── HEADER TOP (التوازي الدقيق وإصلاح التمدد) ─── */
+    .header-top { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      margin-bottom: 20px; 
+      gap: 15px; 
+      flex-wrap: wrap; /* صمام الأمان للشاشات الصغيرة */
+    }
+    
+    .nav-link { 
+      display: inline-flex; 
+      align-items: center;
+      color: var(--accent); 
+      text-decoration: none; 
+      font-weight: 500; 
+      font-size: 14px; 
+      white-space: nowrap; 
+      flex-shrink: 0; 
+    }
+    .nav-link:hover { text-decoration: underline; }
+
+    .lang-select {
+      background: rgba(72, 169, 153, 0.1); 
+      color: var(--accent); 
+      border: 1px solid var(--accent);
+      font-family: inherit; 
+      font-size: 13px; 
+      font-weight: 600; 
+      padding: 5px 16px;
+      border-radius: 100px; 
+      cursor: pointer; 
+      transition: all 0.2s; 
+      outline: none;
+      white-space: nowrap; 
+      flex-shrink: 0; 
+      margin: 0 !important; 
+      width: auto !important; /* يمنع القائمة من التمدد بشكل عشوائي */
+    }
+    .lang-select:hover, .lang-select:focus { background: rgba(72, 169, 153, 0.2); }
+    .lang-select option { background: var(--bg2); color: var(--text); font-weight: 500; }
+
+    .header h1 { font-size: 28px; margin-bottom: 8px; color: var(--text); }
+    .header p { color: var(--text2); font-size: 15px; }
+
+    /* Form Styles */
+    .form-panel { display: flex; flex-direction: column; gap: 15px; }
+    .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .card-header { padding: 18px 20px; font-weight: 600; font-size: 16px; border-bottom: 1px solid var(--border); background: var(--bg3); display: flex; justify-content: space-between; align-items: center; }
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+    
+    /* Details (Accordion) */
+    details.card summary { padding: 18px 20px; font-weight: 600; font-size: 16px; background: var(--bg3); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.card summary::-webkit-details-marker { display: none; }
+    details.card summary::after { content: '+'; font-size: 20px; color: var(--text2); }
+    details.card[open] summary { border-bottom: 1px solid var(--border); }
+    details.card[open] summary::after { content: '−'; color: var(--accent); }
+
+    label { font-size: 13px; color: var(--text2); font-weight: 500; margin-bottom: 6px; display: block; }
+    .required::after { content: ' *'; color: var(--danger); }
+    
+    input[type="text"], input[type="url"], input[type="email"], input[type="number"], select, textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border2); color: var(--text); padding: 10px 12px; border-radius: var(--radius-sm); font-family: inherit; font-size: 14px; transition: border 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 80px; }
+    .validation-status { margin: 12px 0; font-size: 13px; }
+    .validation-errors { color: var(--danger); padding-inline-start: 20px; overflow-wrap: anywhere; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .help-text { font-size: 12px; color: #5c6370; margin-top: 4px; }
+
+    /* Toggles & Checkboxes */
+    .toggle-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+    .hidden { display: none !important; }
+
+    /* Output Panel */
+    .output-panel { position: sticky; top: 40px; }
+    pre { background: #0a0c10; padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #abb2bf; overflow-x: auto; white-space: pre-wrap; height: 600px; overflow-y: auto; }
+    .btn { display: inline-flex; width: 100%; justify-content: center; background: var(--accent); color: white; border: none; padding: 14px; border-radius: var(--radius); font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 15px; transition: 0.2s; }
+    .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    /* ─── RTL SUPPORT (Arabic) ─── */
+    [dir="rtl"] body { text-align: right; }
+    [dir="rtl"] body, [dir="rtl"] input, [dir="rtl"] textarea, [dir="rtl"] select, [dir="rtl"] .btn { font-family: 'Tajawal', system-ui, sans-serif; }
+    [dir="rtl"] h1, [dir="rtl"] .card-header, [dir="rtl"] summary { font-family: 'Tajawal', system-ui, sans-serif; }
+    
+    /* حماية الحقول التقنية لمنع تشوه النصوص والروابط */
+    [dir="rtl"] input[type="url"], 
+    [dir="rtl"] input[type="email"], 
+    [dir="rtl"] #package_name, 
+    [dir="rtl"] #store_issue_number, 
+    [dir="rtl"] #screenshots,
+    [dir="rtl"] pre {
+      direction: ltr; text-align: left;
+    }
+
+    /* Builder workspace, using the same navigation, surfaces and contrast as the guide. */
+    .builder-shell{width:min(100% - 48px,1180px);margin-inline:auto;padding-block:35px 70px}
+    .builder-shell .header{margin:0 0 25px;padding:25px 28px;background:radial-gradient(ellipse at 15% 0,var(--glow),transparent 70%),var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg)}
+    .builder-shell .header h1{font-size:clamp(25px,3vw,38px);line-height:1.35;color:var(--text);margin:12px 0 5px;font-weight:800}
+    .builder-shell .header p{color:var(--text2);font-size:15px;max-width:76ch}
+    .builder-shell .nav-link{color:var(--accent2);font-size:13px}
+    .builder-shell .header-top{margin:0}
+    .builder-shell .container{gap:20px;max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,.94fr)}
+    .builder-shell .card{border-radius:16px}
+    .builder-shell .card-header,.builder-shell details.card summary{background:var(--bg3);padding:17px 20px;font-weight:700}
+    .builder-shell .card-body{padding:22px}
+    .builder-shell input,.builder-shell textarea,.builder-shell select{font-family:var(--font);font-size:15px;border-color:var(--border2);background:var(--bg);color:var(--text)}
+    .builder-shell input:focus,.builder-shell textarea:focus,.builder-shell select:focus{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent),transparent 80%);outline-offset:2px}
+    .builder-shell .help-text{color:var(--text3)}
+    .output-panel{position:sticky;inset-block-start:calc(var(--site-header-height,70px) + 20px);background:var(--bg2);border:1px solid var(--border);border-radius:16px;min-width:0;overflow:hidden;padding:18px}
+    .output-heading{display:flex;align-items:center;gap:8px;margin-bottom:14px;font:600 13px var(--font);color:var(--text2)}
+    .output-dot{width:8px;height:8px;background:var(--accent3);border-radius:50%;flex:none}
+    .output-heading code{font:650 13px var(--mono);color:var(--accent2)}
+    .output-tag{margin-inline-start:auto;padding:3px 7px;border-radius:7px;background:var(--tag-bg);color:var(--accent2);font-size:11px}
+    .builder-shell pre{background:var(--code-bg);color:var(--text);height:clamp(235px,32vh,385px);font:400 13px/1.7 var(--mono);padding:18px;border:1px solid var(--border);border-radius:12px;direction:ltr;text-align:left;overflow:auto;overflow-wrap:anywhere}
+    .builder-shell .validation-status{padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text2);margin:14px 0}
+    .builder-shell .validation-errors{margin-top:7px}
+    .builder-shell .btn{color:var(--on-accent);background:var(--accent);border-radius:10px;margin-top:0;min-height:46px}
+    .builder-shell .btn{transition:transform .2s ease}
+    .builder-shell .btn:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
+    .builder-shell .btn:disabled{opacity:.5;transform:none}
+    @media(max-width:960px){
+      .builder-shell{width:calc(100% - 32px);padding-block:22px 45px}
+      .output-panel{inset-block-start:calc(var(--site-header-height,116px) + 20px)}
+    }
+    .preview-jump,.edit-jump{display:none;color:var(--accent2);font-size:13px;font-weight:650;text-decoration:none}
+    #outputPreview,#builderForm{scroll-margin-block-start:8px}
+    @media(max-width:760px){
+      .preview-jump{display:inline-block;margin-top:8px}
+      .edit-jump{display:inline-block}
+      .builder-shell .container{grid-template-columns:1fr;gap:16px}
+      .builder-shell .header{padding:21px 18px}
+      .builder-shell .card-body{padding:17px}
+      .output-panel{position:static;padding:15px}
+      .builder-shell pre{height:340px}
+    }
+  </style>
+</head>
+<body class="builder-page">
+<header class="cf-header"><div class="cf-shell"><a class="cf-brand" href="../index.html"><img src="../assets/icon.png" width="38" height="38" alt=""><span><bdi>Shizu CoreFetch</bdi><small>ANDROID · OPEN SOURCE</small></span></a><nav class="cf-navigation" aria-label="Main navigation" data-i18n-aria="site_main_navigation"><a href="../index.html" data-i18n="site_nav_home">Home</a><a href="https://corefetch.siwane.xyz" data-i18n="site_nav_catalog">Catalog</a><a href="https://elhizazi1.github.io/CoreFetch-Scanner/" data-i18n="site_nav_scanner">Scanner</a><a href="index.html" data-i18n="site_nav_docs">Developer docs</a><a href="builder.html" data-i18n="site_nav_builder" aria-current="page">JSON Builder</a></nav><div class="cf-controls"><select id="langSw" class="lang-select">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="ru">Русский</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="hi">हिन्दी</option>
+      </select><button type="button" id="theme-switch" class="cf-theme" aria-label="Toggle color theme" data-i18n-aria="site_theme_toggle" hidden><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 13.2A9.3 9.3 0 0 1 10.8 3 9 9 0 1 0 21 13.2Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button></div></div></header>
+
+  <main class="builder-shell"><div class="header">
+    <div class="header-top">
+      <a href="index.html" class="nav-link" data-i18n="b_back_link">← Back to Documentation</a>
+      
+    </div>
+    <a class="preview-jump" href="#outputPreview" data-i18n="site_preview_jump">Preview JSON ↓</a><h1 data-i18n="b_header_title">Shizu Store JSON Builder</h1>
+    <p data-i18n="b_header_sub">Smart builder for generating error-free <code>shizu_store.json</code> manifests. Fill the required fields, and expand optional sections as needed.</p>
+  </div>
+
+  <div class="container">
+    
+    <div class="form-panel" id="builderForm">
+      
+      <div class="card">
+        <div class="card-header" data-i18n="b_card1_title">1. Required Information</div>
+        <div class="card-body">
+          <div><label class="required" data-i18n="b_lbl_app_name">App Name</label><input type="text" id="app_name" placeholder="e.g. ShizuCoreFetch" required></div>
+          <div><label class="required" data-i18n="b_lbl_pkg_name">Package Name</label><input type="text" id="package_name" placeholder="e.g. xyz.siwane.myapp" required></div>
+          <div><label class="required" data-i18n="b_lbl_short_desc">Short Description</label><input type="text" id="short_description" placeholder="One line description..." required></div>
+          <div><label class="required" data-i18n="b_lbl_icon_url">Icon URL (Absolute HTTPS)</label><input type="url" id="icon_url" placeholder="https://raw.githubusercontent.com/.../icon.png" required></div>
+        </div>
+      </div>
+
+      <details class="card">
+        <summary data-i18n="b_card2_title">2. Extended App Details</summary>
+        <div class="card-body">
+          <div><label data-i18n="b_lbl_category">App Category</label><input type="text" id="category" placeholder="e.g. System Tools"></div>
+          <div><label data-i18n="b_lbl_det_desc">Detailed Description</label><textarea id="detailed_description" placeholder="Supports \n and **bold**..."></textarea></div>
+          <div><label data-i18n="b_lbl_dev_msg">Developer Message</label><textarea id="developer_message" placeholder="A personal message to your users..."></textarea></div>
+          <div><label data-i18n="b_lbl_banner_url">App Banner URL</label><input type="url" id="banner_url" placeholder="https://..."></div>
+          <div><label data-i18n="b_lbl_app_web">App Website</label><input type="url" id="app_website" placeholder="https://..."></div>
+          <div><label data-i18n="b_lbl_repo_url">Repository URL</label><input type="url" id="repo_url" placeholder="https://github.com/.../..."></div>
+          <div><label data-i18n="b_lbl_issue_num">GitHub Issue Number (For Comments)</label><input type="number" id="store_issue_number" placeholder="e.g. 1"></div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary data-i18n="b_card_tech_title">3. Technical & Versioning</summary>
+        <div class="card-body">
+          <div><label data-i18n="b_lbl_version_name">Version Name</label><input type="text" id="version_name" placeholder="e.g. 1.4.2"></div>
+          <div><label data-i18n="b_lbl_version_code">Version Code</label><input type="number" id="version_code" placeholder="e.g. 14"></div>
+          <div><label data-i18n="b_lbl_min_sdk">Minimum SDK</label><input type="number" id="min_sdk" placeholder="e.g. 24"></div>
+          <div><label data-i18n="b_lbl_target_sdk">Target SDK</label><input type="number" id="target_sdk" placeholder="e.g. 37"></div>
+          <div><label data-i18n="b_lbl_min_shizuku">Minimum Shizuku Version</label><input type="number" id="min_shizuku_version" placeholder="e.g. 13"></div>
+          <div><label data-i18n="b_lbl_license">License</label><input type="text" id="license" placeholder="e.g. GPL-3.0"></div>
+          <div><label data-i18n="b_lbl_tags">Tags</label><input type="text" id="tags" placeholder="shizuku, apk, tools"><div class="help-text" data-i18n="b_help_tags">Comma-separated keywords, e.g. shizuku, apk, tools</div></div>
+          <div><label data-i18n="b_lbl_download_url">APK Download URL</label><input type="url" id="download_url" placeholder="https://.../app-release.apk"></div>
+          <div><label data-i18n="b_lbl_donate_url">Donation URL</label><input type="url" id="donate_url" placeholder="https://paypal.me/..."></div>
+          <div><label data-i18n="b_lbl_changelog">Changelog (Default / English)</label><textarea id="changelog" placeholder="### 🚀 What's new..."></textarea></div>
+          <label class="toggle-row"><input type="checkbox" id="requires_shizuku" checked><strong data-i18n="b_lbl_requires_shizuku">Requires Shizuku</strong></label>
+          <label class="toggle-row"><input type="checkbox" id="open_source"><strong data-i18n="b_lbl_open_source">Open Source</strong></label>
+          <label class="toggle-row"><input type="checkbox" id="reproducible"><strong data-i18n="b_lbl_reproducible">Reproducible build (developer declaration)</strong></label>
+          <div>
+            <label data-i18n="b_lbl_reproducible_url" for="reproducible_url">Proof URL (optional)</label>
+            <input type="url" id="reproducible_url" placeholder="https://..." disabled>
+            <div class="help-text" data-i18n="b_help_reproducible">Declare only if the APK can be rebuilt from public source. CoreFetch does not verify this claim.</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary data-i18n="b_card3_title">4. Screenshots</summary>
+        <div class="card-body">
+          <div>
+            <label data-i18n="b_lbl_scr_urls">Screenshot URLs</label>
+            <textarea id="screenshots" rows="4" placeholder="https://.../screen1.png&#10;https://.../screen2.png"></textarea>
+            <div class="help-text" data-i18n="b_help_scr">Enter one absolute HTTPS URL per line.</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary data-i18n="b_card4_title">5. Ads & Monetization</summary>
+        <div class="card-body">
+          <label class="toggle-row">
+            <input type="checkbox" id="ad_toggle">
+            <strong data-i18n="b_lbl_en_ads">Enable Custom Ads</strong>
+          </label>
+          <div class="help-text" style="margin-bottom: 10px;" data-i18n="b_help_ads">Promote your own links. No gambling, adult, or illegal content.</div>
+          
+          <div id="ads_fields" class="hidden">
+            <div style="padding: 15px; border: 1px dashed var(--border2); border-radius: var(--radius-sm); margin-bottom: 10px;">
+              <label data-i18n="b_lbl_ad_top_img">Top Ad Banner URL</label>
+              <input type="url" id="ad_top_img" placeholder="https://...">
+              <label data-i18n="b_lbl_ad_top_link">Top Ad Target Link</label>
+              <input type="url" id="ad_top_link" placeholder="https://...">
+            </div>
+            <div style="padding: 15px; border: 1px dashed var(--border2); border-radius: var(--radius-sm);">
+              <label data-i18n="b_lbl_ad_bot_img">Bottom Ad Banner URL</label>
+              <input type="url" id="ad_bot_img" placeholder="https://...">
+              <label data-i18n="b_lbl_ad_bot_link">Bottom Ad Target Link</label>
+              <input type="url" id="ad_bot_link" placeholder="https://...">
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary data-i18n="b_card5_title">6. Developer Portfolio</summary>
+        <div class="card-body">
+          <div><label data-i18n="b_lbl_dev_name">Developer Name</label><input type="text" id="dev_name" placeholder="Jamal El Hizazi"></div>
+          <div><label data-i18n="b_lbl_dev_acc">Account / GitHub URL</label><input type="url" id="dev_account" placeholder="https://github.com/elhizazi1"></div>
+          <div><label data-i18n="b_lbl_dev_banner">Developer Banner URL</label><input type="url" id="dev_banner" placeholder="https://..."></div>
+          <div><label data-i18n="b_lbl_dev_email">Email</label><input type="email" id="dev_email" placeholder="jamal@elhizazi.me"></div>
+          <div><label data-i18n="b_lbl_dev_web">Website</label><input type="url" id="dev_website" placeholder="https://siwane.xyz"></div>
+          <div><label data-i18n="b_lbl_dev_port">Portfolio</label><input type="url" id="dev_portfolio" placeholder="https://jamal.elhizazi.me"></div>
+          <div><label data-i18n="b_lbl_dev_donate">Developer Donation URL</label><input type="url" id="dev_donate" placeholder="https://paypal.me/..."></div>
+          
+          <h4 style="margin-top: 10px; font-size: 14px; color: var(--text);" data-i18n="b_sub_social">Social Links</h4>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div><label>GitHub</label><input type="url" id="soc_github"></div>
+            <div><label>X (Twitter)</label><input type="url" id="soc_x"></div>
+            <div><label>Telegram</label><input type="url" id="soc_telegram"></div>
+            <div><label>YouTube</label><input type="url" id="soc_youtube"></div>
+            <div><label>Facebook</label><input type="url" id="soc_facebook"></div>
+            <div><label>Instagram</label><input type="url" id="soc_instagram"></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary data-i18n="b_card6_title">7. Localization (Translations)</summary>
+        <div class="card-body">
+          <div class="help-text" style="margin-bottom: 10px;" data-i18n="b_help_loc">Translate your app details. Data is saved automatically when switching languages below.</div>
+          
+          <label data-i18n="b_lbl_sel_lang">Select Language to Edit</label>
+          <select id="loc_selector">
+            <option value="ar">Arabic (ar) - العربية</option>
+            <option value="fr">French (fr) - Français</option>
+            <option value="es">Spanish (es) - Español</option>
+            <option value="pt">Portuguese (pt) - Português</option>
+            <option value="ru">Russian (ru) - Русский</option>
+            <option value="hi">Hindi (hi) - हिन्दी</option>
+            <option value="zh">Chinese (zh) - 中文</option>
+            <option value="ja">Japanese (ja) - 日本語</option>
+            <option value="tr">Turkish (tr) - Türkçe</option>
+            <option value="cs">Czech (cs) - Čeština</option>
+            <option value="de">German (de) - Deutsch</option>
+            <option value="it">Italian (it) - Italiano</option>
+          </select>
+
+          <div style="padding: 15px; background: var(--bg3); border-radius: var(--radius-sm); margin-top: 10px; border: 1px solid var(--border2);">
+            <div><label data-i18n="b_lbl_loc_app">Translated App Name</label><input type="text" id="loc_app_name"></div>
+            <div><label data-i18n="b_lbl_loc_cat">Translated Category</label><input type="text" id="loc_category"></div>
+            <div><label data-i18n="b_lbl_loc_short">Translated Short Description</label><input type="text" id="loc_short_description"></div>
+            <div><label data-i18n="b_lbl_loc_det">Translated Detailed Description</label><textarea id="loc_detailed_description"></textarea></div>
+            <div><label data-i18n="b_lbl_loc_msg">Translated Developer Message</label><textarea id="loc_developer_message"></textarea></div>
+            <div><label data-i18n="b_lbl_loc_dev">Translated Developer Name</label><input type="text" id="loc_developer_name"></div>
+            <div><label data-i18n="b_lbl_loc_ban">Localized Banner URL</label><input type="url" id="loc_banner_url"></div>
+            <div><label data-i18n="b_lbl_loc_change">Changelog</label><textarea id="loc_changelog"></textarea></div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <div class="output-panel" id="outputPreview"><div class="output-heading"><span class="output-dot"></span><code>shizu_store.json</code><span class="output-tag" data-i18n="site_output_preview">Live preview</span><a class="edit-jump" href="#builderForm" data-i18n="site_edit_jump">Edit ↑</a></div>
+      <pre id="jsonOutput">{}</pre>
+      <div class="validation-status" aria-live="polite">
+        <p id="validationLoading" data-i18n="b_validation_wait">Loading JSON Schema…</p>
+        <p id="validationUnavailable" data-i18n="b_validation_unavailable" hidden>Schema unavailable. Reload to validate the file.</p>
+        <p id="validationValid" data-i18n="b_validation_ok" hidden>JSON passes schema validation.</p>
+        <p id="validationInvalid" data-i18n="b_validation_failed" hidden>Correct the following fields before downloading:</p>
+        <ul id="validationErrors" class="validation-errors"></ul>
+      </div>
+      <button type="button" id="downloadButton" class="btn" onclick="downloadJSON()" data-i18n="b_btn_download" disabled>Download shizu_store.json</button>
+    </div>
+
+  </div>
+
+  </main>
+<footer class="cf-footer"><div class="cf-shell"><div class="cf-footer-brand"><img src="../assets/icon.png" alt="" width="32" height="32"><div><bdi>Shizu CoreFetch</bdi><p data-i18n="site_footer_tagline">Open-source project for Android</p></div></div><nav class="cf-footer-links" aria-label="Site links" data-i18n-aria="site_footer_navigation"><a href="../privacy.html" data-i18n="site_nav_privacy">Privacy</a><a href="../terms.html" data-i18n="site_nav_terms">Terms</a><a href="https://elhizazi1.github.io/CoreFetch-Scanner/" data-i18n="site_nav_scanner">Scanner</a><a href="../index.html#community" data-i18n="site_nav_suggest">Suggest app</a><a href="../contact.html" data-i18n="site_nav_contact">Contact</a></nav></div></footer>
+  <!-- السكربت المركزي للتبديل بين اللغات (واجهة المستخدم) -->
+  <script src="app.js"></script>
+  <script src="builder-validation.js"></script>
+
+  <!-- سكربت المحرر الخاص بتوليد الـ JSON (تخزين بيانات المحليات) -->
+  <script>
+    // Global storage for localized metadata (English is the root language)
+    const localesData = { ar:{}, fr:{}, es:{}, pt:{}, ru:{}, hi:{}, zh:{}, ja:{}, tr:{}, cs:{}, de:{}, it:{} };
+    let currentBuilderLang = 'ar';
+
+    // UI Elements
+    const formPanel = document.getElementById('builderForm');
+    const output = document.getElementById('jsonOutput');
+    const adToggle = document.getElementById('ad_toggle');
+    const adsFields = document.getElementById('ads_fields');
+    const locSelector = document.getElementById('loc_selector');
+    const reproducible = document.getElementById('reproducible');
+    const reproducibleUrl = document.getElementById('reproducible_url');
+    const downloadButton = document.getElementById('downloadButton');
+    let builderSchema = null;
+    let schemaFailed = false;
+    let currentJSON = null;
+    function validateOutput() {
+      const errors = builderSchema && currentJSON ? ShizuSchema.validate(currentJSON, builderSchema) : [];
+      document.getElementById('validationLoading').hidden = Boolean(builderSchema) || schemaFailed;
+      document.getElementById('validationUnavailable').hidden = !schemaFailed;
+      document.getElementById('validationValid').hidden = !builderSchema || errors.length !== 0;
+      document.getElementById('validationInvalid').hidden = !builderSchema || errors.length === 0;
+      const list = document.getElementById('validationErrors');
+      list.replaceChildren();
+      for (const error of errors) {
+        const li = document.createElement('li');
+        li.textContent = error;
+        list.appendChild(li);
+      }
+      downloadButton.disabled = !builderSchema || errors.length !== 0;
+      return !downloadButton.disabled;
+    }
+    reproducible.addEventListener('change', () => {
+      reproducibleUrl.disabled = !reproducible.checked;
+      generateJSON();
+    });
+    fetch('schema.json').then(response => {
+      if (!response.ok) throw new Error('Schema unavailable');
+      return response.json();
+    }).then(schema => { builderSchema = schema; validateOutput(); })
+      .catch(() => { schemaFailed = true; validateOutput(); });
+
+
+    // Locale Input IDs
+    const locFields = ['loc_app_name', 'loc_category', 'loc_short_description', 'loc_detailed_description', 'loc_developer_message', 'loc_developer_name', 'loc_banner_url', 'loc_changelog'];
+
+    // Toggle Ads Section
+    adToggle.addEventListener('change', (e) => {
+      if (e.target.checked) adsFields.classList.remove('hidden');
+      else adsFields.classList.add('hidden');
+      generateJSON();
+    });
+
+    // Handle Locale Switching (For the JSON object, NOT the UI)
+    locSelector.addEventListener('change', (e) => {
+      saveCurrentLocale();
+      currentBuilderLang = e.target.value;
+      loadCurrentLocale();
+    });
+
+    function saveCurrentLocale() {
+      locFields.forEach(id => {
+        const val = document.getElementById(id).value.trim();
+        const key = id.replace('loc_', '');
+        if (val) localesData[currentBuilderLang][key] = val;
+        else delete localesData[currentBuilderLang][key];
+      });
+    }
+
+    function loadCurrentLocale() {
+      locFields.forEach(id => {
+        const key = id.replace('loc_', '');
+        document.getElementById(id).value = localesData[currentBuilderLang][key] || '';
+      });
+    }
+
+    // Main JSON Generator
+    function generateJSON() {
+      saveCurrentLocale(); 
+      
+      const val = (id) => document.getElementById(id).value.trim();
+      const jsonObj = {};
+
+      // 0. Schema version (always emitted)
+      jsonObj.schema_version = 1;
+
+      // 1. Required
+      if (val('app_name')) jsonObj.app_name = val('app_name');
+      if (val('package_name')) jsonObj.package_name = val('package_name');
+      if (val('short_description')) jsonObj.short_description = val('short_description');
+      if (val('icon_url')) jsonObj.icon_url = val('icon_url');
+
+      // 2. Extended Metadata
+      if (val('category')) jsonObj.category = val('category');
+      if (val('detailed_description')) jsonObj.detailed_description = val('detailed_description');
+      if (val('developer_message')) jsonObj.developer_message = val('developer_message');
+      if (val('banner_url')) jsonObj.banner_url = val('banner_url');
+      if (val('app_website')) jsonObj.app_website = val('app_website');
+      if (val('repo_url')) jsonObj.repo_url = val('repo_url');
+      if (val('store_issue_number')) jsonObj.store_issue_number = Number(val('store_issue_number'));
+
+      // 3. Technical & Versioning
+      if (val('version_name')) jsonObj.version_name = val('version_name');
+      if (val('version_code')) jsonObj.version_code = Number(val('version_code'));
+      if (val('min_sdk')) jsonObj.min_sdk = Number(val('min_sdk'));
+      if (val('target_sdk')) jsonObj.target_sdk = Number(val('target_sdk'));
+      if (val('min_shizuku_version')) jsonObj.min_shizuku_version = Number(val('min_shizuku_version'));
+      if (val('license')) jsonObj.license = val('license');
+      if (val('tags')) {
+        const tagsArr = val('tags').split(',').map(t => t.trim()).filter(t => t !== '');
+        if (tagsArr.length > 0) jsonObj.tags = tagsArr;
+      }
+      if (val('download_url')) jsonObj.download_url = val('download_url');
+      if (val('donate_url')) jsonObj.donate_url = val('donate_url');
+      if (val('changelog')) jsonObj.changelog = val('changelog');
+      jsonObj.requires_shizuku = document.getElementById('requires_shizuku').checked;
+      jsonObj.open_source = document.getElementById('open_source').checked;
+      if (reproducible.checked) jsonObj.reproducible = val('reproducible_url') ? {url: val('reproducible_url')} : true;
+
+      // 4. Screenshots
+      const screenText = val('screenshots');
+      if (screenText) {
+        const lines = screenText.split('\n').map(s => s.trim()).filter(s => s !== '');
+        if (lines.length > 0) jsonObj.screenshots = lines;
+      }
+
+      // 5. Ads
+      if (adToggle.checked) {
+        jsonObj.has_ads = true;
+        const adsArray = [];
+        if (val('ad_top_img') && val('ad_top_link')) {
+          adsArray.push({ position: "top", image_url: val('ad_top_img'), target_url: val('ad_top_link') });
+        }
+        if (val('ad_bot_img') && val('ad_bot_link')) {
+          adsArray.push({ position: "bottom", image_url: val('ad_bot_img'), target_url: val('ad_bot_link') });
+        }
+        if (adsArray.length > 0) jsonObj.ads = adsArray;
+      }
+
+      // 6. Developer Portfolio
+      const devFields = ['dev_name', 'dev_account', 'dev_banner', 'dev_email', 'dev_website', 'dev_portfolio', 'dev_donate'];
+      const socFields = ['soc_github', 'soc_x', 'soc_telegram', 'soc_youtube', 'soc_facebook', 'soc_instagram'];
+      
+      let hasDevInfo = devFields.some(id => val(id) !== '');
+      let hasSocials = socFields.some(id => val(id) !== '');
+
+      if (hasDevInfo || hasSocials) {
+        jsonObj.developer = {};
+        if (val('dev_name')) jsonObj.developer.name = val('dev_name');
+        if (val('dev_banner')) jsonObj.developer.banner_url = val('dev_banner');
+        if (val('dev_account')) jsonObj.developer.account_url = val('dev_account');
+        if (val('dev_email')) jsonObj.developer.email = val('dev_email');
+        if (val('dev_website')) jsonObj.developer.website = val('dev_website');
+        if (val('dev_portfolio')) jsonObj.developer.portfolio = val('dev_portfolio');
+        if (val('dev_donate')) jsonObj.developer.donate_url = val('dev_donate');
+
+        if (hasSocials) {
+          jsonObj.developer.socials = {};
+          socFields.forEach(id => {
+            const link = val(id);
+            if (link) jsonObj.developer.socials[id.replace('soc_', '')] = link;
+          });
+        }
+      }
+
+      // 7. Locales
+      const finalLocales = {};
+      let hasLocales = false;
+      for (const lang in localesData) {
+        if (Object.keys(localesData[lang]).length > 0) {
+          finalLocales[lang] = localesData[lang];
+          hasLocales = true;
+        }
+      }
+      if (hasLocales) jsonObj.locales = finalLocales;
+
+      currentJSON = jsonObj;
+      validateOutput();
+      // Update Output View
+      output.textContent = Object.keys(jsonObj).length === 0 
+        ? "{\n  // Start typing to generate JSON...\n}" 
+        : JSON.stringify(jsonObj, null, 2);
+    }
+
+    // Trigger update on any input in the form
+    formPanel.addEventListener('input', generateJSON);
+    generateJSON();
+
+    // Download Logic
+    function downloadJSON() {
+      if (!validateOutput()) return;
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(output.textContent);
+      const downloadAnchorNode = document.createElement('a');
+      downloadAnchorNode.setAttribute("href", dataStr);
+      downloadAnchorNode.setAttribute("download", "shizu_store.json");
+      document.body.appendChild(downloadAnchorNode);
+      downloadAnchorNode.click();
+      downloadAnchorNode.remove();
+    }
+  </script>
+</body>
+</html>

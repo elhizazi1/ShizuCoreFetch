@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_support">支援</string>
+    <string name="settings_support_project">CoreFetch を支援する</string>
+    <string name="settings_support_message">皆さまの支援により、CoreFetch を無料で提供し、改善を続けられます。</string>
+    <string name="settings_support_link_error">支援ページを開けませんでした。</string>
+    <string name="settings_catalog_website">カタログのウェブサイト</string>
+</resources>

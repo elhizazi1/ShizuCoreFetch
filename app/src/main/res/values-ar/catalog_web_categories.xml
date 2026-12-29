@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_category_adb">ADB والطرفية</string>
+    <string name="catalog_category_system">أدوات النظام</string>
+    <string name="catalog_category_custom">التخصيص</string>
+    <string name="catalog_category_net">الشبكات</string>
+    <string name="catalog_category_media">الوسائط والشاشة</string>
+    <string name="catalog_category_game">الألعاب والإدخال</string>
+    <string name="catalog_category_files">الملفات والنسخ الاحتياطي</string>
+    <string name="catalog_category_inst">التثبيت والتحديث</string>
+    <string name="catalog_category_power">الطاقة والأداء</string>
+    <string name="catalog_category_misc">أخرى</string>
+</resources>

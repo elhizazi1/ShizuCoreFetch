@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="catalog_section_verified">开发者已验证的应用</string>
+    <string name="catalog_card_github_stars">GitHub 星标</string>
+    <string name="catalog_card_downloads_unavailable">暂无下载次数</string>
+    <string name="catalog_card_stars_unavailable">暂无 GitHub 星标数</string>
+</resources>
