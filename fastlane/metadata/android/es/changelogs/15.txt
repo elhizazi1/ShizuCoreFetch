@@ -1,0 +1,6 @@
+### 2.5.4
+
+- Nuevo certificado de firma: haz una copia de seguridad de tus datos importantes, desinstala la versión anterior e instala el nuevo APK. Solo una vez.
+- Ignora una versión o todas las actualizaciones de una app; reanúdalas desde la biblioteca.
+- Declaraciones de compilación reproducible y enlaces de prueba en los detalles.
+- Mejoras de carga, etiquetas de GitHub y documentación.

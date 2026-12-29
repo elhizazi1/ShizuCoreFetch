@@ -1,0 +1,6 @@
+### 2.5.4
+
+- Novo certificado de assinatura: faça backup dos dados importantes, desinstale a versão anterior e instale o novo APK. Essa migração ocorre uma única vez.
+- Ignore uma versão ou todas as atualizações de um app; retome pela biblioteca.
+- Declarações de builds reproduzíveis e links de comprovação nos detalhes.
+- Melhorias no carregamento, tópicos do GitHub e documentação.

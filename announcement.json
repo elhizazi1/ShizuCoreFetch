@@ -1,8 +1,28 @@
 {
   "announcements": [
     {
-      "id": 7,
+      "id": 8,
       "visible": true,
+      "type": "warning",
+      "is_compact": false,
+      "is_outlined": true,
+      "en": "ShizuCoreFetch 2.5.4 is here, with new options to ignore app updates. Important: if you are upgrading from 2.5.3 or earlier, back up your important data, uninstall the old version, and install 2.5.4 from GitHub Releases. This one-time step is required because the APK uses a new signing certificate.",
+      "ar": "يتوفر الآن ShizuCoreFetch 2.5.4 مع خيارات جديدة لتجاهل تحديثات التطبيقات. تنبيه مهم: إذا كنت تستخدم الإصدار 2.5.3 أو أقدم، فانسخ بياناتك المهمة احتياطيًا، ثم أزل الإصدار القديم وثبّت 2.5.4 من إصدارات GitHub. هذه الخطوة مطلوبة مرة واحدة فقط بسبب تغيير شهادة توقيع التطبيق.",
+      "fr": "ShizuCoreFetch 2.5.4 est disponible, avec de nouvelles options pour ignorer les mises à jour. Important : si vous utilisez la version 2.5.3 ou une version antérieure, sauvegardez vos données importantes, désinstallez l’ancienne version, puis installez la 2.5.4 depuis GitHub Releases. Cette migration unique est nécessaire en raison du nouveau certificat de signature.",
+      "es": "ShizuCoreFetch 2.5.4 ya está disponible, con nuevas opciones para ignorar actualizaciones. Importante: si usas la versión 2.5.3 o anterior, haz una copia de seguridad de tus datos importantes, desinstala la versión anterior e instala la 2.5.4 desde GitHub Releases. Solo debes hacerlo una vez, debido al nuevo certificado de firma.",
+      "pt": "O ShizuCoreFetch 2.5.4 está disponível, com novas opções para ignorar atualizações. Importante: se você usa a versão 2.5.3 ou anterior, faça backup dos dados importantes, desinstale a versão antiga e instale a 2.5.4 pelo GitHub Releases. Essa migração é necessária apenas uma vez devido ao novo certificado de assinatura.",
+      "tr": "ShizuCoreFetch 2.5.4 yayımlandı; artık uygulama güncellemelerini yoksayabilirsiniz. Önemli: 2.5.3 veya daha eski bir sürüm kullanıyorsanız önemli verilerinizi yedekleyin, eski sürümü kaldırın ve GitHub Releases üzerinden 2.5.4 sürümünü yükleyin. Yeni imzalama sertifikası nedeniyle bu işlem yalnızca bir kez gereklidir.",
+      "cs": "ShizuCoreFetch 2.5.4 je k dispozici s novými možnostmi ignorování aktualizací. Důležité: pokud používáte verzi 2.5.3 nebo starší, zálohujte důležitá data, odinstalujte starou verzi a nainstalujte 2.5.4 z GitHub Releases. Kvůli novému podpisovému certifikátu je tento krok nutný pouze jednou.",
+      "ja": "ShizuCoreFetch 2.5.4 を公開しました。アプリのアップデートを無視する機能が追加されました。重要：2.5.3 以前をご利用の場合は、重要なデータをバックアップし、旧バージョンをアンインストールしてから GitHub Releases で 2.5.4 をインストールしてください。署名証明書の変更に伴う一度限りの移行です。",
+      "hi": "ShizuCoreFetch 2.5.4 उपलब्ध है, जिसमें ऐप अपडेट को अनदेखा करने के नए विकल्प हैं। महत्वपूर्ण: यदि आप 2.5.3 या उससे पुराना संस्करण उपयोग कर रहे हैं, तो महत्वपूर्ण डेटा का बैकअप लें, पुराना संस्करण हटाएँ और GitHub Releases से 2.5.4 इंस्टॉल करें। नए साइनिंग प्रमाणपत्र के कारण यह प्रक्रिया केवल एक बार आवश्यक है।",
+      "ru": "Вышел ShizuCoreFetch 2.5.4 с новыми параметрами игнорирования обновлений. Важно: если вы используете версию 2.5.3 или более раннюю, сохраните важные данные, удалите старую версию и установите 2.5.4 из GitHub Releases. Новый сертификат подписи требует этого действия только один раз.",
+      "zh": "ShizuCoreFetch 2.5.4 已发布，新增应用更新忽略选项。重要：如果您使用 2.5.3 或更早版本，请先备份重要数据，卸载旧版本，再从 GitHub Releases 安装 2.5.4。由于 APK 使用了新的签名证书，此迁移只需进行一次。",
+      "de": "ShizuCoreFetch 2.5.4 ist verfügbar und bietet neue Optionen zum Ignorieren von App-Updates. Wichtig: Falls du Version 2.5.3 oder älter verwendest, sichere wichtige Daten, deinstalliere die alte Version und installiere 2.5.4 über GitHub Releases. Wegen des neuen Signaturzertifikats ist dieser Schritt nur einmal erforderlich.",
+      "it": "ShizuCoreFetch 2.5.4 è disponibile, con nuove opzioni per ignorare gli aggiornamenti. Importante: se utilizzi la versione 2.5.3 o precedente, esegui il backup dei dati importanti, disinstalla la versione precedente e installa la 2.5.4 da GitHub Releases. A causa del nuovo certificato di firma, questa procedura è necessaria una sola volta."
+    },
+    {
+      "id": 7,
+      "visible": false,
       "type": "info",
       "is_compact": false,
       "is_outlined": true,

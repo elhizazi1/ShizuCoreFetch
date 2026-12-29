@@ -1,0 +1,6 @@
+### 2.5.4
+
+- Important: v2.5.4 uses a new signing certificate. Back up important data, uninstall the older version, then install the new APK. This is a one-time migration.
+- Ignore an individual app version or all updates; resume updates from the Library.
+- Reproducible-build declarations and proof links are now supported in app details.
+- Improved Beta and Unconfirmed section loading, GitHub tags, and developer documentation.

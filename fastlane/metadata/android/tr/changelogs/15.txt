@@ -1,0 +1,6 @@
+### 2.5.4
+
+- Yeni imzalama sertifikası: önemli verileri yedekleyin, eski sürümü kaldırın ve yeni APK’yi yükleyin. Yalnızca bir kez gereklidir.
+- Bir sürümü veya tüm güncellemeleri yoksayın; kitaplıktan yeniden etkinleştirin.
+- Uygulama ayrıntılarında yeniden üretilebilir derleme beyanları ve kanıt bağlantıları.
+- Yükleme, GitHub konuları ve belgelerde iyileştirmeler.

@@ -2,6 +2,8 @@
   "schema_version": 1,
   "app_name": "ShizuCoreFetch",
   "package_name": "xyz.siwane.shizucorefetch",
+  "version_name": "2.5.4",
+  "version_code": 15,
   "category": "System Tools",
   "short_description": "Discover Shizuku apps, check for updates, and manage APKs on Android.",
   "detailed_description": "ShizuCoreFetch brings the CoreFetch catalog to Android. Use search and filters to find Shizuku-compatible apps, then check their descriptions, release notes, APK variants and requested permissions where available.\n\nKeep downloaded APKs in your Library and use Shizuku to install or update compatible apps. The same catalog is also available on the [CoreFetch website](https://corefetch.siwane.xyz/).",
@@ -12,7 +14,7 @@
   "requires_shizuku": true,
   "open_source": true,
   "store_issue_number": 1,
-  "changelog": "### 2.5.3\n\n- Store keeps the open app page when you switch tabs.\n- Installed apps are listed once; fewer wrong \"installed\" matches.\n- VirusTotal guidance badge and details section.\n- Tags and purchase details on the app page.",
+  "changelog": "### 2.5.4\n\n- Important: v2.5.4 uses a new signing certificate. Back up important data, uninstall the older version, then install the new APK. This is a one-time migration.\n- Ignore an individual app version or all updates; resume updates from the Library.\n- Reproducible-build declarations and proof links are now supported in app details.\n- Improved Beta and Unconfirmed section loading, GitHub tags, and developer documentation.",
   "tags": [
     "shizuku",
     "app-manager",
@@ -77,7 +79,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "أسعى لصناعة أدوات ذكية تمنح المستخدم تحكماً كاملاً في هاتفه. شكراً لدعمكم وثقتكم!",
       "developer_name": "جمال الحزازي",
-      "changelog": "### 2.5.3\n\n- المتجر يحتفظ بصفحة التطبيق المفتوحة عند التنقل بين التبويبات.\n- التطبيقات المثبّتة تظهر مرة واحدة، ومطابقات «مثبّت» الخاطئة أقل.\n- شارة وقسم فحص VirusTotal الإرشادي.\n- الوسوم وتفاصيل الشراء في صفحة التطبيق."
+      "changelog": "### 2.5.4\n\n- تنبيه مهم: يستخدم الإصدار 2.5.4 شهادة توقيع جديدة. انسخ بياناتك المهمة احتياطيًا، ثم أزل الإصدار القديم وثبّت ملف APK الجديد. هذه الخطوة مطلوبة مرة واحدة فقط.\n- تجاهل إصدار محدد أو جميع تحديثات تطبيق، واستأنف التحديثات من المكتبة.\n- دعم عرض تصريحات قابلية إعادة البناء وروابط الإثبات في تفاصيل التطبيقات.\n- تحسين تحميل أقسام الإصدارات التجريبية وغير المؤكدة، ووسوم GitHub، وتوثيق المطورين."
     },
     "fr": {
       "category": "Outils système",
@@ -85,7 +87,8 @@
       "detailed_description": "Parcourez le catalogue CoreFetch sur Android. Utilisez la recherche et les filtres pour trouver des applications compatibles avec Shizuku. Consultez les notes de version, les variantes APK et les autorisations lorsqu’elles sont disponibles.\n\nConservez vos APK dans la bibliothèque et utilisez Shizuku pour installer ou mettre à jour les applications compatibles. Le catalogue est également disponible sur le [site CoreFetch](https://corefetch.siwane.xyz/).",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Concevoir des outils intelligents qui donnent aux utilisateurs le contrôle total de leurs appareils. Merci de votre confiance et de votre soutien !",
-      "developer_name": "Jamal El Hizazi"
+      "developer_name": "Jamal El Hizazi",
+      "changelog": "### 2.5.4\n\n- Nouveau certificat de signature : sauvegardez vos données importantes, désinstallez l’ancienne version et installez le nouvel APK. Cette migration est unique.\n- Ignorez une version ou toutes les mises à jour ; réactivez-les dans la bibliothèque.\n- Affichage des déclarations de builds reproductibles et liens de preuve.\n- Chargement des sections bêta/non confirmées, sujets GitHub et documentation améliorés."
     },
     "es": {
       "category": "Herramientas del sistema",
@@ -93,7 +96,8 @@
       "detailed_description": "Explora el catálogo CoreFetch en Android. Usa la búsqueda y los filtros para encontrar aplicaciones compatibles con Shizuku. Consulta sus notas de versión, variantes de APK y permisos solicitados cuando estén disponibles.\n\nGuarda tus APK en la biblioteca y usa Shizuku para instalar o actualizar aplicaciones compatibles. También puedes explorar el catálogo en la [web de CoreFetch](https://corefetch.siwane.xyz/).",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Creando herramientas inteligentes que dan a los usuarios control total sobre sus dispositivos. ¡Gracias por tu confianza y apoyo!",
-      "developer_name": "Jamal El Hizazi"
+      "developer_name": "Jamal El Hizazi",
+      "changelog": "### 2.5.4\n\n- Nuevo certificado de firma: haz una copia de seguridad de tus datos importantes, desinstala la versión anterior e instala el nuevo APK. Solo una vez.\n- Ignora una versión o todas las actualizaciones de una app; reanúdalas desde la biblioteca.\n- Declaraciones de compilación reproducible y enlaces de prueba en los detalles.\n- Mejoras de carga, etiquetas de GitHub y documentación."
     },
     "pt": {
       "category": "Ferramentas do sistema",
@@ -101,7 +105,8 @@
       "detailed_description": "Explore o catálogo do CoreFetch no Android. Use a busca e os filtros para encontrar apps compatíveis com o Shizuku. Consulte as notas de versão, variantes de APK e permissões solicitadas quando disponíveis.\n\nGuarde seus APKs na biblioteca e use o Shizuku para instalar ou atualizar apps compatíveis. O catálogo também está disponível no [site do CoreFetch](https://corefetch.siwane.xyz/).",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Criando ferramentas inteligentes que dão aos usuários controle sobre seus dispositivos. Obrigado pela sua confiança e apoio!",
-      "developer_name": "Jamal El Hizazi"
+      "developer_name": "Jamal El Hizazi",
+      "changelog": "### 2.5.4\n\n- Novo certificado de assinatura: faça backup dos dados importantes, desinstale a versão anterior e instale o novo APK. Essa migração ocorre uma única vez.\n- Ignore uma versão ou todas as atualizações de um app; retome pela biblioteca.\n- Declarações de builds reproduzíveis e links de comprovação nos detalhes.\n- Melhorias no carregamento, tópicos do GitHub e documentação."
     },
     "ru": {
       "category": "Системные инструменты",
@@ -109,7 +114,8 @@
       "detailed_description": "Откройте каталог CoreFetch на Android. Используйте поиск и фильтры, чтобы найти приложения, совместимые с Shizuku. Просматривайте историю выпусков, варианты APK и запрашиваемые разрешения, если эти сведения доступны.\n\nСохраняйте APK в библиотеке и используйте Shizuku для установки или обновления совместимых приложений. Каталог также доступен на [сайте CoreFetch](https://corefetch.siwane.xyz/).",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Создаём умные инструменты, дающие пользователям полный контроль над их устройствами. Спасибо за доверие и поддержку!",
-      "developer_name": "Джамал Эль Хизази"
+      "developer_name": "Джамал Эль Хизази",
+      "changelog": "### 2.5.4\n\n- Важно: версия 2.5.4 использует новый сертификат подписи. Сохраните важные данные, удалите предыдущую версию и установите новый APK. Это необходимо сделать только один раз.\n- Игнорируйте отдельную версию или все обновления приложения; возобновляйте обновления из библиотеки.\n- В сведениях о приложениях могут отображаться заявления о воспроизводимых сборках и ссылки на подтверждение.\n- Улучшена загрузка бета-версий и неподтверждённых приложений, тем GitHub и документации."
     },
     "hi": {
       "category": "सिस्टम टूल्स",
@@ -117,7 +123,8 @@
       "detailed_description": "Android पर CoreFetch कैटलॉग देखें। Shizuku के साथ काम करने वाले ऐप खोजने के लिए खोज और फ़िल्टर का उपयोग करें। उपलब्ध होने पर रिलीज़ नोट, APK विकल्प और माँगी गई अनुमतियाँ देखें।\n\nAPK को अपनी लाइब्रेरी में रखें और संगत ऐप इंस्टॉल या अपडेट करने के लिए Shizuku का उपयोग करें। यही कैटलॉग [CoreFetch वेबसाइट](https://corefetch.siwane.xyz/) पर भी उपलब्ध है।",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "ऐसे स्मार्ट उपकरण तैयार करना जो उपयोगकर्ताओं को उनके उपकरणों पर पूर्ण नियंत्रण दें। आपके विश्वास और समर्थन के लिए धन्यवाद!",
-      "developer_name": "जमाल एल हिज़ाज़ी"
+      "developer_name": "जमाल एल हिज़ाज़ी",
+      "changelog": "### 2.5.4\n\n- महत्वपूर्ण: संस्करण 2.5.4 नए साइनिंग प्रमाणपत्र का उपयोग करता है। अपने महत्वपूर्ण डेटा का बैकअप लें, पुराना संस्करण हटाएँ और नया APK इंस्टॉल करें। यह प्रक्रिया केवल एक बार आवश्यक है।\n- किसी ऐप के एक संस्करण या सभी अपडेट को अनदेखा करें; लाइब्रेरी से अपडेट फिर शुरू करें।\n- ऐप विवरण में पुनरुत्पाद्य बिल्ड की घोषणाएँ और प्रमाण के लिंक दिखाए जा सकते हैं।\n- बीटा और अपुष्ट अनुभागों की लोडिंग, GitHub टैग और डेवलपर दस्तावेज़ों में सुधार।"
     },
     "zh": {
       "category": "系统工具",
@@ -125,7 +132,8 @@
       "detailed_description": "在 Android 上浏览 CoreFetch 目录，通过搜索和筛选查找兼容 Shizuku 的应用。若有相关信息，可查看更新日志、APK 版本选项及应用请求的权限。\n\n将 APK 保存在资料库中，并使用 Shizuku 安装或更新兼容应用。也可通过 [CoreFetch 网页商店](https://corefetch.siwane.xyz/) 浏览同一目录。",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "打造让用户完全掌控设备的智能工具。感谢您的信任与支持！",
-      "developer_name": "贾马尔·埃尔·希扎齐"
+      "developer_name": "贾马尔·埃尔·希扎齐",
+      "changelog": "### 2.5.4\n\n- 重要：2.5.4 使用新的签名证书。请备份重要数据，卸载旧版本后再安装新版 APK。此迁移只需进行一次。\n- 可忽略应用的单个版本或所有更新，也可在库中恢复更新。\n- 应用详情支持显示可复现构建声明及证明链接。\n- 改进测试版及未确认应用的加载、GitHub 标签和开发者文档。"
     },
     "ja": {
       "category": "システムツール",
@@ -133,7 +141,8 @@
       "detailed_description": "Android で CoreFetch カタログを閲覧できます。検索やフィルターで Shizuku 対応アプリを見つけ、利用可能な場合はリリースノート、APK の種類、要求される権限を確認できます。\n\nAPK はライブラリに保存でき、対応アプリのインストールや更新には Shizuku を使えます。同じカタログは [CoreFetch のウェブサイト](https://corefetch.siwane.xyz/) でも閲覧できます。",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "ユーザーがデバイスを完全に制御できるスマートツールを開発しています。信頼とサポートに感謝します！",
-      "developer_name": "ジャマル・エル・ヒザジ"
+      "developer_name": "ジャマル・エル・ヒザジ",
+      "changelog": "### 2.5.4\n\n- 重要：2.5.4 では新しい署名証明書を使用しています。重要なデータをバックアップし、旧バージョンをアンインストールしてから新しい APK をインストールしてください。この移行は一度だけ必要です。\n- 特定のバージョンまたはすべてのアップデートを無視し、ライブラリから再開できます。\n- アプリ詳細に再現可能なビルドの宣言と証明リンクを表示できるようになりました。\n- ベータ版と未確認セクションの読み込み、GitHub タグ、開発者向けドキュメントを改善しました。"
     },
     "tr": {
       "category": "Sistem Araçları",
@@ -141,7 +150,8 @@
       "detailed_description": "Android’de CoreFetch kataloğuna göz atın. Shizuku ile uyumlu uygulamaları bulmak için arama ve filtreleri kullanın. Varsa sürüm notlarını, APK seçeneklerini ve istenen izinleri inceleyin.\n\nAPK’ları kitaplığınızda saklayın ve uyumlu uygulamaları Shizuku ile yükleyin veya güncelleyin. Kataloğa [CoreFetch web sitesinden](https://corefetch.siwane.xyz/) de ulaşabilirsiniz.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Kullanıcılara cihazları üzerinde tam kontrol sağlayan akıllı araçlar üretiyoruz. Güveniniz ve desteğiniz için teşekkür ederiz!",
-      "developer_name": "Jamal El Hizazi"
+      "developer_name": "Jamal El Hizazi",
+      "changelog": "### 2.5.4\n\n- Yeni imzalama sertifikası: önemli verileri yedekleyin, eski sürümü kaldırın ve yeni APK’yi yükleyin. Yalnızca bir kez gereklidir.\n- Bir sürümü veya tüm güncellemeleri yoksayın; kitaplıktan yeniden etkinleştirin.\n- Uygulama ayrıntılarında yeniden üretilebilir derleme beyanları ve kanıt bağlantıları.\n- Yükleme, GitHub konuları ve belgelerde iyileştirmeler."
     },
     "cs": {
       "category": "Systémové nástroje",
@@ -149,7 +159,8 @@
       "detailed_description": "Procházejte katalog CoreFetch na Androidu. Pomocí vyhledávání a filtrů najdete aplikace kompatibilní se Shizuku. Pokud jsou k dispozici, zobrazí se poznámky k vydání, varianty APK a požadovaná oprávnění.\n\nUkládejte APK do knihovny a používejte Shizuku k instalaci nebo aktualizaci kompatibilních aplikací. Katalog najdete také na [webu CoreFetch](https://corefetch.siwane.xyz/).",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Vytváříme chytré nástroje, které uživatelům poskytují plnou kontrolu nad jejich zařízeními. Děkujeme za vaši důvěru a podporu!",
-      "developer_name": "Jamal El Hizazi"
+      "developer_name": "Jamal El Hizazi",
+      "changelog": "### 2.5.4\n\n- Důležité: verze 2.5.4 používá nový podpisový certifikát. Zálohujte důležitá data, odinstalujte starou verzi a nainstalujte nové APK. Tento krok je nutný pouze jednou.\n- Ignorujte konkrétní verzi nebo všechny aktualizace aplikace; aktualizace lze znovu povolit v knihovně.\n- Podrobnosti aplikací podporují prohlášení o reprodukovatelných sestaveních a odkazy na důkazy.\n- Vylepšeno načítání beta a nepotvrzených položek, témata GitHubu a dokumentace."
     },
     "de": {
       "category": "Systemwerkzeuge",
@@ -157,7 +168,8 @@
       "detailed_description": "Durchsuche den CoreFetch-Katalog auf Android. Mit der Suche und den Filtern findest du Shizuku-kompatible Apps. Versionshinweise, APK-Varianten und angeforderte Berechtigungen werden angezeigt, sofern sie verfügbar sind.\n\nSpeichere APKs in der Bibliothek und nutze Shizuku, um kompatible Apps zu installieren oder zu aktualisieren. Den Katalog gibt es auch auf der [CoreFetch-Website](https://corefetch.siwane.xyz/).",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Wir entwickeln intelligente Tools, die den Nutzern die volle Kontrolle über ihre Geräte geben. Danke für dein Vertrauen und deine Unterstützung!",
-      "developer_name": "Jamal El Hizazi"
+      "developer_name": "Jamal El Hizazi",
+      "changelog": "### 2.5.4\n\n- Neues Signaturzertifikat: Sichere wichtige Daten, deinstalliere die alte Version und installiere die neue APK. Nur einmal erforderlich.\n- Ignoriere eine Version oder alle Updates einer App und lasse sie in der Bibliothek wieder zu.\n- Angaben zu reproduzierbaren Builds und Nachweislinks in den Details.\n- Verbessertes Laden, GitHub-Themen und Entwicklerdokumentation."
     },
     "it": {
       "category": "Strumenti di sistema",
@@ -165,7 +177,8 @@
       "detailed_description": "Esplora il catalogo CoreFetch su Android. Usa la ricerca e i filtri per trovare le app compatibili con Shizuku. Consulta le note di rilascio, le varianti APK e le autorizzazioni richieste, quando disponibili.\n\nSalva gli APK nella raccolta e usa Shizuku per installare o aggiornare le app compatibili. Puoi consultare il catalogo anche sul [sito CoreFetch](https://corefetch.siwane.xyz/).",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Creare strumenti intelligenti che diano agli utenti il pieno controllo sui propri dispositivi. Grazie per la fiducia e il supporto!",
-      "developer_name": "Jamal El Hizazi"
+      "developer_name": "Jamal El Hizazi",
+      "changelog": "### 2.5.4\n\n- Nuovo certificato di firma: esegui il backup dei dati importanti, disinstalla la versione precedente e installa il nuovo APK. Solo una volta.\n- Ignora una versione o tutti gli aggiornamenti di un’app; riprendili dalla libreria.\n- Dichiarazioni di build riproducibili e link di verifica nei dettagli.\n- Migliorati caricamento, tag GitHub e documentazione."
     }
   }
 }

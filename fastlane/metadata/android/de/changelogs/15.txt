@@ -1,0 +1,6 @@
+### 2.5.4
+
+- Neues Signaturzertifikat: Sichere wichtige Daten, deinstalliere die alte Version und installiere die neue APK. Nur einmal erforderlich.
+- Ignoriere eine Version oder alle Updates einer App und lasse sie in der Bibliothek wieder zu.
+- Angaben zu reproduzierbaren Builds und Nachweislinks in den Details.
+- Verbessertes Laden, GitHub-Themen und Entwicklerdokumentation.

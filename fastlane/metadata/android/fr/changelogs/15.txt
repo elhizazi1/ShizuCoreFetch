@@ -1,0 +1,6 @@
+### 2.5.4
+
+- Nouveau certificat de signature : sauvegardez vos données importantes, désinstallez l’ancienne version et installez le nouvel APK. Cette migration est unique.
+- Ignorez une version ou toutes les mises à jour ; réactivez-les dans la bibliothèque.
+- Affichage des déclarations de builds reproductibles et liens de preuve.
+- Chargement des sections bêta/non confirmées, sujets GitHub et documentation améliorés.

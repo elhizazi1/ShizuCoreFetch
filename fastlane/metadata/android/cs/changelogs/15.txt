@@ -1,0 +1,6 @@
+### 2.5.4
+
+- Důležité: verze 2.5.4 používá nový podpisový certifikát. Zálohujte důležitá data, odinstalujte starou verzi a nainstalujte nové APK. Tento krok je nutný pouze jednou.
+- Ignorujte konkrétní verzi nebo všechny aktualizace aplikace; aktualizace lze znovu povolit v knihovně.
+- Podrobnosti aplikací podporují prohlášení o reprodukovatelných sestaveních a odkazy na důkazy.
+- Vylepšeno načítání beta a nepotvrzených položek, témata GitHubu a dokumentace.
