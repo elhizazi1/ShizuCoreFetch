@@ -36,3 +36,5 @@
 -keep class xyz.siwane.shizucorefetch.ui.screens.AppDetailsScreenKt$* { *; }
 -keep class xyz.siwane.shizucorefetch.ui.screens.DetailsPrimaryActionsKt { *; }
 -keep class xyz.siwane.shizucorefetch.ui.screens.DetailsPrimaryActionsKt$* { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.DetailsWhatsNewKt { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.DetailsWhatsNewKt$* { *; }

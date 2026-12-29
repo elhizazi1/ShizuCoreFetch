@@ -271,7 +271,10 @@ internal object CoreFetchCatalog {
                 developer_message = item.str("developer_message").take(1000),
                 developer_name = item.str("developer_name").take(100),
                 app_website = uri(item.str("app_website"))?.toString(),
-                category = item.str("category").take(100)
+                category = item.str("category").take(100),
+                changelog = item.str("changelog").take(6000),
+                changelog_version_name = item.str("changelog_version_name").take(100),
+                changelog_version_code = item.num("changelog_version_code")
             )
         }.toMap()
     }

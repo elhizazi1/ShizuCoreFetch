@@ -497,12 +497,12 @@ fun AppDetailsScreen(
     }
     val effectiveDescription = DetailsData.text(detailedLocale, app.longDescription, app.desc)
     val effectiveDescriptionFormat = if (detailedLocale.isNotBlank()) "auto" else app.descriptionFormat
-    val effectiveNotes = DetailsData.text(
-        liveReleaseOverride?.takeIf { it.versionTag == effectiveVersionTag }?.releaseNotes,
-        publisherLocale?.changelog?.takeIf { effectiveVersionTag == app.versionTag },
-        app.releaseNotes.takeIf { effectiveVersionTag == app.versionTag },
-        publisherBase?.changelog?.takeIf { effectiveVersionTag == app.versionTag }
-    )
+    val effectiveNotes = remember(app, selectedCatalogEdition, languageCode) {
+        val baseSource = app.releaseChoices.firstOrNull { it.apkUrl.isNotBlank() && it.apkUrl == app.apkUrl }?.source
+            ?: app.catalogListingSource
+        DetailsData.releaseNotes(app.publisherDetails, languageCode, app.packageName, app.versionTag,
+            app.versionName, app.versionCode, baseSource, selectedCatalogEdition, app.releaseNotes)
+    }
     val historyPackage = selectedCatalogEdition?.packageName ?: app.packageName
     val shareUrl = remember(historyPackage) {
         xyz.siwane.shizucorefetch.data.CoreFetchAppLink.shareUrl(historyPackage)
@@ -1577,6 +1577,7 @@ fun AppDetailsScreen(
                         }
                     }
 
+                    DetailsWhatsNew(effectiveVersionTag, effectiveNotes)
                     if (effectiveVersionTag.isNotBlank() || app.releaseChoices.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(32.dp))
                         Column(modifier = Modifier.padding(horizontal = 24.dp)) {
