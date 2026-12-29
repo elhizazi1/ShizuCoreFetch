@@ -18,7 +18,7 @@ android {
         minSdk = 24
         targetSdk = 37
         versionCode = 15
-        versionName = "2.5.5-beta.3"
+        versionName = "2.5.5-beta.4"
         val staging = providers.gradleProperty("corefetchStaging").orElse("false").get().toBooleanStrict()
         if (staging) {
             listOf("corefetchWorkerUrl", "corefetchOAuthClientId", "corefetchReviewsRepo").forEach {

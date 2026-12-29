@@ -1,0 +1,11 @@
+<resources>
+    <string name="details_note_read_more">Lire la suite</string>
+    <string name="details_note_read_less">Réduire</string>
+    <string name="details_history_show_more">Afficher plus (%1$d)</string>
+    <string name="details_history_show_less">Afficher moins</string>
+    <string name="details_history_show_notes">Notes de version</string>
+    <string name="details_history_hide_notes">Masquer les notes</string>
+    <string name="details_history_loading">Chargement de l\'historique des versions…</string>
+    <string name="details_history_unavailable">L\'historique complet des versions est temporairement indisponible.</string>
+    <string name="details_history_no_apk">Aucun APK compatible avec cette version n\'est disponible.</string>
+</resources>

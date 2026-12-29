@@ -1,0 +1,11 @@
+<resources>
+    <string name="details_note_read_more">Leer más</string>
+    <string name="details_note_read_less">Leer menos</string>
+    <string name="details_history_show_more">Mostrar más (%1$d)</string>
+    <string name="details_history_show_less">Mostrar menos</string>
+    <string name="details_history_show_notes">Notas de la versión</string>
+    <string name="details_history_hide_notes">Ocultar notas</string>
+    <string name="details_history_loading">Cargando el historial de versiones…</string>
+    <string name="details_history_unavailable">El historial completo no está disponible en este momento.</string>
+    <string name="details_history_no_apk">No hay un APK correspondiente a esta versión.</string>
+</resources>

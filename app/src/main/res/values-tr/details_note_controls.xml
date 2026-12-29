@@ -1,0 +1,11 @@
+<resources>
+    <string name="details_note_read_more">Devamını oku</string>
+    <string name="details_note_read_less">Daha az göster</string>
+    <string name="details_history_show_more">Daha fazla göster (%1$d)</string>
+    <string name="details_history_show_less">Daha az göster</string>
+    <string name="details_history_show_notes">Sürüm notları</string>
+    <string name="details_history_hide_notes">Notları gizle</string>
+    <string name="details_history_loading">Sürüm geçmişi yükleniyor…</string>
+    <string name="details_history_unavailable">Sürüm geçmişinin tamamı şu anda kullanılamıyor.</string>
+    <string name="details_history_no_apk">Bu sürüm için eşleşen bir APK bulunmuyor.</string>
+</resources>

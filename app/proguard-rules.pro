@@ -38,3 +38,5 @@
 -keep class xyz.siwane.shizucorefetch.ui.screens.DetailsPrimaryActionsKt$* { *; }
 -keep class xyz.siwane.shizucorefetch.ui.screens.DetailsWhatsNewKt { *; }
 -keep class xyz.siwane.shizucorefetch.ui.screens.DetailsWhatsNewKt$* { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.DetailsAiControlsKt { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.DetailsAiControlsKt$* { *; }

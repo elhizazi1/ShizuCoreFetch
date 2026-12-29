@@ -1,0 +1,11 @@
+<resources>
+    <string name="details_note_read_more">और पढ़ें</string>
+    <string name="details_note_read_less">कम पढ़ें</string>
+    <string name="details_history_show_more">और दिखाएँ (%1$d)</string>
+    <string name="details_history_show_less">कम दिखाएँ</string>
+    <string name="details_history_show_notes">रिलीज़ नोट</string>
+    <string name="details_history_hide_notes">नोट छिपाएँ</string>
+    <string name="details_history_loading">रिलीज़ इतिहास लोड हो रहा है…</string>
+    <string name="details_history_unavailable">पूरा रिलीज़ इतिहास अभी उपलब्ध नहीं है।</string>
+    <string name="details_history_no_apk">इस रिलीज़ के लिए कोई उपयुक्त APK उपलब्ध नहीं है।</string>
+</resources>
