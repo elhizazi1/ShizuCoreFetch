@@ -7,4 +7,8 @@
     <string name="update_ignored_section">Yoksayılan güncellemeler</string>
     <string name="update_ignored_version">%1$s sürümü yoksayılıyor</string>
     <string name="update_ignored_all">Tüm güncellemeler yoksayılıyor</string>
+    <string name="update_manage_title">Güncellemeleri yönet</string>
+    <string name="update_manage_desc">Almak istediğiniz güncellemeleri seçin</string>
+    <string name="update_ignore_version_desc">Yalnızca %1$s sürümünü gizle. Yeni sürümler gösterilecek.</string>
+    <string name="update_ignore_all_desc">Yeniden etkinleştirene kadar bu uygulamanın tüm güncellemelerini gizle.</string>
 </resources>

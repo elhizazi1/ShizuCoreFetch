@@ -7,4 +7,8 @@
     <string name="update_ignored_section">Mises à jour ignorées</string>
     <string name="update_ignored_version">Version %1$s ignorée</string>
     <string name="update_ignored_all">Toutes les mises à jour sont ignorées</string>
+    <string name="update_manage_title">Gérer les mises à jour</string>
+    <string name="update_manage_desc">Choisissez les mises à jour à recevoir</string>
+    <string name="update_ignore_version_desc">Masque uniquement la version %1$s. Les versions suivantes apparaîtront.</string>
+    <string name="update_ignore_all_desc">Masque toutes les mises à jour de cette application jusqu’à leur réactivation.</string>
 </resources>

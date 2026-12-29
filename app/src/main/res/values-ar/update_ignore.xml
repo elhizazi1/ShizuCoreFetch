@@ -7,4 +7,8 @@
     <string name="update_ignored_section">التحديثات المتجاهلة</string>
     <string name="update_ignored_version">تم تجاهل الإصدار %1$s</string>
     <string name="update_ignored_all">تم تجاهل جميع التحديثات</string>
+    <string name="update_manage_title">إدارة التحديثات</string>
+    <string name="update_manage_desc">اختَر التحديثات التي تريد تلقيها</string>
+    <string name="update_ignore_version_desc">إخفاء الإصدار %1$s فقط. ستظهر الإصدارات الأحدث.</string>
+    <string name="update_ignore_all_desc">إخفاء جميع تحديثات هذا التطبيق حتى تستأنفها.</string>
 </resources>

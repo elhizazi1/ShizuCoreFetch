@@ -20,12 +20,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.InstallMobile
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Update
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -135,34 +137,58 @@ fun LibraryScreen(
                 SectionTitle(title = stringResource(id = R.string.lib_updates_title))
             }
             items(updateApps) { app ->
-                Column {
-                    AppListItem(app = app, mainViewModel = mainViewModel, onClick = { onAppClick(app) })
-                    UpdateIgnoreMenu(app, mainViewModel, Modifier.padding(horizontal = 8.dp))
-                }
+                AppListItem(
+                    app = app,
+                    mainViewModel = mainViewModel,
+                    showUpdateManagement = true,
+                    onClick = { onAppClick(app) }
+                )
             }
         }
 
         if (ignoredUpdates.isNotEmpty()) {
             item { SectionTitle(title = stringResource(R.string.update_ignored_section)) }
             items(ignoredUpdates.values.sortedBy { it.packageName }, key = { "ignored:${it.packageName}" }) { rule ->
-                val title = allApps.firstOrNull { mainViewModel.libraryPackageOf(it) == rule.packageName }?.name
-                    ?: rule.packageName
+                val listedApp = allApps.firstOrNull { mainViewModel.libraryPackageOf(it) == rule.packageName }
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                 ) {
-                    Row(
+                    Column(
                         modifier = Modifier.fillMaxWidth().padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                            Text(IgnoredUpdateDescription(rule), style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            if (listedApp != null) {
+                                CatalogAppIcon(listedApp, Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)))
+                            } else {
+                                Box(
+                                    Modifier.size(48.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(14.dp)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(Icons.Default.Update, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                                }
+                            }
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(listedApp?.name ?: rule.packageName, style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold)
+                                Text(IgnoredUpdateDescription(rule), style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                         }
-                        TextButton(onClick = { mainViewModel.resumeUpdates(rule.packageName) }) {
-                            Text(stringResource(R.string.update_resume))
+                        OutlinedButton(
+                            onClick = { mainViewModel.resumeUpdates(rule.packageName) },
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.update_resume), fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }

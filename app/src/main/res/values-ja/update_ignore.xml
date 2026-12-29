@@ -7,4 +7,8 @@
     <string name="update_ignored_section">無視したアップデート</string>
     <string name="update_ignored_version">バージョン %1$s を無視中</string>
     <string name="update_ignored_all">すべてのアップデートを無視中</string>
+    <string name="update_manage_title">アップデートを管理</string>
+    <string name="update_manage_desc">受け取るアップデートを選択</string>
+    <string name="update_ignore_version_desc">バージョン %1$s だけを非表示にします。新しいバージョンは表示されます。</string>
+    <string name="update_ignore_all_desc">再開するまで、このアプリのすべてのアップデートを非表示にします。</string>
 </resources>

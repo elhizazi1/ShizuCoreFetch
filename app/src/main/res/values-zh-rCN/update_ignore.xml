@@ -7,4 +7,8 @@
     <string name="update_ignored_section">已忽略的更新</string>
     <string name="update_ignored_version">已忽略版本 %1$s</string>
     <string name="update_ignored_all">已忽略所有更新</string>
+    <string name="update_manage_title">管理更新</string>
+    <string name="update_manage_desc">选择您要接收的更新</string>
+    <string name="update_ignore_version_desc">仅隐藏版本 %1$s。新版本仍会显示。</string>
+    <string name="update_ignore_all_desc">隐藏此应用的所有更新，直到您恢复更新。</string>
 </resources>

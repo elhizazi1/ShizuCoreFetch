@@ -2093,6 +2093,7 @@ fun AppListItem(
     isShizukuGranted: Boolean = false,
     isSilentInstallEnabled: Boolean = true,
     preferredSource: String = "",
+    showUpdateManagement: Boolean = false,
     onClick: () -> Unit
 ) {
     val context = LocalContext.current
@@ -2256,6 +2257,10 @@ fun AppListItem(
                         iconLabel = stringResource(if (metrics.stars == null) R.string.catalog_card_stars_unavailable else R.string.catalog_card_github_stars)
                     )
                 }
+            }
+            if (showUpdateManagement && mainViewModel != null && installUiState == InstallUiState.Update) {
+                Spacer(Modifier.height(12.dp))
+                UpdateIgnoreMenu(app, mainViewModel, compact = true)
             }
         }
     }

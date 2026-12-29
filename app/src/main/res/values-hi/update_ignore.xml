@@ -7,4 +7,8 @@
     <string name="update_ignored_section">अनदेखा किए गए अपडेट</string>
     <string name="update_ignored_version">संस्करण %1$s अनदेखा किया गया</string>
     <string name="update_ignored_all">सभी अपडेट अनदेखा किए गए</string>
+    <string name="update_manage_title">अपडेट प्रबंधित करें</string>
+    <string name="update_manage_desc">चुनें कि आप कौन से अपडेट प्राप्त करना चाहते हैं</string>
+    <string name="update_ignore_version_desc">केवल संस्करण %1$s छिपाएँ। नए संस्करण दिखाई देंगे।</string>
+    <string name="update_ignore_all_desc">इस ऐप के सभी अपडेट तब तक छिपाएँ जब तक आप उन्हें फिर से शुरू न करें।</string>
 </resources>

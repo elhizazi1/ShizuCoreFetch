@@ -7,4 +7,8 @@
     <string name="update_ignored_section">Ignored updates</string>
     <string name="update_ignored_version">Version %1$s ignored</string>
     <string name="update_ignored_all">All updates ignored</string>
+    <string name="update_manage_title">Manage updates</string>
+    <string name="update_manage_desc">Choose which updates you receive</string>
+    <string name="update_ignore_version_desc">Hide version %1$s only. Newer versions will appear.</string>
+    <string name="update_ignore_all_desc">Hide all updates for this app until you resume them.</string>
 </resources>

@@ -7,4 +7,8 @@
     <string name="update_ignored_section">Ignorované aktualizace</string>
     <string name="update_ignored_version">Verze %1$s je ignorována</string>
     <string name="update_ignored_all">Všechny aktualizace jsou ignorovány</string>
+    <string name="update_manage_title">Spravovat aktualizace</string>
+    <string name="update_manage_desc">Vyberte, které aktualizace chcete dostávat</string>
+    <string name="update_ignore_version_desc">Skrýt pouze verzi %1$s. Novější verze se zobrazí.</string>
+    <string name="update_ignore_all_desc">Skrýt všechny aktualizace aplikace, dokud je neobnovíte.</string>
 </resources>

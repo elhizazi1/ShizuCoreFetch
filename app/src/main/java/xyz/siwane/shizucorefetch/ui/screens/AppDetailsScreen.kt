@@ -1046,7 +1046,7 @@ fun AppDetailsScreen(
                     if (mainViewModel != null &&
                         (actualInstallState == InstallUiState.Update || actualInstallState == InstallUiState.Open) &&
                         installUiState !is InstallUiState.Downloading && installUiState !is InstallUiState.Installing) {
-                        UpdateIgnoreMenu(app, mainViewModel, Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+                        UpdateIgnoreMenu(app, mainViewModel, Modifier.padding(horizontal = 24.dp).padding(top = 12.dp),
                             allowVersion = actualInstallState == InstallUiState.Update)
                     }
 
