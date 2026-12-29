@@ -414,10 +414,6 @@ fun AppDetailsScreen(
     val liveReleaseOverride = liveReleaseOverrides[app.appId]
     val selectedCatalogEdition = mainViewModel?.selectedCatalogEdition(app)
     val effectiveVersionTag = selectedCatalogEdition?.let { it.versionTag.ifBlank { it.versionName } } ?: app.versionTag
-    val sourceDestination = remember(app, selectedCatalogEdition) {
-        CatalogSourceAction.resolve(selectedCatalogEdition, app.releaseChoices, app.catalogListingSource,
-            app.catalogSourceUrl, app.apkUrl, app.packageName, app.repoOwner, app.repoName, app.htmlUrl)
-    }
 
     // نلتقطو أخطاء التحميل/التثبيت الجاية من DownloadInstallManager (اللي كيخدم
     // دابا برا هاد الشاشة) باش نعرضوها هنا بالضبط كيفما قبل.
@@ -920,19 +916,7 @@ fun AppDetailsScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
-                            if (effectiveDeveloper.isNotBlank()) {
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = effectiveDeveloper,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontWeight = FontWeight.SemiBold,
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(4.dp))
-                                        .clickable { showDeveloperProfile = true }
-                                        .padding(vertical = 2.dp)
-                                )
-                            }
+                            DetailsDeveloperLabel(effectiveDeveloper) { showDeveloperProfile = true }
                         }
                     }
 
@@ -960,97 +944,17 @@ fun AppDetailsScreen(
                         )
                     }
 
-                    val actionAccent = MaterialTheme.colorScheme.primary
-                    val showApkTint = downloadOnly && !playAction
-                    val apkButtonTint = actionAccent.copy(alpha = 0.16f)
-                    val onActionAccent = if (actionAccent.luminance() > 0.179f) Color.Black else Color.White
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 24.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        val isBusy = installUiState is InstallUiState.Downloading || installUiState is InstallUiState.Installing
-                        // An app that is installed on the device shows Open/Uninstall, even when this catalog entry can only be
-                        // downloaded (Beta, unconfirmed, or a Play listing). The download stays available as a second button below.
-                        val actionState = installUiState
-                        when (actionState) {
-                            is InstallUiState.Open, is InstallUiState.Update -> {
-                                val needsUpdate = actionState is InstallUiState.Update
-                                OutlinedButton(
-                                    onClick = { performUninstall() },
-                                    enabled = !isBusy,
-                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                    shape = RoundedCornerShape(16.dp),
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                                ) {
-                                    Text(text = stringResource(id = R.string.action_uninstall), color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
-                                }
-
-                                Button(
-                                    onClick = { if (needsUpdate) performInstall() else performOpen() },
-                                    enabled = !isBusy && (!needsUpdate || canGetApk),
-                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                    shape = RoundedCornerShape(16.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = when {
-                                            needsUpdate && showApkTint -> apkButtonTint
-                                            needsUpdate && !playAction -> MaterialTheme.colorScheme.tertiary
-                                            else -> actionAccent
-                                        },
-                                        contentColor = when {
-                                            needsUpdate && showApkTint -> MaterialTheme.colorScheme.onSurface
-                                            needsUpdate && !playAction -> MaterialTheme.colorScheme.onTertiary
-                                            else -> onActionAccent
-                                        }
-                                    )
-                                ) {
-                                    Text(text = stringResource(id = if (!needsUpdate) R.string.action_open else if (playAction) R.string.catalog_open_play else if (downloadOnly) R.string.catalog_download_apk else R.string.action_update), fontWeight = FontWeight.Bold)
-                                }
-                            }
-                            is InstallUiState.Downloading -> {
-                                DownloadProgressButton(
-                                    progress = actionState.progress,
-                                    modifier = Modifier.weight(2f).heightIn(min = 48.dp)
-                                )
-                            }
-                            else -> {
-                                Button(
-                                    onClick = { performInstall() },
-                                    enabled = !isBusy && canGetApk,
-                                    modifier = Modifier.weight(2f).heightIn(min = 48.dp),
-                                    shape = RoundedCornerShape(16.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (showApkTint) apkButtonTint else actionAccent,
-                                        contentColor = if (showApkTint) MaterialTheme.colorScheme.onSurface else onActionAccent
-                                    )
-                                ) {
-                                    val label = when (installUiState) {
-                                        is InstallUiState.Downloading -> "..."
-                                        is InstallUiState.Installing -> stringResource(R.string.notif_installing)
-                                        else -> stringResource(id = if (playAction) R.string.catalog_open_play else if (downloadOnly) R.string.catalog_download_apk else R.string.details_install)
-                                    }
-                                    Text(text = label, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp))
-                                }
-                            }
-                        }
-
-                        sourceDestination?.let { destination ->
-                            OutlinedButton(
-                                onClick = { openSafeUrl(context, destination.url) },
-                                modifier = Modifier.size(48.dp),
-                                contentPadding = PaddingValues(0.dp),
-                                shape = RoundedCornerShape(16.dp),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                            ) {
-                                CatalogSourceIcon(
-                                    destination.source, stringResource(catalogSourceLabel(destination.source)),
-                                    Modifier.size(20.dp), MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
+                    DetailsPrimaryActions(
+                        app = app,
+                        selectedCatalogEdition = selectedCatalogEdition,
+                        installUiState = installUiState,
+                        canGetApk = canGetApk,
+                        playAction = playAction,
+                        downloadOnly = downloadOnly,
+                        onInstall = { performInstall() },
+                        onOpen = { performOpen() },
+                        onUninstall = { performUninstall() }
+                    )
 
                     if (mainViewModel != null &&
                         (actualInstallState == InstallUiState.Update || actualInstallState == InstallUiState.Open) &&
