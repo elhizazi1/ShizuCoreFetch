@@ -35,7 +35,7 @@ android {
         create("foss") {
             versionName = "2.5.5-foss"
             dimension = "edition"
-            applicationIdSuffix = ".fdroid"
+            applicationId = "xyz.siwane.shizucorefetch.fdroid"
             buildConfigField("boolean", "COMMUNITY_ENABLED", "false")
             buildConfigField("boolean", "FOSS_EDITION", "true")
         }
@@ -46,7 +46,7 @@ android {
         minSdk = 24
         targetSdk = 37
         versionCode = 16
-        versionName = "2.5.5-beta.5"
+        versionName = "2.5.5"
         val staging = providers.gradleProperty("corefetchStaging").orElse("false").get().toBooleanStrict()
         if (staging) {
             listOf("corefetchWorkerUrl", "corefetchOAuthClientId", "corefetchReviewsRepo").forEach {

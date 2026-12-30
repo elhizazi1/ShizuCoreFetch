@@ -1,0 +1,5 @@
+2.5.5-foss
+
+- Dedicated FOSS edition without Firebase, Google Play Services, sign-in, reviews, ads, AI assistance or self-updates.
+- Improved GitHub and GitLab source links and localized release notes.
+- External APK downloads require explicit opt-in; catalog moderation remains supported.

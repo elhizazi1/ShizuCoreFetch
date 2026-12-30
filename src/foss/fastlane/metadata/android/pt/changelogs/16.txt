@@ -1,0 +1,5 @@
+2.5.5-foss
+
+- Edição FOSS sem Firebase, Serviços do Google Play, login, avaliações, anúncios, assistência de IA ou atualização do próprio aplicativo.
+- Melhorias nos links do GitHub e GitLab e nas notas de versão traduzidas.
+- Downloads de APKs externos exigem consentimento explícito; a moderação do catálogo permanece disponível.

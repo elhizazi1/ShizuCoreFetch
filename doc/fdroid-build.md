@@ -31,11 +31,19 @@ rm:
   - app/src/testStandard
   - app/google-services.json.example
   - gradle/standard-firebase.gradle
+  - fastlane
 prebuild:
   - sed -i '/com.google.gms:google-services:4.4.1/d' ../build.gradle.kts
+  - sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0'
+srclibs:
+  - reproducible-apk-tools@v0.3.0
+postbuild:
+  - mv $$OUT$$ unaligned.apk
+  - $$reproducible-apk-tools$$/zipalign.py --page-size 16 --pad-like-apksigner
+    --replace unaligned.apk $$OUT$$
 ```
 
-This removes only code excluded from the FOSS build, not code used by it. Release metadata must identify a real, published stable source tag and version; the repository should not claim F-Droid inclusion before review and acceptance.
+This removes only the standard-only code and listing metadata excluded from the FOSS build. The alignment step normalizes APK ZIP padding so F-Droid can verify the original upstream signature without changing the packaged code. The published 2.5.5 FOSS preview passed this reproducible-build check; see the [F-Droid review](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/65077). Release metadata must identify a real, published stable source tag and version; the repository should not claim F-Droid inclusion before review and acceptance.
 
 The catalog links to its original APK sources, including services such as GitHub and GitLab, and may present links to Google Play. Gemini explanations and their network transport are standard-only; FOSS does not contact the Gemini API. The catalog and other network services should be disclosed to distribution maintainers. No Google Services SDK is present in the FOSS build. External APK downloads require explicit opt-in, and the FOSS app's own update is handled by its distribution channel.
 

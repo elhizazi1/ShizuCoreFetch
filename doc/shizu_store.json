@@ -2,8 +2,8 @@
   "schema_version": 1,
   "app_name": "ShizuCoreFetch",
   "package_name": "xyz.siwane.shizucorefetch",
-  "version_name": "2.5.4",
-  "version_code": 15,
+  "version_name": "2.5.5",
+  "version_code": 16,
   "category": "System Tools",
   "short_description": "Discover Shizuku apps, check for updates, and manage APKs on Android.",
   "detailed_description": "ShizuCoreFetch is an independent, open-source Android app store and APK manager for discovering applications that work with Shizuku. It brings the CoreFetch catalog, release information, compatibility details and package-management tools together in one interface, without hosting third-party APKs. Downloads point to the original publishers and their official distribution sources.\n\n**Discover applications**\n• Explore apps indexed from GitHub, GitLab, F-Droid, IzzyOnDroid and Google Play where available. Browse categories, recent releases, stable and beta listings, search and filter results, and switch between horizontal shelves, a grid and a list. The catalog distinguishes mandatory, optional and secondary Shizuku integration based on available evidence.\n\n**Manage installations and updates**\n• Use Shizuku to install or update compatible APKs after starting the service and granting permission. Compare installed and published versions, check signing compatibility before updating, ignore a particular version or all future updates for an app, and restore those updates from the Library. Certain operations may require Android confirmation.\n• Save available APK variants in your Library, then open, share or remove downloaded files. Inspect release history to choose a version appropriate for your device.\n\n**Make informed choices**\n• View Android requirements, APK variants, declared permissions, license and source information, and available VirusTotal scan results. Developer-declared reproducible builds and proof links can be shown when supplied; these claims are not independently verified by CoreFetch. Scan results are guidance rather than a guarantee of safety. You always choose what to install.\n\n**Community and transparency**\n• Read public app reviews, share listings, suggest missing applications, and follow the project through GitHub and the community. The interface supports 13 languages and right-to-left layouts. The same catalog is available at https://corefetch.siwane.xyz/ for browsing without installing the app.\n\nShizuCoreFetch is distributed under GNU GPL v3. Android 7.0 or later is required; Shizuku must be running and authorized for the package-management actions that depend on it.",
@@ -14,7 +14,7 @@
   "requires_shizuku": true,
   "open_source": true,
   "store_issue_number": 1,
-  "changelog": "### 2.5.4\n\n- Important: v2.5.4 uses a new signing certificate. Back up important data, uninstall the older version, then install the new APK. This is a one-time migration.\n- Ignore an individual app version or all updates; resume updates from the Library.\n- Reproducible-build declarations and proof links are now supported in app details.\n- Improved Beta and Unconfirmed section loading, GitHub tags, and developer documentation.",
+  "changelog": "### 2.5.5\n\n- Corrected source icons and links for GitHub and GitLab, and improved release information.\n- Added a dedicated What's New section with localized release notes and compact AI explanation controls.\n- Added a separate FOSS edition and refined interface layouts and stability.",
   "tags": [
     "shizuku",
     "app-manager",
@@ -80,16 +80,16 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "أسعى لصناعة أدوات ذكية تمنح المستخدم تحكماً كاملاً في هاتفه. شكراً لدعمكم وثقتكم!",
       "developer_name": "جمال الحزازي",
-      "changelog": "### 2.5.4\n\n- تنبيه مهم: يستخدم الإصدار 2.5.4 شهادة توقيع جديدة. انسخ بياناتك المهمة احتياطيًا، ثم أزل الإصدار القديم وثبّت ملف APK الجديد. هذه الخطوة مطلوبة مرة واحدة فقط.\n- تجاهل إصدار محدد أو جميع تحديثات تطبيق، واستأنف التحديثات من المكتبة.\n- دعم عرض تصريحات قابلية إعادة البناء وروابط الإثبات في تفاصيل التطبيقات.\n- تحسين تحميل أقسام الإصدارات التجريبية وغير المؤكدة، ووسوم GitHub، وتوثيق المطورين."
+      "changelog": "### 2.5.5\n\n- تصحيح أيقونات وروابط المصادر في GitHub وGitLab وتحسين معلومات الإصدارات.\n- إضافة قسم «ما الجديد» مع ملاحظات مترجمة وأزرار مدمجة للشرح بالذكاء الاصطناعي.\n- إضافة نسخة FOSS مستقلة وتحسين تنسيق الواجهة واستقرار التطبيق."
     },
     "fr": {
       "category": "Outils système",
-      "short_description": "Découvrez les applications Shizuku et gérez leurs mises à jour et APK sur Android.",
+      "short_description": "Découvrez les apps Shizuku et gérez leurs APK et mises à jour sur Android.",
       "detailed_description": "ShizuCoreFetch est une boutique indépendante et open source d’applications Android, ainsi qu’un gestionnaire d’APK, conçu pour découvrir les apps compatibles avec Shizuku. Il réunit le catalogue CoreFetch, les informations sur les versions et la compatibilité, et les outils de gestion des applications. Il n’héberge pas les APK de tiers : les téléchargements renvoient aux sources officielles des éditeurs.\n\n**Découvrir des applications**\n• Explorez les applications indexées depuis GitHub, GitLab, F-Droid, IzzyOnDroid et Google Play, selon leur disponibilité. Parcourez les catégories, nouveautés, versions stables et bêta, recherchez et filtrez les résultats, puis choisissez entre rayons horizontaux, grille et liste. Le catalogue distingue les intégrations Shizuku obligatoires, facultatives et secondaires selon les éléments disponibles.\n\n**Gérer les installations et mises à jour**\n• Installez ou mettez à jour les APK compatibles via Shizuku après avoir démarré le service et accordé l’autorisation. Comparez les versions installées et publiées, vérifiez la compatibilité des signatures, ignorez une version précise ou toutes les futures mises à jour d’une application, puis réactivez-les dans la bibliothèque. Android peut demander une confirmation pour certaines opérations.\n• Conservez les APK dans votre bibliothèque, ouvrez-les, partagez-les ou supprimez les fichiers téléchargés. Consultez l’historique des versions pour choisir celle qui convient à votre appareil.\n\n**Choisir en connaissance de cause**\n• Vérifiez les exigences Android, les variantes APK, les autorisations déclarées, la licence, les informations sur le code source et les résultats VirusTotal disponibles. Les déclarations de builds reproductibles et leurs liens de preuve peuvent être présentés sans vérification indépendante par CoreFetch. Les résultats d’analyse sont indicatifs et ne garantissent pas la sécurité. Vous restez libre de choisir quoi installer.\n\n**Communauté et transparence**\n• Consultez les avis publics, partagez les fiches, proposez des applications manquantes et suivez le projet sur GitHub et au sein de la communauté. L’interface prend en charge 13 langues et les écritures de droite à gauche. Le catalogue est également accessible sans installation sur https://corefetch.siwane.xyz/.\n\nShizuCoreFetch est distribué sous licence GNU GPL v3 et nécessite Android 7.0 ou ultérieur. Shizuku doit être actif et autorisé pour les opérations de gestion de paquets qui en dépendent.",
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Concevoir des outils intelligents qui donnent aux utilisateurs le contrôle total de leurs appareils. Merci de votre confiance et de votre soutien !",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.4\n\n- Nouveau certificat de signature : sauvegardez vos données importantes, désinstallez l’ancienne version et installez le nouvel APK. Cette migration est unique.\n- Ignorez une version ou toutes les mises à jour ; réactivez-les dans la bibliothèque.\n- Affichage des déclarations de builds reproductibles et liens de preuve.\n- Chargement des sections bêta/non confirmées, sujets GitHub et documentation améliorés."
+      "changelog": "### 2.5.5\n\n- Correction des icônes et des liens GitHub et GitLab, et amélioration des informations de version.\n- Ajout d'une rubrique Nouveautés avec des notes de version traduites et des commandes d'explication par IA plus compactes.\n- Ajout d'une édition FOSS distincte, amélioration de l'interface et de la stabilité."
     },
     "es": {
       "category": "Herramientas del sistema",
@@ -98,7 +98,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Creando herramientas inteligentes que dan a los usuarios control total sobre sus dispositivos. ¡Gracias por tu confianza y apoyo!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.4\n\n- Nuevo certificado de firma: haz una copia de seguridad de tus datos importantes, desinstala la versión anterior e instala el nuevo APK. Solo una vez.\n- Ignora una versión o todas las actualizaciones de una app; reanúdalas desde la biblioteca.\n- Declaraciones de compilación reproducible y enlaces de prueba en los detalles.\n- Mejoras de carga, etiquetas de GitHub y documentación."
+      "changelog": "### 2.5.5\n\n- Se corrigieron los iconos y enlaces de GitHub y GitLab y se mejoró la información de las versiones.\n- Nueva sección Novedades con notas traducidas y controles compactos de explicación mediante IA.\n- Nueva edición FOSS independiente, con mejoras en el diseño y la estabilidad."
     },
     "pt": {
       "category": "Ferramentas do sistema",
@@ -107,7 +107,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Criando ferramentas inteligentes que dão aos usuários controle sobre seus dispositivos. Obrigado pela sua confiança e apoio!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.4\n\n- Novo certificado de assinatura: faça backup dos dados importantes, desinstale a versão anterior e instale o novo APK. Essa migração ocorre uma única vez.\n- Ignore uma versão ou todas as atualizações de um app; retome pela biblioteca.\n- Declarações de builds reproduzíveis e links de comprovação nos detalhes.\n- Melhorias no carregamento, tópicos do GitHub e documentação."
+      "changelog": "### 2.5.5\n\n- Correção dos ícones e links do GitHub e GitLab e melhoria das informações das versões.\n- Nova seção Novidades com notas traduzidas e controles compactos de explicação por IA.\n- Adição de uma edição FOSS independente e melhorias na interface e na estabilidade."
     },
     "ru": {
       "category": "Системные инструменты",
@@ -116,7 +116,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Создаём умные инструменты, дающие пользователям полный контроль над их устройствами. Спасибо за доверие и поддержку!",
       "developer_name": "Джамал Эль Хизази",
-      "changelog": "### 2.5.4\n\n- Важно: версия 2.5.4 использует новый сертификат подписи. Сохраните важные данные, удалите предыдущую версию и установите новый APK. Это необходимо сделать только один раз.\n- Игнорируйте отдельную версию или все обновления приложения; возобновляйте обновления из библиотеки.\n- В сведениях о приложениях могут отображаться заявления о воспроизводимых сборках и ссылки на подтверждение.\n- Улучшена загрузка бета-версий и неподтверждённых приложений, тем GitHub и документации."
+      "changelog": "### 2.5.5\n\n- Исправлены значки и ссылки GitHub и GitLab, улучшена информация о выпусках.\n- Добавлен раздел «Что нового» с локализованными примечаниями и компактными кнопками объяснения с помощью ИИ.\n- Добавлена отдельная версия FOSS, улучшены интерфейс и стабильность."
     },
     "hi": {
       "category": "सिस्टम टूल्स",
@@ -125,7 +125,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "ऐसे स्मार्ट उपकरण तैयार करना जो उपयोगकर्ताओं को उनके उपकरणों पर पूर्ण नियंत्रण दें। आपके विश्वास और समर्थन के लिए धन्यवाद!",
       "developer_name": "जमाल एल हिज़ाज़ी",
-      "changelog": "### 2.5.4\n\n- महत्वपूर्ण: संस्करण 2.5.4 नए साइनिंग प्रमाणपत्र का उपयोग करता है। अपने महत्वपूर्ण डेटा का बैकअप लें, पुराना संस्करण हटाएँ और नया APK इंस्टॉल करें। यह प्रक्रिया केवल एक बार आवश्यक है।\n- किसी ऐप के एक संस्करण या सभी अपडेट को अनदेखा करें; लाइब्रेरी से अपडेट फिर शुरू करें।\n- ऐप विवरण में पुनरुत्पाद्य बिल्ड की घोषणाएँ और प्रमाण के लिंक दिखाए जा सकते हैं।\n- बीटा और अपुष्ट अनुभागों की लोडिंग, GitHub टैग और डेवलपर दस्तावेज़ों में सुधार।"
+      "changelog": "### 2.5.5\n\n- GitHub और GitLab के स्रोत आइकन और लिंक ठीक किए गए तथा रिलीज़ की जानकारी बेहतर बनाई गई।\n- अनुवादित रिलीज़ नोट्स और छोटे AI स्पष्टीकरण बटन के साथ नया 'क्या नया है' अनुभाग।\n- अलग FOSS संस्करण जोड़ा गया और इंटरफ़ेस तथा स्थिरता में सुधार किया गया।"
     },
     "zh": {
       "category": "系统工具",
@@ -134,7 +134,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "打造让用户完全掌控设备的智能工具。感谢您的信任与支持！",
       "developer_name": "贾马尔·埃尔·希扎齐",
-      "changelog": "### 2.5.4\n\n- 重要：2.5.4 使用新的签名证书。请备份重要数据，卸载旧版本后再安装新版 APK。此迁移只需进行一次。\n- 可忽略应用的单个版本或所有更新，也可在库中恢复更新。\n- 应用详情支持显示可复现构建声明及证明链接。\n- 改进测试版及未确认应用的加载、GitHub 标签和开发者文档。"
+      "changelog": "### 2.5.5\n\n- 修正 GitHub 和 GitLab 来源图标及链接，改进版本信息。\n- 新增“更新内容”区域，支持本地化更新日志和紧凑的 AI 解读控件。\n- 新增独立 FOSS 版本，并优化界面布局和稳定性。"
     },
     "ja": {
       "category": "システムツール",
@@ -143,7 +143,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "ユーザーがデバイスを完全に制御できるスマートツールを開発しています。信頼とサポートに感謝します！",
       "developer_name": "ジャマル・エル・ヒザジ",
-      "changelog": "### 2.5.4\n\n- 重要：2.5.4 では新しい署名証明書を使用しています。重要なデータをバックアップし、旧バージョンをアンインストールしてから新しい APK をインストールしてください。この移行は一度だけ必要です。\n- 特定のバージョンまたはすべてのアップデートを無視し、ライブラリから再開できます。\n- アプリ詳細に再現可能なビルドの宣言と証明リンクを表示できるようになりました。\n- ベータ版と未確認セクションの読み込み、GitHub タグ、開発者向けドキュメントを改善しました。"
+      "changelog": "### 2.5.5\n\n- GitHub と GitLab のソースアイコンやリンクを修正し、リリース情報を改善しました。\n- 翻訳されたリリースノートとコンパクトな AI 解説ボタンを備えた「新機能」セクションを追加しました。\n- 独立した FOSS 版を追加し、画面レイアウトと安定性を改善しました。"
     },
     "tr": {
       "category": "Sistem Araçları",
@@ -152,7 +152,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Kullanıcılara cihazları üzerinde tam kontrol sağlayan akıllı araçlar üretiyoruz. Güveniniz ve desteğiniz için teşekkür ederiz!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.4\n\n- Yeni imzalama sertifikası: önemli verileri yedekleyin, eski sürümü kaldırın ve yeni APK’yi yükleyin. Yalnızca bir kez gereklidir.\n- Bir sürümü veya tüm güncellemeleri yoksayın; kitaplıktan yeniden etkinleştirin.\n- Uygulama ayrıntılarında yeniden üretilebilir derleme beyanları ve kanıt bağlantıları.\n- Yükleme, GitHub konuları ve belgelerde iyileştirmeler."
+      "changelog": "### 2.5.5\n\n- GitHub ve GitLab kaynak simgeleri ile bağlantıları düzeltildi, sürüm bilgileri iyileştirildi.\n- Yerelleştirilmiş sürüm notları ve kompakt yapay zekâ açıklama denetimleriyle Yenilikler bölümü eklendi.\n- Ayrı bir FOSS sürümü eklendi; arayüz düzeni ve kararlılık iyileştirildi."
     },
     "cs": {
       "category": "Systémové nástroje",
@@ -161,7 +161,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Vytváříme chytré nástroje, které uživatelům poskytují plnou kontrolu nad jejich zařízeními. Děkujeme za vaši důvěru a podporu!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.4\n\n- Důležité: verze 2.5.4 používá nový podpisový certifikát. Zálohujte důležitá data, odinstalujte starou verzi a nainstalujte nové APK. Tento krok je nutný pouze jednou.\n- Ignorujte konkrétní verzi nebo všechny aktualizace aplikace; aktualizace lze znovu povolit v knihovně.\n- Podrobnosti aplikací podporují prohlášení o reprodukovatelných sestaveních a odkazy na důkazy.\n- Vylepšeno načítání beta a nepotvrzených položek, témata GitHubu a dokumentace."
+      "changelog": "### 2.5.5\n\n- Opraveny ikony a odkazy zdrojů GitHub a GitLab a vylepšeny informace o vydáních.\n- Přidána sekce Co je nového s lokalizovanými poznámkami k vydání a kompaktním ovládáním vysvětlení pomocí AI.\n- Přidána samostatná edice FOSS, vylepšeno rozvržení rozhraní a stabilita."
     },
     "de": {
       "category": "Systemwerkzeuge",
@@ -170,7 +170,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Wir entwickeln intelligente Tools, die den Nutzern die volle Kontrolle über ihre Geräte geben. Danke für dein Vertrauen und deine Unterstützung!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.4\n\n- Neues Signaturzertifikat: Sichere wichtige Daten, deinstalliere die alte Version und installiere die neue APK. Nur einmal erforderlich.\n- Ignoriere eine Version oder alle Updates einer App und lasse sie in der Bibliothek wieder zu.\n- Angaben zu reproduzierbaren Builds und Nachweislinks in den Details.\n- Verbessertes Laden, GitHub-Themen und Entwicklerdokumentation."
+      "changelog": "### 2.5.5\n\n- Quellsymbole und Links für GitHub und GitLab korrigiert sowie Versionsinformationen verbessert.\n- Neuer Bereich „Was ist neu?“ mit übersetzten Versionshinweisen und kompakten KI-Erklärfunktionen.\n- Separate FOSS-Ausgabe hinzugefügt und Oberfläche sowie Stabilität verbessert."
     },
     "it": {
       "category": "Strumenti di sistema",
@@ -179,7 +179,7 @@
       "banner_url": "https://shizucorefetch.siwane.xyz/assets/banner_main.png",
       "developer_message": "Creare strumenti intelligenti che diano agli utenti il pieno controllo sui propri dispositivi. Grazie per la fiducia e il supporto!",
       "developer_name": "Jamal El Hizazi",
-      "changelog": "### 2.5.4\n\n- Nuovo certificato di firma: esegui il backup dei dati importanti, disinstalla la versione precedente e installa il nuovo APK. Solo una volta.\n- Ignora una versione o tutti gli aggiornamenti di un’app; riprendili dalla libreria.\n- Dichiarazioni di build riproducibili e link di verifica nei dettagli.\n- Migliorati caricamento, tag GitHub e documentazione."
+      "changelog": "### 2.5.5\n\n- Corretti le icone e i collegamenti delle fonti GitHub e GitLab e migliorate le informazioni sulle versioni.\n- Aggiunta la sezione Novità con note localizzate e comandi compatti per le spiegazioni tramite IA.\n- Aggiunta un'edizione FOSS separata e migliorati l'interfaccia e la stabilità."
     }
   }
 }

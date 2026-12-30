@@ -1,0 +1,5 @@
+2.5.5-foss
+
+- Samostatná edice FOSS bez Firebase, služeb Google Play, přihlášení, recenzí, reklam, AI asistence či samoaktualizace.
+- Vylepšené odkazy na GitHub a GitLab a lokalizované poznámky k vydání.
+- Stahování externích APK vyžaduje výslovný souhlas; moderování katalogu zůstává podporováno.

@@ -1,0 +1,5 @@
+2.5.5-foss
+
+- Firebase, Google Play Hizmetleri, oturum açma, değerlendirmeler, reklamlar, yapay zekâ yardımı ve kendi kendini güncelleme içermeyen özel FOSS sürümü.
+- GitHub ve GitLab bağlantıları ile yerelleştirilmiş sürüm notları iyileştirildi.
+- Harici APK indirmeleri açık onay gerektirir; katalog denetimi desteklenmeye devam eder.

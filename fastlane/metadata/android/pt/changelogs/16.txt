@@ -1,0 +1,5 @@
+### 2.5.5
+
+- Correção dos ícones e links do GitHub e GitLab e melhoria das informações das versões.
+- Nova seção Novidades com notas traduzidas e controles compactos de explicação por IA.
+- Adição de uma edição FOSS independente e melhorias na interface e na estabilidade.

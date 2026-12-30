@@ -13,7 +13,7 @@
 
 ## About Shizu CoreFetch
 
-**Source version: 2.5.4 (version code 15) · Android 7.0 (API 24) or later**
+**Source version: 2.5.5 (version code 16) · Android 7.0 (API 24) or later**
 
 Shizu CoreFetch uses the shared **CoreFetch catalog** to help users discover Shizuku-compatible apps and manage APKs on Android. The release badge above shows the latest published APK; the source version may be newer. See [Releases](https://github.com/elhizazi1/ShizuCoreFetch/releases) for the latest available downloads and release notes.
 

@@ -1,0 +1,5 @@
+### 2.5.5
+
+- Opraveny ikony a odkazy zdrojů GitHub a GitLab a vylepšeny informace o vydáních.
+- Přidána sekce Co je nového s lokalizovanými poznámkami k vydání a kompaktním ovládáním vysvětlení pomocí AI.
+- Přidána samostatná edice FOSS, vylepšeno rozvržení rozhraní a stabilita.

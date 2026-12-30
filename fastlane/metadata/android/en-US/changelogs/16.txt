@@ -1,0 +1,5 @@
+### 2.5.5
+
+- Corrected source icons and links for GitHub and GitLab, and improved release information.
+- Added a dedicated What's New section with localized release notes and compact AI explanation controls.
+- Added a separate FOSS edition and refined interface layouts and stability.

@@ -1,3 +1,16 @@
-Esplora il catalogo CoreFetch su Android. Usa la ricerca e i filtri per trovare le app compatibili con Shizuku. Consulta le note di rilascio, le varianti APK e le autorizzazioni richieste, quando disponibili.
+ShizuCoreFetch è uno store di applicazioni Android indipendente e open source, nonché un gestore di APK progettato per scoprire le app compatibili con Shizuku. Riunisce il catalogo CoreFetch, le informazioni su versioni e compatibilità e gli strumenti di gestione delle app in un'unica interfaccia. Non ospita APK di terze parti: i download rimandano alle fonti ufficiali dei rispettivi sviluppatori.
 
-Salva gli APK nella raccolta e usa Shizuku per installare o aggiornare le app compatibili. Puoi consultare il catalogo anche sul [sito CoreFetch](https://corefetch.siwane.xyz/).
+**Scopri applicazioni**
+• Esplora le app indicizzate da GitHub, GitLab, F-Droid, IzzyOnDroid e Google Play, quando disponibili. Consulta categorie, nuove versioni, release stabili e beta, usa ricerca e filtri e passa tra sezioni orizzontali, griglia ed elenco. Il catalogo distingue l'integrazione obbligatoria, facoltativa e secondaria di Shizuku in base alle evidenze disponibili.
+
+**Gestisci installazioni e aggiornamenti**
+• Installa o aggiorna APK compatibili con Shizuku dopo aver avviato il servizio e concesso l'autorizzazione. Confronta le versioni installate con quelle pubblicate, verifica la compatibilità delle firme, ignora una singola versione o tutti gli aggiornamenti futuri di un'app e riattivali dalla raccolta. Alcune operazioni possono richiedere una conferma di Android.
+• Salva gli APK nella raccolta, apri, condividi o elimina i file scaricati. Consulta la cronologia delle versioni per scegliere quella adatta al tuo dispositivo.
+
+**Scegli in modo consapevole**
+• Consulta requisiti Android, varianti APK, autorizzazioni dichiarate, licenza, informazioni sul codice sorgente e risultati VirusTotal disponibili. Le dichiarazioni degli sviluppatori relative alle build riproducibili e i link alle prove possono essere mostrati quando forniti, senza verifica indipendente da parte di CoreFetch. I risultati delle analisi sono indicativi, non una garanzia di sicurezza. Sei tu a decidere cosa installare.
+
+**Comunità e trasparenza**
+• Leggi le recensioni pubbliche, condividi le schede delle app, suggerisci applicazioni mancanti e segui il progetto su GitHub e nella community. L'interfaccia supporta 13 lingue e layout da destra a sinistra. Puoi consultare lo stesso catalogo senza installare l'app su https://corefetch.siwane.xyz/.
+
+ShizuCoreFetch è distribuito con licenza GNU GPL v3 e richiede Android 7.0 o successivi. Per le operazioni di gestione dei pacchetti che dipendono da Shizuku, il servizio deve essere attivo e autorizzato.

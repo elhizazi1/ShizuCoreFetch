@@ -1,3 +1,16 @@
-Android’de CoreFetch kataloğuna göz atın. Shizuku ile uyumlu uygulamaları bulmak için arama ve filtreleri kullanın. Varsa sürüm notlarını, APK seçeneklerini ve istenen izinleri inceleyin.
+ShizuCoreFetch, Shizuku ile uyumlu uygulamaları keşfetmek için geliştirilmiş bağımsız ve açık kaynaklı bir Android uygulama mağazası ve APK yöneticisidir. CoreFetch kataloğunu, sürüm ve uyumluluk bilgilerini ve uygulama yönetimi araçlarını tek arayüzde buluşturur. Üçüncü taraf APK'larını barındırmaz; indirme bağlantıları geliştiricilerin resmî dağıtım kaynaklarına yönlendirir.
 
-APK’ları kitaplığınızda saklayın ve uyumlu uygulamaları Shizuku ile yükleyin veya güncelleyin. Kataloğa [CoreFetch web sitesinden](https://corefetch.siwane.xyz/) de ulaşabilirsiniz.
+**Uygulamaları keşfedin**
+• Mevcut olduğunda GitHub, GitLab, F-Droid, IzzyOnDroid ve Google Play'den dizine alınan uygulamalara göz atın. Kategorileri, yeni sürümleri, kararlı ve beta sürümlerini inceleyin; arama ve filtreleri kullanın, yatay bölümler, ızgara ve liste görünümleri arasında geçiş yapın. Katalog, eldeki kanıtlara dayanarak zorunlu, isteğe bağlı ve ikincil Shizuku kullanımını ayırt eder.
+
+**Yükleme ve güncellemeleri yönetin**
+• Hizmeti başlatıp izin verdikten sonra Shizuku ile uyumlu APK'ları yükleyin veya güncelleyin. Yüklü ve yayımlanmış sürümleri karşılaştırın, imzaların uyumluluğunu kontrol edin, belirli bir sürümü veya bir uygulamanın gelecekteki tüm güncellemelerini yoksayın ve kitaplıktan yeniden etkinleştirin. Bazı işlemler Android onayı gerektirebilir.
+• APK'ları kitaplığa kaydedin, indirilen dosyaları açın, paylaşın veya silin. Cihazınıza uygun sürümü seçmek için sürüm geçmişini inceleyin.
+
+**Bilinçli seçim yapın**
+• Android gereksinimlerini, APK seçeneklerini, bildirilen izinleri, lisansı, kaynak kod bilgilerini ve mevcut VirusTotal sonuçlarını görüntüleyin. Geliştiricilerin yeniden üretilebilir derleme beyanları ve kanıt bağlantıları varsa gösterilebilir; CoreFetch bunları bağımsız olarak doğrulamaz. Tarama sonuçları yol göstericidir, güvenlik garantisi değildir. Ne yükleyeceğinize siz karar verirsiniz.
+
+**Topluluk ve şeffaflık**
+• Herkese açık yorumları okuyun, uygulama sayfalarını paylaşın, eksik uygulamaları önerin ve projeyi GitHub ile topluluktan takip edin. Arayüz 13 dili ve sağdan sola düzenleri destekler. Uygulamayı yüklemeden https://corefetch.siwane.xyz/ üzerinden aynı kataloğa erişebilirsiniz.
+
+ShizuCoreFetch GNU GPL v3 lisansıyla dağıtılır ve Android 7.0 veya üzerini gerektirir. Shizuku'ya bağlı paket yönetimi işlemleri için hizmetin çalışması ve izin verilmiş olması gerekir.
