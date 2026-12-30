@@ -33,6 +33,7 @@ android {
             buildConfigField("boolean", "FOSS_EDITION", "false")
         }
         create("foss") {
+            versionName = "2.5.5-foss"
             dimension = "edition"
             applicationIdSuffix = ".fdroid"
             buildConfigField("boolean", "COMMUNITY_ENABLED", "false")
