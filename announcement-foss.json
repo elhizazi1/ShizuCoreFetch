@@ -1,1 +1,24 @@
-{"announcements": []}
+{
+  "announcements": [
+    {
+      "id": 1,
+      "visible": true,
+      "type": "info",
+      "is_compact": false,
+      "is_outlined": true,
+      "en": "Welcome to ShizuCoreFetch FOSS 2.5.5. This independent edition keeps catalog discovery and APK management without account sign-in, ratings, comments, advertisements, AI assistance or Google libraries. Thank you for supporting free and open-source software.",
+      "ar": "مرحبًا بك في ShizuCoreFetch FOSS 2.5.5. تحتفظ هذه النسخة المستقلة باستكشاف الفهرس وإدارة ملفات APK دون تسجيل الدخول أو التقييمات أو التعليقات أو الإعلانات أو مساعد الذكاء الاصطناعي أو مكتبات Google. شكرًا لدعم البرمجيات الحرة ومفتوحة المصدر.",
+      "fr": "Bienvenue dans ShizuCoreFetch FOSS 2.5.5. Cette édition indépendante conserve la découverte du catalogue et la gestion des APK sans connexion à un compte, évaluations, commentaires, publicités, assistance IA ni bibliothèques Google. Merci de soutenir les logiciels libres et open source.",
+      "es": "Te damos la bienvenida a ShizuCoreFetch FOSS 2.5.5. Esta edición independiente conserva la exploración del catálogo y la gestión de APK sin inicio de sesión, valoraciones, comentarios, publicidad, asistencia de IA ni bibliotecas de Google. Gracias por apoyar el software libre y de código abierto.",
+      "pt": "Bem-vindo ao ShizuCoreFetch FOSS 2.5.5. Esta edição independente mantém a descoberta de aplicativos no catálogo e o gerenciamento de APKs sem login, avaliações, comentários, anúncios, assistência de IA ou bibliotecas do Google. Agradecemos pelo apoio ao software livre e de código aberto.",
+      "tr": "ShizuCoreFetch FOSS 2.5.5 sürümüne hoş geldiniz. Bu bağımsız sürüm, hesap girişi, puanlama, yorum, reklam, yapay zekâ yardımı veya Google kitaplıkları olmadan katalog keşfi ve APK yönetimi sunmaya devam eder. Özgür ve açık kaynak yazılımları desteklediğiniz için teşekkür ederiz.",
+      "cs": "Vítejte v ShizuCoreFetch FOSS 2.5.5. Tato samostatná edice zachovává procházení katalogu a správu APK bez přihlašování, hodnocení, komentářů, reklam, asistence AI nebo knihoven Google. Děkujeme za podporu svobodného softwaru s otevřeným zdrojovým kódem.",
+      "ja": "ShizuCoreFetch FOSS 2.5.5 へようこそ。この独立したエディションでは、アカウントへのログイン、評価、コメント、広告、AI アシスタント、Google ライブラリを使用せずに、カタログの閲覧や APK の管理ができます。自由でオープンソースのソフトウェアを応援していただきありがとうございます。",
+      "hi": "ShizuCoreFetch FOSS 2.5.5 में आपका स्वागत है। यह स्वतंत्र संस्करण खाता लॉगिन, रेटिंग, टिप्पणियों, विज्ञापनों, AI सहायता या Google लाइब्रेरी के बिना कैटलॉग में ऐप खोजने और APK प्रबंधन की सुविधा बनाए रखता है। मुक्त और ओपन-सोर्स सॉफ़्टवेयर का समर्थन करने के लिए धन्यवाद।",
+      "ru": "Добро пожаловать в ShizuCoreFetch FOSS 2.5.5. Эта самостоятельная редакция сохраняет поиск приложений в каталоге и управление APK без входа в аккаунт, оценок, комментариев, рекламы, ИИ-помощника и библиотек Google. Спасибо за поддержку свободного ПО с открытым исходным кодом.",
+      "zh": "欢迎使用 ShizuCoreFetch FOSS 2.5.5。此独立版本保留目录浏览与 APK 管理功能，不包含账号登录、评分、评论、广告、AI 助手或 Google 库。感谢您支持自由和开源软件。",
+      "de": "Willkommen bei ShizuCoreFetch FOSS 2.5.5. Diese eigenständige Edition bietet weiterhin App-Entdeckung im Katalog und APK-Verwaltung ohne Anmeldung, Bewertungen, Kommentare, Werbung, KI-Unterstützung oder Google-Bibliotheken. Vielen Dank für deine Unterstützung freier und quelloffener Software.",
+      "it": "Benvenuto in ShizuCoreFetch FOSS 2.5.5. Questa edizione indipendente mantiene la consultazione del catalogo e la gestione degli APK senza accesso all’account, valutazioni, commenti, pubblicità, assistenza IA o librerie Google. Grazie per sostenere il software libero e open source."
+    }
+  ]
+}
