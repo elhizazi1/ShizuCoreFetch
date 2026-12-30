@@ -1,10 +1,19 @@
 name: Android build
 
-run-name: Android build · ${{ inputs.build_type }}
+run-name: Android build · ${{ inputs.edition }} · ${{ inputs.build_type }}
 
 on:
   workflow_dispatch:
     inputs:
+      edition:
+        description: Select edition (auto follows the branch)
+        type: choice
+        required: true
+        default: auto
+        options:
+          - auto
+          - standard
+          - foss
       build_type:
         description: Select build output
         type: choice
@@ -23,8 +32,18 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    env:
+      COREFETCH_EDITION: ${{ inputs.edition == 'auto' && (github.ref_name == 'foss' && 'foss' || 'standard') || inputs.edition }}
 
     steps:
+      - name: Validate edition and branch
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_NAME" == foss && "$COREFETCH_EDITION" != foss ]]; then
+            echo "::error::The foss branch builds only the FOSS edition."
+            exit 1
+          fi
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -62,6 +81,7 @@ jobs:
           python-version: '3.12'
 
       - name: Firebase config
+        if: env.COREFETCH_EDITION == 'standard'
         shell: bash
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
@@ -94,28 +114,29 @@ jobs:
 
       - name: Test and build
         shell: bash
+        env:
+          BUILD_TYPE: ${{ inputs.build_type }}
         run: |
-          case "${{ inputs.build_type }}" in
-            debug)
-              TASKS="assembleDebug"
-              ;;
-            release)
-              TASKS="assembleRelease"
-              ;;
-            aab)
-              TASKS="bundleRelease"
-              ;;
-            all)
-              TASKS="assembleDebug assembleRelease bundleRelease"
-              ;;
-            *)
-              exit 1
-              ;;
+          case "$COREFETCH_EDITION" in standard|foss) ;; *) exit 2 ;; esac
+          variant="${COREFETCH_EDITION^}"
+          case "$BUILD_TYPE" in
+            debug) TASKS=("assemble${variant}Debug") ;;
+            release) TASKS=("assemble${variant}Release") ;;
+            aab) TASKS=("bundle${variant}Release") ;;
+            all) TASKS=("assemble${variant}Debug" "assemble${variant}Release" "bundle${variant}Release") ;;
+            *) exit 2 ;;
           esac
+          ./gradlew --no-daemon --stacktrace "-PcorefetchEdition=$COREFETCH_EDITION" \
+            "test${variant}DebugUnitTest" "${TASKS[@]}"
 
-          ./gradlew --no-daemon \
-            --stacktrace \
-            testDebugUnitTest $TASKS
+          if [[ "$COREFETCH_EDITION" == foss ]]; then
+            ./gradlew --no-daemon -PcorefetchEdition=foss :app:dependencies \
+              --configuration fossReleaseRuntimeClasspath > "$RUNNER_TEMP/foss-runtime.txt"
+            if grep -E 'com\.google\.(firebase|android\.gms)|kotlinx-coroutines-play-services' "$RUNNER_TEMP/foss-runtime.txt"; then
+              echo "FOSS build contains an excluded dependency."
+              exit 1
+            fi
+          fi
 
       - name: Sign and verify release artifacts
         if: inputs.build_type != 'debug'
@@ -133,24 +154,24 @@ jobs:
         if: inputs.build_type == 'debug' || inputs.build_type == 'all'
         uses: actions/upload-artifact@v4
         with:
-          name: ShizuCoreFetch-Debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: ${{ env.COREFETCH_EDITION == 'foss' && 'ShizuCoreFetch-FOSS-Debug' || 'ShizuCoreFetch-Debug' }}
+          path: app/build/outputs/apk/${{ env.COREFETCH_EDITION }}/debug/*.apk
           if-no-files-found: error
 
       - name: Upload Release APK
         if: inputs.build_type == 'release' || inputs.build_type == 'all'
         uses: actions/upload-artifact@v4
         with:
-          name: ShizuCoreFetch-Release
-          path: signed-artifacts/app-release-sign.apk
+          name: ${{ env.COREFETCH_EDITION == 'foss' && 'ShizuCoreFetch-FOSS-Release' || 'ShizuCoreFetch-Release' }}
+          path: signed-artifacts/${{ env.COREFETCH_EDITION == 'foss' && 'app-foss.apk' || 'app-release-sign.apk' }}
           if-no-files-found: error
 
       - name: Upload Release AAB
         if: inputs.build_type == 'aab' || inputs.build_type == 'all'
         uses: actions/upload-artifact@v4
         with:
-          name: ShizuCoreFetch-AAB
-          path: signed-artifacts/app-release.aab
+          name: ${{ env.COREFETCH_EDITION == 'foss' && 'ShizuCoreFetch-FOSS-AAB' || 'ShizuCoreFetch-AAB' }}
+          path: signed-artifacts/${{ env.COREFETCH_EDITION == 'foss' && 'app-foss-release.aab' || 'app-release.aab' }}
           if-no-files-found: error
 
       - name: Upload test reports

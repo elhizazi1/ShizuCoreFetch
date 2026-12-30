@@ -69,6 +69,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -99,6 +101,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import xyz.siwane.shizucorefetch.R
+import xyz.siwane.shizucorefetch.BuildConfig
 import xyz.siwane.shizucorefetch.data.LibraryUpdatePolicy
 import xyz.siwane.shizucorefetch.ui.screens.ApkManagerScreen
 import xyz.siwane.shizucorefetch.ui.screens.AppDetailsScreen
@@ -304,6 +307,25 @@ fun MainScreen(
         }
     }
 
+    val showExternalConsent by mainViewModel.showExternalApkConsent.collectAsState()
+    if (BuildConfig.FOSS_EDITION && showExternalConsent) {
+        AlertDialog(
+            onDismissRequest = mainViewModel::dismissExternalApkConsent,
+            title = { Text(stringResource(R.string.foss_external_title)) },
+            text = { Text(stringResource(R.string.foss_external_notice)) },
+            confirmButton = {
+                TextButton(onClick = { mainViewModel.setExternalApkConsent(true) }) {
+                    Text(stringResource(R.string.foss_external_allow))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = mainViewModel::dismissExternalApkConsent) {
+                    Text(stringResource(R.string.foss_external_decline))
+                }
+            }
+        )
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
             topBar = {
@@ -312,6 +334,7 @@ fun MainScreen(
                     username = githubUsername,
                     avatarUrl = githubAvatarUrl,
                     onProfileClick = { showAuthSheet = true },
+                    showProfile = BuildConfig.COMMUNITY_ENABLED,
                     onInfoClick = { showInfoSheet = true },
                     languageCode = languageCode,
                     isOnline = isOnline
@@ -452,7 +475,7 @@ fun MainScreen(
             }
         }
 
-        if (showWebViewLogin) {
+        if (BuildConfig.COMMUNITY_ENABLED && showWebViewLogin) {
             CompositionLocalProvider(
                 LocalContext provides currentContext,
                 LocalConfiguration provides currentConfiguration,
@@ -478,7 +501,7 @@ fun MainScreen(
             }
         }
 
-        if (showAuthSheet) {
+        if (BuildConfig.COMMUNITY_ENABLED && showAuthSheet) {
             val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
             ModalBottomSheet(
                 onDismissRequest = { showAuthSheet = false },
@@ -845,6 +868,7 @@ fun HomeHeader(
     onInfoClick: () -> Unit,
     languageCode: String,
     isOnline: Boolean = true,
+    showProfile: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -937,37 +961,39 @@ fun HomeHeader(
                         )
                     }
                     
-                    Spacer(modifier = Modifier.width(10.dp))
-                    
-                    Box(
-                        modifier = Modifier
-                            .size(42.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
-                            .clickable { onProfileClick() },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        if (isLoggedIn && avatarUrl.isNotEmpty()) {
-                            AsyncImage(
-                                model = avatarUrl,
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.size(34.dp).clip(CircleShape)
-                            )
-                        } else if (isLoggedIn && username.isNotEmpty()) {
-                            Text(
-                                text = username.take(1).uppercase(),
-                                style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                        } else {
-                            Icon(
-                                imageVector = Icons.Default.AccountCircle,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(28.dp)
-                            )
+                    if (showProfile) {
+                        Spacer(modifier = Modifier.width(10.dp))
+
+                        Box(
+                            modifier = Modifier
+                                .size(42.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+                                .clickable { onProfileClick() },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (isLoggedIn && avatarUrl.isNotEmpty()) {
+                                AsyncImage(
+                                    model = avatarUrl,
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.size(34.dp).clip(CircleShape)
+                                )
+                            } else if (isLoggedIn && username.isNotEmpty()) {
+                                Text(
+                                    text = username.take(1).uppercase(),
+                                    style = MaterialTheme.typography.titleLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Default.AccountCircle,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(28.dp)
+                                )
+                            }
                         }
                     }
                 }

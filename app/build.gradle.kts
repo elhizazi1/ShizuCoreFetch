@@ -6,26 +6,55 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
     id("com.google.devtools.ksp") version "2.3.6" // أضفنا محرك KSP (تأكد من توافق الإصدار مع نسخة Kotlin لديك)
    
-    id("com.google.gms.google-services")
 }
+
+val edition = providers.gradleProperty("corefetchEdition").orElse("standard").get()
+require(edition in setOf("standard", "foss")) { "Unknown CoreFetch edition" }
+val fossBuild = edition == "foss"
+if (!fossBuild) apply(plugin = "com.google.gms.google-services")
 
 android {
     namespace = "xyz.siwane.shizucorefetch"
     compileSdk = 37
+    buildToolsVersion = "37.0.0"
+    // F-Droid verifies all APK signing blocks; omit Play-only encrypted dependency metadata.
+    if (fossBuild) {
+        dependenciesInfo {
+            includeInApk = false
+            includeInBundle = false
+        }
+    }
+
+    flavorDimensions += "edition"
+    productFlavors {
+        create("standard") {
+            dimension = "edition"
+            buildConfigField("boolean", "COMMUNITY_ENABLED", "true")
+            buildConfigField("boolean", "FOSS_EDITION", "false")
+        }
+        create("foss") {
+            dimension = "edition"
+            applicationIdSuffix = ".fdroid"
+            buildConfigField("boolean", "COMMUNITY_ENABLED", "false")
+            buildConfigField("boolean", "FOSS_EDITION", "true")
+        }
+    }
 
     defaultConfig {
         applicationId = "xyz.siwane.shizucorefetch"
         minSdk = 24
         targetSdk = 37
-        versionCode = 15
-        versionName = "2.5.5-beta.4"
+        versionCode = 16
+        versionName = "2.5.5-beta.5"
         val staging = providers.gradleProperty("corefetchStaging").orElse("false").get().toBooleanStrict()
         if (staging) {
             listOf("corefetchWorkerUrl", "corefetchOAuthClientId", "corefetchReviewsRepo").forEach {
                 require(providers.gradleProperty(it).isPresent) { "Missing staging property: $it" }
             }
-            val firebaseFile = project.file("google-services.json")
-            require(firebaseFile.isFile && !firebaseFile.readText().contains("\"shizucorefetch\"")) { "Independent Firebase configuration required" }
+            if (!fossBuild) {
+                val firebaseFile = project.file("google-services.json")
+                require(firebaseFile.isFile && !firebaseFile.readText().contains("\"shizucorefetch\"")) { "Independent Firebase configuration required" }
+            }
         }
         buildConfigField("boolean", "STAGING", staging.toString())
         // Worker origin. Production = https://corefetch.siwane.xyz. For testing the new store, gradle.properties sets
@@ -93,6 +122,14 @@ android {
     }
 }
 
+if (!fossBuild) apply(from = rootProject.file("gradle/standard-firebase.gradle"))
+
+androidComponents {
+    beforeVariants(selector().all()) { variant ->
+        variant.enable = variant.productFlavors.any { it.first == "edition" && it.second == edition }
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_11)
@@ -133,6 +170,8 @@ dependencies {
     implementation("io.coil-kt:coil-svg:2.6.0")
 
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
+    // Tink uses these Apache-2.0 annotations; they are not Google Play Services.
+    if (fossBuild) add("fossImplementation", "com.google.errorprone:error_prone_annotations:2.28.0")
 
     implementation("dev.rikka.shizuku:api:13.1.5")
     implementation("dev.rikka.shizuku:provider:13.1.5")
@@ -142,10 +181,7 @@ dependencies {
 
     implementation("androidx.webkit:webkit:1.11.0")
 
-    implementation(platform("com.google.firebase:firebase-bom:33.6.0"))
-    implementation("com.google.firebase:firebase-firestore-ktx")
-    implementation("com.google.firebase:firebase-auth-ktx")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
+
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")

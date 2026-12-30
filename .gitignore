@@ -22,3 +22,6 @@ __pycache__/
 *.pem
 *.key
 .env.*
+
+# Local Kotlin compiler state
+.kotlin/

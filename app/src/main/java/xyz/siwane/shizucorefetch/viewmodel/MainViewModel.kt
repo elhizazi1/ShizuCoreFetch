@@ -38,7 +38,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import okhttp3.FormBody
 import okhttp3.Request
@@ -169,10 +168,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _languageCode = MutableStateFlow(resolveInitialLanguage())
     val languageCode: StateFlow<String> = _languageCode.asStateFlow()
 
-    private val _isGithubLoggedIn = MutableStateFlow(tokenStore.hasToken())
+    private val _isGithubLoggedIn = MutableStateFlow(BuildConfig.COMMUNITY_ENABLED && tokenStore.hasToken())
     val isGithubLoggedIn: StateFlow<Boolean> = _isGithubLoggedIn.asStateFlow()
 
-    private val _isTokenActive = MutableStateFlow(tokenStore.hasToken())
+    private val _isTokenActive = MutableStateFlow(BuildConfig.COMMUNITY_ENABLED && tokenStore.hasToken())
     val isTokenActive: StateFlow<Boolean> = _isTokenActive.asStateFlow()
 
     private val _githubUsername = MutableStateFlow(prefs.getString("github_username", "") ?: "")
@@ -275,6 +274,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun checkForUpdates(onResult: (String, String?) -> Unit) {
+        // FOSS upgrades are managed by its distribution channel, not GitHub releases.
+        if (BuildConfig.FOSS_EDITION) return
         viewModelScope.launch {
             try {
                 val response = withContext(Dispatchers.IO) {
@@ -302,16 +303,37 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
 
     val isSilentInstallEnabled: StateFlow<Boolean> = MutableStateFlow(true)
+    private val _externalApkConsent = MutableStateFlow(!BuildConfig.FOSS_EDITION ||
+        prefs.getBoolean("foss_external_apk_consent_v1", false))
+    val externalApkConsent: StateFlow<Boolean> = _externalApkConsent.asStateFlow()
+    private val _showExternalApkConsent = MutableStateFlow(false)
+    val showExternalApkConsent: StateFlow<Boolean> = _showExternalApkConsent.asStateFlow()
+
+    fun requestExternalApkConsent() {
+        if (BuildConfig.FOSS_EDITION && !_externalApkConsent.value) _showExternalApkConsent.value = true
+    }
+
+    fun dismissExternalApkConsent() { _showExternalApkConsent.value = false }
+
+    fun setExternalApkConsent(allowed: Boolean) {
+        if (!BuildConfig.FOSS_EDITION) return
+        prefs.edit().putBoolean("foss_external_apk_consent_v1", allowed).apply()
+        _externalApkConsent.value = allowed
+        _showExternalApkConsent.value = false
+        if (!allowed) setAutoUpdateMode(AutoUpdateMode.OFF)
+    }
+
     private val _autoUpdateMode = MutableStateFlow(
-        AutoUpdateMode.entries.firstOrNull { it.name == prefs.getString("auto_update_mode", null) } ?: AutoUpdateMode.OFF
+        if (BuildConfig.FOSS_EDITION && !_externalApkConsent.value) AutoUpdateMode.OFF
+        else AutoUpdateMode.entries.firstOrNull { it.name == prefs.getString("auto_update_mode", null) } ?: AutoUpdateMode.OFF
     )
     val autoUpdateMode: StateFlow<AutoUpdateMode> = _autoUpdateMode.asStateFlow()
-    private val _useCoreFetchInstallerName = MutableStateFlow(prefs.getBoolean("attribute_installs_to_corefetch", false))
+    private val _useCoreFetchInstallerName = MutableStateFlow(!BuildConfig.FOSS_EDITION && prefs.getBoolean("attribute_installs_to_corefetch", false))
     val useCoreFetchInstallerName: StateFlow<Boolean> = _useCoreFetchInstallerName.asStateFlow()
-    private val _bypassVerifier = MutableStateFlow(prefs.getBoolean("bypass_adb_verifier", false))
+    private val _bypassVerifier = MutableStateFlow(!BuildConfig.FOSS_EDITION && prefs.getBoolean("bypass_adb_verifier", false))
     /** Temporarily disables Play Protect's check of ADB-style (Shizuku) installs, restoring it afterwards. */
     val bypassVerifier: StateFlow<Boolean> = _bypassVerifier.asStateFlow()
-    private val _customInstallerPackage = MutableStateFlow(prefs.getString("custom_installer_package", "").orEmpty())
+    private val _customInstallerPackage = MutableStateFlow(if (BuildConfig.FOSS_EDITION) "" else prefs.getString("custom_installer_package", "").orEmpty())
     /** Manual installer package passed to `pm install -i`. Empty = this app's own package. */
     val customInstallerPackage: StateFlow<String> = _customInstallerPackage.asStateFlow()
     private val autoUpdateForeground = MutableStateFlow(false)
@@ -321,12 +343,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setAutoUpdateMode(mode: AutoUpdateMode) {
+        if (BuildConfig.FOSS_EDITION && mode != AutoUpdateMode.OFF && !_externalApkConsent.value) {
+            requestExternalApkConsent()
+            return
+        }
         prefs.edit().putString("auto_update_mode", mode.name).apply()
         _autoUpdateMode.value = mode
     }
 
     /** Saves the manual installer package. Returns false (and saves nothing) if the value is invalid. */
     fun setCustomInstallerPackage(value: String): Boolean {
+        if (BuildConfig.FOSS_EDITION) return false
         val clean = value.trim()
         if (clean.isNotEmpty() && !ApkFileManager.isValidInstallerPackage(clean)) return false
         prefs.edit().putString("custom_installer_package", clean).apply()
@@ -335,11 +362,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun setBypassVerifier(value: Boolean) {
+        if (BuildConfig.FOSS_EDITION) return
         prefs.edit().putBoolean("bypass_adb_verifier", value).apply()
         _bypassVerifier.value = value
     }
 
     fun setUseCoreFetchInstallerName(value: Boolean) {
+        if (BuildConfig.FOSS_EDITION) return
         prefs.edit().putBoolean("attribute_installs_to_corefetch", value).apply()
         _useCoreFetchInstallerName.value = value
     }
@@ -391,6 +420,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     /** يبدأ الاستماع الفوري لقائمة التطبيقات المحظورة. يُستدعى مرة وحدة عند بداية التطبيق. */
     fun startObservingModeration() {
+        if (!BuildConfig.COMMUNITY_ENABLED) return
         if (isObservingModeration) return
         isObservingModeration = true
         viewModelScope.launch {
@@ -871,6 +901,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private fun catalogApkAction(app: DummyApp, installed: Map<String, InstalledAppInfo>): CatalogApkPolicy.Action {
         val selection = selectEdition(app, installed) ?: return CatalogApkPolicy.Action.NONE
         val choice = selection.choice
+        // F-Droid manages upgrades to the FOSS package; don't offer a competing self-update.
+        if (BuildConfig.FOSS_EDITION && choice.packageName == getApplication<Application>().packageName) {
+            return CatalogApkPolicy.Action.NONE
+        }
         if (app.sectionKind == "provider" && providerInstallState(app, choice, installed) == InstallUiState.Update) {
             return CatalogApkPolicy.Action.INSTALL
         }
@@ -951,6 +985,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         automaticVersionCode: Long = 0L, downloadNetwork: android.net.Network? = null,
         shouldContinue: () -> Boolean = { true }
     ) {
+        if (BuildConfig.FOSS_EDITION) {
+            if (choice.packageName == getApplication<Application>().packageName) return
+            if (!_externalApkConsent.value) {
+                if (automaticVersionCode == 0L) requestExternalApkConsent()
+                return
+            }
+        }
         DownloadInstallManager.startInstall(
             context = getApplication<Application>(),
             appId = app.appId,
@@ -972,7 +1013,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             bypassVerifier = bypassVerifier.value,
             automaticVersionCode = automaticVersionCode,
             downloadNetwork = downloadNetwork,
-            shouldContinue = shouldContinue
+            shouldContinue = { shouldContinue() && (!BuildConfig.FOSS_EDITION || _externalApkConsent.value) }
         )
     }
 
@@ -1008,7 +1049,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     init {
-        if (tokenStore.hasToken()) {
+        if (BuildConfig.COMMUNITY_ENABLED && tokenStore.hasToken()) {
             viewModelScope.launch { refreshProfile() }
         }
 
@@ -1104,6 +1145,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun currentPendingState(): String = pendingState ?: ""
 
     fun completeGithubOAuth(code: String) {
+        if (!BuildConfig.COMMUNITY_ENABLED) return
         _authUiState.value = AuthUiState.Loading
         viewModelScope.launch {
             try {
@@ -1116,7 +1158,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 tokenStore.saveToken(token)
                 refreshProfile()
-                signInToFirebase(token)
+                xyz.siwane.shizucorefetch.data.CommunitySession.signIn(token)
                 _authUiState.value = AuthUiState.Idle
             } catch (e: Exception) {
                 _authUiState.value = AuthUiState.Error(e.message ?: "فشل تسجيل الدخول.")
@@ -1126,29 +1168,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private suspend fun signInToFirebase(githubToken: String) {
-        try {
-            val body = FormBody.Builder()
-                .add("action", "firebase_token")
-                .add("github_token", githubToken)
-                .build()
-            val request = Request.Builder()
-                .url(GitHubAuth.FIREBASE_TOKEN_EXCHANGE_URL)
-                .header("Accept", "application/json")
-                .post(body)
-                .build()
-            val customToken = withContext(Dispatchers.IO) {
-                NetworkModule.plainOkHttpClient.newCall(request).execute().use { response ->
-                    val bodyStr = response.body?.string() ?: return@use null
-                    if (!response.isSuccessful) return@use null
-                    val json = JSONObject(bodyStr)
-                    json.optString("firebase_token").ifBlank { null }
-                }
-            } ?: return
-            com.google.firebase.auth.FirebaseAuth.getInstance().signInWithCustomToken(customToken).await()
-        } catch (_: Exception) {
-        }
-    }
 
     fun cancelGithubOAuth() {
         pendingState = null
@@ -1156,6 +1175,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun loginWithPersonalToken(token: String) {
+        if (!BuildConfig.COMMUNITY_ENABLED) return
         if (token.isBlank()) return
         _authUiState.value = AuthUiState.Loading
         viewModelScope.launch {
@@ -1165,7 +1185,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     tokenStore.saveToken(token)
                     applyUser(resp.body()!!)
                     fetchUserRepos()
-                    signInToFirebase(token)
+                    xyz.siwane.shizucorefetch.data.CommunitySession.signIn(token)
                     _authUiState.value = AuthUiState.Idle
                 } else {
                     _authUiState.value = AuthUiState.Error("التوكن غير صالح أو ليس له صلاحيات كافية (HTTP ${resp.code()}).")
@@ -1305,6 +1325,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val ratingError: StateFlow<String?> = _ratingError.asStateFlow()
 
     fun observeAppRating(owner: String, repo: String) {
+        if (!BuildConfig.COMMUNITY_ENABLED) return
         ratingsJob?.cancel()
         _myRating.value = null
         _ratingError.value = null
@@ -1327,6 +1348,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun submitRating(app: DummyApp, stars: Int, installRequiredMessage: String) {
+        if (!BuildConfig.COMMUNITY_ENABLED) return
         if (_isSubmittingRating.value) return
         val username = _githubUsername.value
         if (username.isBlank()) {
@@ -1409,6 +1431,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun loadComments(appName: String, packageName: String, storeIssueNumber: Int = 0) {
+        if (!BuildConfig.COMMUNITY_ENABLED) return
         // فتح الشاشة كيستدعي هاد الدالة أكثر من مرة بنفس المعطيات (أكثر من LaunchedEffect): ما نعاودوش
         // نفس الطلب الثقيل (مسح كل الـ issues + التعليقات + الريأكشنات) ونحرقو حصة GitHub على الفاضي.
         if ("$appName|$packageName" == activeCommentsKey && storeIssueNumber == activeStoreIssueNumber &&
@@ -1559,6 +1582,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun postComment(appName: String, packageName: String, body: String) {
+        if (!BuildConfig.COMMUNITY_ENABLED) return
         val token = tokenStore.getToken()
         if (token.isNullOrBlank()) {
             _commentsError.value = "يجب تسجيل الدخول أولاً لنشر تعليق."
@@ -1725,6 +1749,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var isObservingBannedUsers = false
 
     fun startObservingBannedUsers() {
+        if (!BuildConfig.COMMUNITY_ENABLED) return
         if (isObservingBannedUsers) return
         isObservingBannedUsers = true
         viewModelScope.launch {
@@ -1733,6 +1758,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun refreshCommentPermissions() {
+        if (!BuildConfig.COMMUNITY_ENABLED) return
         if (moderationPermissionsJob?.isActive == true) return
         val token = tokenStore.getToken()
         if (token.isNullOrBlank() || BuildConfig.STAGING) {

@@ -1,0 +1,7 @@
+// Standard-edition runtime libraries only. Not evaluated by the FOSS build.
+dependencies {
+    standardImplementation platform('com.google.firebase:firebase-bom:33.6.0')
+    standardImplementation 'com.google.firebase:firebase-firestore-ktx'
+    standardImplementation 'com.google.firebase:firebase-auth-ktx'
+    standardImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0'
+}

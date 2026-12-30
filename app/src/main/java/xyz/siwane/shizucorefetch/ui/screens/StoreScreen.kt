@@ -192,6 +192,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import xyz.siwane.shizucorefetch.R
+import xyz.siwane.shizucorefetch.BuildConfig
 import xyz.siwane.shizucorefetch.data.CatalogReleaseChoice
 import androidx.compose.foundation.layout.requiredSize
 import xyz.siwane.shizucorefetch.data.CatalogPresentation
@@ -881,7 +882,8 @@ fun StoreScreen(
             try {
                 val client = OkHttpClient()
                 val timestamp = System.currentTimeMillis()
-                val targetUrl = "https://raw.githubusercontent.com/elhizazi1/ShizuCoreFetch/refs/heads/main/announcement.json?t=$timestamp"
+                val filename = if (BuildConfig.FOSS_EDITION) "announcement-foss.json" else "announcement.json"
+                val targetUrl = "https://raw.githubusercontent.com/elhizazi1/ShizuCoreFetch/refs/heads/main/$filename?t=$timestamp"
                 
                 val request = Request.Builder()
                     .url(targetUrl)
@@ -900,7 +902,7 @@ fun StoreScreen(
                                 val annJson = announcementsArray.optJSONObject(i) ?: continue
                                 
                                 if (annJson.optBoolean("visible", false)) {
-                                    val supportedLangs = listOf("en", "ar", "fr", "es", "pt", "tr", "cs", "ja", "hi", "ru", "zh")
+                                    val supportedLangs = listOf("en", "ar", "fr", "es", "pt", "tr", "cs", "ja", "hi", "ru", "zh", "de", "it")
                                     val messagesMap = mutableMapOf<String, String>()
                                     
                                     supportedLangs.forEach { lang ->

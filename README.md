@@ -43,6 +43,25 @@ Shizu CoreFetch uses the shared **CoreFetch catalog** to help users discover Shi
 | [**CoreFetch Community**](https://github.com/elhizazi1/CoreFetch-Community) | Suggest a missing Shizuku-compatible app for catalog review. |
 | [**Public catalog JSON**](https://corefetch.siwane.xyz/catalog.json) | Read the catalog data in structured form. |
 
+### Android editions
+
+Both editions share the same catalog, package management, installation and update controls, design and translations.
+
+| Edition | Community and advertising | Application ID |
+| :--- | :--- | :--- |
+| Standard | Sign-in, ratings, comments and approved sponsored placements | `xyz.siwane.shizucorefetch` |
+| FOSS | No sign-in, ratings, comments, sponsored placements, AI explanations or Firebase/Google Services libraries | `xyz.siwane.shizucorefetch.fdroid` |
+
+The FOSS build is intended for F-Droid review; its availability should be confirmed on the distribution platform before downloading. The separate package allows both editions to coexist without replacing or deleting an existing installation. External APK downloads in FOSS require explicit opt-in; its own app updates remain managed by its distribution source.
+
+The standard and FOSS builds are selected with `-PcorefetchEdition=standard` and `-PcorefetchEdition=foss`. To build unsigned FOSS from source with JDK 17 and Android SDK 37:
+
+```sh
+./gradlew -PcorefetchEdition=foss testFossDebugUnitTest assembleFossRelease
+```
+
+FOSS does not require a Firebase configuration, a signing secret or a bundled API key. See the [FOSS build and distribution guide](doc/fdroid-build.md). AI explanations are available only in the standard edition.
+
 ### Install or update on Android
 
 > **Important for v2.5.4:** the official APK uses a new signing certificate. Updating an installation signed with the previous certificate requires a one-time uninstall and reinstall. Back up important local data and files before uninstalling. See the [signing notice and certificate fingerprint](CHANGES-2.5.4.md#important-apk-signing-certificate-change).
@@ -54,7 +73,7 @@ Shizu CoreFetch uses the shared **CoreFetch catalog** to help users discover Shi
 After updating, open the Store and pull down once if the catalog hasn’t refreshed. You can change the interface language in Settings.
 
 <details>
-<summary><strong>Optional: explain descriptions or changelogs with Gemini</strong></summary>
+<summary><strong>Standard edition (optional): explain descriptions or changelogs with Gemini</strong></summary>
 
 Add your own **Gemini API key** in the app’s Settings to use the explanation button for supported descriptions and changelogs. Requests go directly to Google and depend on the Gemini service and your key’s quota. The original text is still available without Gemini.
 

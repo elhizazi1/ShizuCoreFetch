@@ -166,6 +166,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import xyz.siwane.shizucorefetch.R
+import xyz.siwane.shizucorefetch.BuildConfig
 import xyz.siwane.shizucorefetch.data.CatalogEditionPolicy
 import xyz.siwane.shizucorefetch.data.CatalogSourceAction
 import xyz.siwane.shizucorefetch.data.InstallUiState
@@ -429,10 +430,10 @@ fun AppDetailsScreen(
     // على الحصة (quota) ديالو. النتيجة كتتخزن فكاش محلي (AiDescriptionService) باش
     // ما يتعاودش نفس الطلب فـ كل مرة كيفتح فيها نفس التطبيق بنفس اللغة.
     val hasGeminiKey = remember(app.appId) {
-        xyz.siwane.shizucorefetch.data.GeminiKeyStore(context.applicationContext).hasKey()
+        !BuildConfig.FOSS_EDITION && xyz.siwane.shizucorefetch.data.GeminiKeyStore(context.applicationContext).hasKey()
     }
     val canAddMoreGeminiKeys = remember(app.appId) {
-        !xyz.siwane.shizucorefetch.data.GeminiKeyStore(context.applicationContext).hasReachedMax()
+        !BuildConfig.FOSS_EDITION && !xyz.siwane.shizucorefetch.data.GeminiKeyStore(context.applicationContext).hasReachedMax()
     }
     // إلا كان المستخدم مفعّل خيار "لغة النظام" فالإعدادات، الشرح كيتصيفط بلغة
     // الجهاز الحقيقية (realDeviceLanguage — بلا تأثر بلغة واجهة التطبيق، راجع
@@ -442,7 +443,7 @@ fun AppDetailsScreen(
     // بلا remember() هنا عمداً: كنحسبوها فكل recomposition (تكلفتها زهيدة —
     // غير قراءة SharedPreferences) باش التبديل فالإعدادات يتفعل فوراً حتى لو
     // languageCode ديال التطبيق ماتبدلش.
-    val aiTargetLanguage = run {
+    val aiTargetLanguage = if (BuildConfig.FOSS_EDITION) languageCode else run {
         val prefs = xyz.siwane.shizucorefetch.data.AiPreferences(context.applicationContext)
         if (prefs.useSystemLanguage()) {
             xyz.siwane.shizucorefetch.data.realDeviceLanguage().takeIf { it.isNotBlank() } ?: languageCode
@@ -457,7 +458,7 @@ fun AppDetailsScreen(
     var showAiDescription by remember(app.appId, aiTargetLanguage, effectiveDescription) { mutableStateOf(false) }
 
     fun requestAiDescription(forceRefresh: Boolean = false) {
-        if (isAiLoading) return
+        if (BuildConfig.FOSS_EDITION || isAiLoading) return
         isAiLoading = true
         coroutineScope.launch {
             val result = xyz.siwane.shizucorefetch.data.AiDescriptionService.generate(
@@ -501,9 +502,11 @@ fun AppDetailsScreen(
         coroutineScope.launch {
             try {
                 vm.refreshStoreApps()
-                vm.loadComments(app.name, reviewPackageName)
-                if (app.repoOwner.isNotBlank() && app.repoName.isNotBlank()) {
-                    vm.observeAppRating(app.repoOwner, app.repoName)
+                if (BuildConfig.COMMUNITY_ENABLED) {
+                    vm.loadComments(app.name, reviewPackageName)
+                    if (app.repoOwner.isNotBlank() && app.repoName.isNotBlank()) {
+                        vm.observeAppRating(app.repoOwner, app.repoName)
+                    }
                 }
             } finally {
                 isPullRefreshing = false
@@ -536,7 +539,7 @@ fun AppDetailsScreen(
     val adsPackage = selectedCatalogEdition?.packageName ?: app.packageName
     var effectiveAds by remember(adsPackage) { mutableStateOf(emptyList<xyz.siwane.shizucorefetch.data.StoreAdItem>()) }
     LaunchedEffect(adsPackage) {
-        effectiveAds = withContext(Dispatchers.IO) {
+        if (!BuildConfig.FOSS_EDITION) effectiveAds = withContext(Dispatchers.IO) {
             xyz.siwane.shizucorefetch.data.CoreFetchAds.load(adsPackage)
         }
     }
@@ -587,9 +590,11 @@ fun AppDetailsScreen(
 
     LaunchedEffect(app.repoOwner, app.repoName, reviewPackageName, isGithubLoggedIn) {
         // بلا شرط على packageName لنفس السبب: التصفية غادي توقع فداخل loadComments نفسها.
-        mainViewModel?.loadComments(app.name, reviewPackageName)
-        if (app.repoOwner.isNotBlank() && app.repoName.isNotBlank()) {
-            mainViewModel?.observeAppRating(app.repoOwner, app.repoName)
+        if (BuildConfig.COMMUNITY_ENABLED) {
+            mainViewModel?.loadComments(app.name, reviewPackageName)
+            if (app.repoOwner.isNotBlank() && app.repoName.isNotBlank()) {
+                mainViewModel?.observeAppRating(app.repoOwner, app.repoName)
+            }
         }
     }
 
@@ -1155,6 +1160,7 @@ fun AppDetailsScreen(
                         }
                     }
 
+                    if (BuildConfig.COMMUNITY_ENABLED) {
                     Spacer(modifier = Modifier.height(32.dp))
                     Column(modifier = Modifier.padding(horizontal = 24.dp)) {
                         Text(text = stringResource(id = R.string.app_rating_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -1406,6 +1412,8 @@ fun AppDetailsScreen(
                                 }
                             }
                         }
+                    }
+
                     }
 
                     Spacer(modifier = Modifier.height(32.dp))

@@ -27,7 +27,8 @@ internal object CoreFetchCatalog {
     private val invalidAsset = Regex("(?:^|[._-])(?:debug|unsigned|test-only)(?=[._-]|$)", RegexOption.IGNORE_CASE)
 
     data class Snapshot(val generatedAt: String, val apps: List<StoreAppDto>, val hasSupplement: Boolean)
-    data class Base(val generatedAt: String, val apps: List<StoreAppDto>, val publishedPackages: Set<String>)
+    data class Base(val generatedAt: String, val apps: List<StoreAppDto>, val publishedPackages: Set<String>,
+        val blockedAppIds: Set<String> = emptySet())
 
     private fun supplemental(html: String?, generation: String): JSONObject? = if (generation.isEmpty()) null else html?.let {
         pendingMarker.find(it)?.groupValues?.get(1)?.let { body -> runCatching { JSONObject(body) }.getOrNull() }
@@ -63,10 +64,11 @@ internal object CoreFetchCatalog {
     fun decode(catalog: String, companionHtml: String?): Snapshot =
         mergeSupplement(decodeBase(catalog), companionHtml)
 
-    fun decodeBase(catalog: String): Base {
+    fun decodeBase(catalog: String, requireModeration: Boolean = false): Base {
         val data = JSONObject(catalog)
         require(data.optInt("schemaVersion") == 1) { "Unsupported CoreFetch catalog" }
         val generation = data.str("generatedAt")
+        val blocked = if (requireModeration) FossCatalogPolicy.blockedAppIds(data) else emptySet()
         val rawApps = data.getJSONArray("apps")
         val providers = data.optJSONArray("providers").objects(100).mapNotNull { card(it, "provider") }
             .distinctBy { it.id }.sortedBy { if (it.providerKind == "official") 0 else 1 }
@@ -88,7 +90,8 @@ internal object CoreFetchCatalog {
                 else if (first.repository.isBlank()) first.id else first.id + ":" + first.packageName
             first.copy(id = id, releaseChoices = ordered.flatMap { it.releaseChoices }.distinctBy { it.id })
         }
-        return Base(generation, (stableApps + providers).distinctBy { it.id }, stable.map { it.packageName }.toHashSet())
+        return Base(generation, FossCatalogPolicy.filter((stableApps + providers).distinctBy { it.id }, blocked),
+            stable.map { it.packageName }.toHashSet(), blocked)
     }
 
     fun mergeSupplement(base: Base, companionHtml: String?): Snapshot {
@@ -112,7 +115,9 @@ internal object CoreFetchCatalog {
             card.releaseChoices.isEmpty() &&
                 (card.repository.lowercase(Locale.ROOT) to card.packageName) in betaPackages
         }
-        return Snapshot(base.generatedAt, (base.apps + waiting + beta).distinctBy { it.id }.distinctBy { if (it.sectionKind == "pending") "p:" + it.packageName else it.id }, true)
+        val rows = (base.apps + waiting + beta).distinctBy { it.id }
+            .distinctBy { if (it.sectionKind == "pending") "p:" + it.packageName else it.id }
+        return Snapshot(base.generatedAt, FossCatalogPolicy.filter(rows, base.blockedAppIds), true)
     }
 
     /** (status, source, proof url) of an optional `reproducible` object, or null. Only "verified" and "declared" are accepted. */

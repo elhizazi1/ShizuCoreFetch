@@ -1,0 +1,10 @@
+<resources>
+    <string name="foss_edition_title">FOSS sürümü</string>
+    <string name="foss_edition_description">FOSS sürümünde oturum açma, puanlama, yorum ve sponsorlu içerik bulunmaz. Tam sürüm GitHub üzerinde mevcuttur. Yapay zekâ açıklamaları yalnızca standart sürümde bulunur.</string>
+    <string name="foss_project_link">Proje ve sürümler</string>
+    <string name="foss_external_permission">Harici APK dosyalarına izin ver</string>
+    <string name="foss_external_title">Harici uygulama indirmeleri</string>
+    <string name="foss_external_notice">CoreFetch, APK dosyalarını asıl yayıncılarından alır. F-Droid dışındaki indirmeler ve güncellemeler, platformun kabul ve derleme denetimlerinden geçmez. Kurulumdan önce kaynağı ve güvenlik bilgilerini inceleyin. İzin vermek indirmeyi başlatmaz. İzni ayarlardan geri alabilirsiniz.</string>
+    <string name="foss_external_allow">Harici APK dosyalarına izin ver</string>
+    <string name="foss_external_decline">Şimdi değil</string>
+</resources>

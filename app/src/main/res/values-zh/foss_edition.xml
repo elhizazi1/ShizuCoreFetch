@@ -1,0 +1,10 @@
+<resources>
+    <string name="foss_edition_title">FOSS 版本</string>
+    <string name="foss_edition_description">FOSS 版本不提供登录、评分、评论或赞助广告。完整版本可在 GitHub 获取。 AI 说明功能仅在标准版本中提供。</string>
+    <string name="foss_project_link">项目和版本</string>
+    <string name="foss_external_permission">允许外部 APK</string>
+    <string name="foss_external_title">下载外部应用</string>
+    <string name="foss_external_notice">CoreFetch 从原始发布者获取 APK。通过 F-Droid 之外的渠道下载和更新应用，不会经过 F-Droid 的收录及构建检查。安装前请核对来源和安全信息。授权不会启动下载，且可随时在设置中撤销。</string>
+    <string name="foss_external_allow">允许外部 APK</string>
+    <string name="foss_external_decline">暂不允许</string>
+</resources>
