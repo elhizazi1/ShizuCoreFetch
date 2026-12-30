@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uninstall_confirm_message">Удалить %1$s? Это действие может безвозвратно удалить приложение и его данные.</string>
+    <string name="apk_saved_version">Сохранённый APK: %1$s</string>
+    <string name="apk_installed_version">Установленная версия: %1$s</string>
+    <string name="provider_official_shizuku_short">Официальная служба Shizuku от RikkaApps.</string>
+    <string name="provider_official_shizuku_long">Позволяет совместимым приложениям Android запрашивать дополнительные права через Shizuku. Можно следить за состоянием службы и просматривать приложения, получившие разрешение.</string>
+</resources>

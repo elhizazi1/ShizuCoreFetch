@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uninstall_confirm_message">%1$s をアンインストールしますか？アプリとそのデータが完全に削除される場合があります。</string>
+    <string name="apk_saved_version">保存済み APK：%1$s</string>
+    <string name="apk_installed_version">インストール済み：%1$s</string>
+    <string name="provider_official_shizuku_short">RikkaApps の公式 Shizuku サービスです。</string>
+    <string name="provider_official_shizuku_long">対応する Android アプリが Shizuku サービスを通じて追加の権限を要求できます。サービスの状態と許可したアプリを確認できます。</string>
+</resources>

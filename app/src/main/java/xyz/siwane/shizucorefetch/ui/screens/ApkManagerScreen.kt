@@ -44,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -54,6 +55,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -64,6 +68,8 @@ import kotlinx.coroutines.withContext
 import xyz.siwane.shizucorefetch.R
 import xyz.siwane.shizucorefetch.apkmanager.ApkFileInfo
 import xyz.siwane.shizucorefetch.apkmanager.ApkFileManager
+import xyz.siwane.shizucorefetch.apkmanager.SavedApkAction
+import xyz.siwane.shizucorefetch.apkmanager.savedApkAction
 
 @Composable
 fun ApkManagerScreen(
@@ -77,6 +83,14 @@ fun ApkManagerScreen(
 
     var reloadGeneration by remember { mutableStateOf(0) }
     fun reloadFiles() { reloadGeneration++ }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) reloadFiles()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
 
     LaunchedEffect(reloadGeneration) {
         isLoading = true
@@ -206,7 +220,12 @@ private fun ApkFileCard(apk: ApkFileInfo, onOpenFolder: () -> Boolean, onDeleted
     var showDeleteConfirmDialog by remember { mutableStateOf(false) }
 
     val shareApkTitle = stringResource(id = R.string.chooser_share_apk)
-    val installText = stringResource(id = if (currentApk.isInstalled) R.string.apk_manager_open else R.string.apk_manager_install)
+    val action = savedApkAction(currentApk.isInstalled, currentApk.versionCode, currentApk.installedVersionCode)
+    val installText = stringResource(id = when (action) {
+        SavedApkAction.OPEN -> R.string.apk_manager_open
+        SavedApkAction.UPDATE -> R.string.action_update
+        SavedApkAction.INSTALL -> R.string.apk_manager_install
+    })
 
     val deleteDialogTitle = stringResource(id = R.string.apk_delete_dialog_title)
     val deleteDialogMsg = stringResource(id = R.string.apk_delete_dialog_msg, currentApk.appLabel ?: currentApk.fileName)
@@ -250,8 +269,18 @@ private fun ApkFileCard(apk: ApkFileInfo, onOpenFolder: () -> Boolean, onDeleted
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    val savedVersion = currentApk.versionName ?: currentApk.versionCode?.toString()
+                    if (!savedVersion.isNullOrBlank()) {
+                        Text(stringResource(R.string.apk_saved_version, savedVersion),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    val installedVersion = currentApk.installedVersionName ?: currentApk.installedVersionCode?.toString()
+                    if (currentApk.isInstalled && !installedVersion.isNullOrBlank()) {
+                        Text(stringResource(R.string.apk_installed_version, installedVersion),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
-                
+
                 Spacer(modifier = Modifier.width(12.dp))
                 
                 Box(
@@ -278,10 +307,18 @@ private fun ApkFileCard(apk: ApkFileInfo, onOpenFolder: () -> Boolean, onDeleted
                 Button(
                     onClick = {
                         val pkg = currentApk.packageName
-                        if (currentApk.isInstalled && pkg != null) {
-                            ApkFileManager.buildLaunchIntent(context, pkg)?.let { context.startActivity(it) }
-                        } else {
-                            context.startActivity(ApkFileManager.buildInstallIntent(context, currentApk))
+                        try {
+                            if (action == SavedApkAction.OPEN && pkg != null) {
+                                val launch = ApkFileManager.buildLaunchIntent(context, pkg)
+                                if (launch != null) context.startActivity(launch)
+                                else Toast.makeText(context, R.string.apk_manager_open_failed, Toast.LENGTH_SHORT).show()
+                            } else {
+                                // Android's package installer owns confirmation and verifies signer
+                                // and downgrade rules. This also works without Shizuku.
+                                context.startActivity(ApkFileManager.buildInstallIntent(context, currentApk))
+                            }
+                        } catch (_: Exception) {
+                            Toast.makeText(context, R.string.apk_manager_open_failed, Toast.LENGTH_SHORT).show()
                         }
                     },
                     shape = RoundedCornerShape(50),
@@ -289,7 +326,7 @@ private fun ApkFileCard(apk: ApkFileInfo, onOpenFolder: () -> Boolean, onDeleted
                     modifier = Modifier.height(36.dp)
                 ) {
                     Icon(
-                        imageVector = if (currentApk.isInstalled) Icons.AutoMirrored.Filled.OpenInNew else Icons.Default.InstallMobile,
+                        imageVector = if (action == SavedApkAction.OPEN) Icons.AutoMirrored.Filled.OpenInNew else Icons.Default.InstallMobile,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)
                     )

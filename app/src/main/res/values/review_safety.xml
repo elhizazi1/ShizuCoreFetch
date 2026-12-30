@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uninstall_confirm_message">Uninstall %1$s? This action may permanently remove the app and its data.</string>
+    <string name="apk_saved_version">Saved APK: %1$s</string>
+    <string name="apk_installed_version">Installed: %1$s</string>
+    <string name="provider_official_shizuku_short">The official Shizuku service from RikkaApps.</string>
+    <string name="provider_official_shizuku_long">Allows compatible Android apps to request additional privileges through the Shizuku service. You can monitor its status and review the apps you have authorized.</string>
+</resources>

@@ -235,7 +235,7 @@ class MainActivity : ComponentActivity() {
                         )
                         
                         // عرض رسالة الشفافية فقط إذا لم يوافق عليها سابقاً، وفقط بعد انتهاء نوافذ الصلاحيات
-                        if (showExplanationDialog && permissionsHandled) {
+                        if (BuildConfig.COMMUNITY_ENABLED && showExplanationDialog && permissionsHandled) {
                             AlertDialog(
                                 onDismissRequest = { /* يمنع إغلاق النافذة بالنقر خارجها لإجباره على القراءة */ },
                                 title = { 

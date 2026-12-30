@@ -471,7 +471,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val appLanguage = _languageCode.value
             val isArabic = appLanguage.substringBefore('-') == "ar"
             val presentation = withContext(Dispatchers.Default) {
-                val apps = dtoList.map { it.toDummyApp(languageIsArabic = isArabic, languageCode = appLanguage) }
+                val context = getApplication<Application>()
+                val providerLocale = android.content.res.Configuration(context.resources.configuration).apply {
+                    setLocale(java.util.Locale.forLanguageTag(appLanguage))
+                }
+                val providerResources = context.createConfigurationContext(providerLocale).resources
+                val apps = dtoList.map { dto ->
+                    val item = dto.toDummyApp(languageIsArabic = isArabic, languageCode = appLanguage)
+                    if (BuildConfig.FOSS_EDITION && item.sectionKind == "provider" && item.providerKind == "official" &&
+                        item.packageName == "moe.shizuku.privileged.api" &&
+                        item.repoOwner.equals("RikkaApps", true) && item.repoName.equals("Shizuku", true)) {
+                        item.copy(desc = providerResources.getString(R.string.provider_official_shizuku_short),
+                            longDescription = providerResources.getString(R.string.provider_official_shizuku_long))
+                    } else item
+                }
                 val categoriesInUse = apps.asSequence().filter { it.sectionKind != "provider" }
                     .flatMap { it.browseCategories.asSequence() }.toSet()
                 val categories = xyz.siwane.shizucorefetch.data.CatalogBrowseCategories.order.filter { it in categoriesInUse }
@@ -1025,8 +1038,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** يحذف تطبيق مثبت. العملية كتخدم فـ DownloadInstallManager بنفس منطق startInstall. */
-    fun uninstallApp(app: DummyApp) {
+    fun uninstallApp(app: DummyApp, confirmedPackage: String) {
         val pkg = resolvedPackageNameFor(app) ?: return
+        if (pkg != confirmedPackage) return
         if (!ApkFileManager.isSafeInstalledTarget(getApplication<Application>(), pkg)) return
         DownloadInstallManager.startUninstall(getApplication<Application>(), app.appId, pkg, isShizukuGranted.value)
     }

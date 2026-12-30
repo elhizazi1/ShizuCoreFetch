@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uninstall_confirm_message">%1$s को अनइंस्टॉल करें? इससे ऐप और उसका डेटा स्थायी रूप से हट सकता है।</string>
+    <string name="apk_saved_version">सहेजा गया APK: %1$s</string>
+    <string name="apk_installed_version">इंस्टॉल किया गया संस्करण: %1$s</string>
+    <string name="provider_official_shizuku_short">RikkaApps की आधिकारिक Shizuku सेवा।</string>
+    <string name="provider_official_shizuku_long">संगत Android ऐप Shizuku सेवा के माध्यम से अतिरिक्त विशेषाधिकार माँग सकते हैं। आप सेवा की स्थिति और अधिकृत ऐप देख सकते हैं।</string>
+</resources>

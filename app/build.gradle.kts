@@ -33,7 +33,8 @@ android {
             buildConfigField("boolean", "FOSS_EDITION", "false")
         }
         create("foss") {
-            versionName = "2.5.5-foss"
+            versionCode = 17
+            versionName = "2.5.6-foss"
             dimension = "edition"
             applicationId = "xyz.siwane.shizucorefetch.fdroid"
             buildConfigField("boolean", "COMMUNITY_ENABLED", "false")

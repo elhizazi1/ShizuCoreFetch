@@ -709,14 +709,14 @@ fun MainScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = localizedContext.getString(R.string.github_explanation_title),
+                            text = localizedContext.getString(if (BuildConfig.FOSS_EDITION) R.string.foss_edition_title else R.string.github_explanation_title),
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.padding(bottom = 16.dp).align(Alignment.Start)
                         )
                         Text(
-                            text = localizedContext.getString(R.string.github_explanation_body),
+                            text = localizedContext.getString(if (BuildConfig.FOSS_EDITION) R.string.foss_edition_description else R.string.github_explanation_body),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(bottom = 24.dp).align(Alignment.Start)

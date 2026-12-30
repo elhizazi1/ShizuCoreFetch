@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uninstall_confirm_message">卸载 %1$s？此操作可能会永久删除该应用及其数据。</string>
+    <string name="apk_saved_version">已保存的 APK：%1$s</string>
+    <string name="apk_installed_version">已安装版本：%1$s</string>
+    <string name="provider_official_shizuku_short">RikkaApps 提供的官方 Shizuku 服务。</string>
+    <string name="provider_official_shizuku_long">允许兼容的 Android 应用通过 Shizuku 服务请求额外权限。您可以查看服务状态及已授权的应用。</string>
+</resources>

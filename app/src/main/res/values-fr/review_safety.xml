@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uninstall_confirm_message">Désinstaller %1$s ? Cette action peut supprimer définitivement l’application et ses données.</string>
+    <string name="apk_saved_version">APK enregistré : %1$s</string>
+    <string name="apk_installed_version">Version installée : %1$s</string>
+    <string name="provider_official_shizuku_short">Le service Shizuku officiel de RikkaApps.</string>
+    <string name="provider_official_shizuku_long">Permet aux applications Android compatibles de demander des privilèges supplémentaires via Shizuku. Vous pouvez suivre son état et consulter les applications autorisées.</string>
+</resources>

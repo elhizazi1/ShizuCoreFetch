@@ -5,6 +5,8 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.os.IBinder
+import android.os.Handler
+import android.os.Looper
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import xyz.siwane.shizucorefetch.R
@@ -30,6 +32,9 @@ class DownloadForegroundService : Service() {
         // عداد بسيط لعدد العمليات الجارية حاليًا (ممكن تحميلات متزامنة لعدة
         // تطبيقات فنفس الوقت) — الخدمة كتوقف نفسها غير لما يوصل العداد للصفر.
         @Volatile private var activeCount = 0
+        private val mainHandler = Handler(Looper.getMainLooper())
+        // Only assigned after startForeground() on the main thread.
+        private var foregroundInstance: DownloadForegroundService? = null
 
         fun notifyOperationStarted(context: Context) {
             synchronized(this) { activeCount++ }
@@ -43,23 +48,34 @@ class DownloadForegroundService : Service() {
             }
         }
 
-        fun notifyOperationFinished(context: Context) {
-            val remaining = synchronized(this) {
-                activeCount = (activeCount - 1).coerceAtLeast(0)
-                activeCount
-            }
-            if (remaining == 0) {
-                try {
-                    context.stopService(Intent(context, DownloadForegroundService::class.java))
-                } catch (_: Exception) { }
-            }
+        fun notifyOperationFinished() {
+            synchronized(this) { activeCount = (activeCount - 1).coerceAtLeast(0) }
+            // A rapid failure can finish before Android calls onStartCommand.
+            // Never stop a pending foreground-service start from outside the service.
+            mainHandler.post { foregroundInstance?.stopIfIdle() }
         }
     }
 
+    private var latestStartId = 0
+
     override fun onBind(intent: Intent?): IBinder? = null
+
+    private fun stopIfIdle() {
+        synchronized(Companion) {
+            if (activeCount == 0 && latestStartId != 0) stopSelfResult(latestStartId)
+        }
+    }
+
+    override fun onDestroy() {
+        if (foregroundInstance === this) foregroundInstance = null
+        super.onDestroy()
+    }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startForeground(NOTIF_ID, buildNotification())
+        latestStartId = startId
+        foregroundInstance = this
+        stopIfIdle()
         // START_NOT_STICKY: إذا قتل النظام العملية رغم الخدمة الأمامية (نادر
         // جدًا)، ما فيش داعي نعاود تشغيل الخدمة بـ intent فارغ — التحميل نفسه
         // غايفقد فهاد الحالة القصوى، ومن الأحسن ما تعاودش السيرفيس روحها.

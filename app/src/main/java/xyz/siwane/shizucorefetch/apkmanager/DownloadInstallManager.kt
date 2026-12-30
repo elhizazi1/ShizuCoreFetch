@@ -319,7 +319,7 @@ object DownloadInstallManager {
             } finally {
                 privateFile?.delete()
                 setState(appId, null)
-                DownloadForegroundService.notifyOperationFinished(appContext)
+                DownloadForegroundService.notifyOperationFinished()
             }
         }
     }

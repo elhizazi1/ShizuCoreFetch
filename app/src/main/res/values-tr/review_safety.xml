@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uninstall_confirm_message">%1$s kaldırılsın mı? Bu işlem uygulamayı ve verilerini kalıcı olarak silebilir.</string>
+    <string name="apk_saved_version">Kaydedilen APK: %1$s</string>
+    <string name="apk_installed_version">Yüklü sürüm: %1$s</string>
+    <string name="provider_official_shizuku_short">RikkaApps tarafından sunulan resmî Shizuku hizmeti.</string>
+    <string name="provider_official_shizuku_long">Uyumlu Android uygulamalarının Shizuku üzerinden ek ayrıcalıklar istemesini sağlar. Hizmetin durumunu ve yetkilendirdiğiniz uygulamaları görebilirsiniz.</string>
+</resources>

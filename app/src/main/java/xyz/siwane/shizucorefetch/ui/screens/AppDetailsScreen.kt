@@ -289,6 +289,7 @@ fun AppDetailsScreen(
     val actualInstallStates by (mainViewModel?.settledInstallStates?.collectAsState() ?: remember { mutableStateOf(emptyMap<String, InstallUiState>()) })
     val actualInstallState = actualInstallStates[app.appId] ?: installUiState
     var actionError by remember(app.appId) { mutableStateOf<String?>(null) }
+    var pendingUninstallPackage by remember(app.appId) { mutableStateOf<String?>(null) }
     var savedApk by remember(app.appId) { mutableStateOf(false) }
     var commentText by remember { mutableStateOf("") }
     val coroutineScope = rememberCoroutineScope()
@@ -363,7 +364,7 @@ fun AppDetailsScreen(
     }
 
     fun performUninstall() {
-        mainViewModel?.uninstallApp(app)
+        pendingUninstallPackage = mainViewModel?.resolvedPackageNameFor(app)
     }
 
     val languageCode by (mainViewModel?.languageCode?.collectAsState() ?: remember { mutableStateOf("ar") })
@@ -1689,6 +1690,31 @@ fun AppDetailsScreen(
 
             }
         }
+    }
+
+    pendingUninstallPackage?.let { packageName ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { pendingUninstallPackage = null },
+            icon = { Icon(Icons.Default.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+            title = { Text(stringResource(R.string.action_uninstall)) },
+            text = {
+                Column {
+                    Text(stringResource(R.string.uninstall_confirm_message, app.name))
+                    Spacer(Modifier.height(8.dp))
+                    Text(packageName, style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingUninstallPackage = null
+                    mainViewModel?.uninstallApp(app, packageName)
+                }) { Text(stringResource(R.string.action_uninstall), color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingUninstallPackage = null }) { Text(stringResource(R.string.action_cancel)) }
+            }
+        )
     }
 
     if (adUrlToConfirm != null) {

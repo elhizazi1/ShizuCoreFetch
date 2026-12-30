@@ -33,6 +33,7 @@ internal object PublicApkDownloads {
                 val info = pm.getPackageArchiveInfo(verifiedApk.absolutePath, 0)
                 if (info != null) {
                     val json = JSONObject().put("package", info.packageName).put("version", info.versionName)
+                    ApkFileManager.versionCode(info)?.let { json.put("versionCode", it) }
                     info.applicationInfo?.let {
                         it.sourceDir = verifiedApk.absolutePath
                         it.publicSourceDir = verifiedApk.absolutePath
@@ -120,14 +121,27 @@ internal object PublicApkDownloads {
                         }
                         fun label(key: String) = labels?.optString(key)?.takeIf { it.isNotBlank() && it != "null" }
                         val file = File(ApkFileManager.legacyDownloadDir(), name)
-                        val archive = if (labels == null && file.canRead()) {
-                            runCatching { context.packageManager.getPackageArchiveInfo(file.absolutePath, 0) }.getOrNull()
+                        val indexedCode = labels?.optLong("versionCode", 0L)?.takeIf { it > 0 }
+                        val archive = if (indexedCode == null || label("package") == null) {
+                            // Older saved APKs lack a numeric version index. Read that archive, not
+                            // its filename or a catalog version. If inaccessible, leave code unknown.
+                            val direct = if (file.canRead()) runCatching {
+                                context.packageManager.getPackageArchiveInfo(file.absolutePath, 0)
+                            }.getOrNull() else null
+                            direct ?: runCatching {
+                                resolver.openFileDescriptor(uri, "r")?.use { fd ->
+                                    context.packageManager.getPackageArchiveInfo("/proc/self/fd/${fd.fd}", 0)
+                                }
+                            }.getOrNull()
                         } else null
-                        val pkg = label("package") ?: archive?.packageName
+                        val pkg = archive?.packageName ?: label("package")
+                        val installed = pkg?.let { ApkFileManager.installedPackageInfo(context, it) }
+                        val archiveCode = ApkFileManager.versionCode(archive) ?: indexedCode
                         add(ApkFileInfo(file, name, ApkFileManager.formatFileSize(cursor.getLong(2)),
-                            pkg, label("label"), label("version") ?: archive?.versionName,
-                            pkg != null && ApkFileManager.isPackageInstalled(context, pkg),
-                            uri, cursor.getLong(3) * 1000L))
+                            pkg, label("label"), archive?.versionName ?: label("version"),
+                            installed != null, uri, cursor.getLong(3) * 1000L,
+                            versionCode = archiveCode, installedVersionName = installed?.versionName,
+                            installedVersionCode = ApkFileManager.versionCode(installed)))
                     }
                 }
             }.orEmpty()

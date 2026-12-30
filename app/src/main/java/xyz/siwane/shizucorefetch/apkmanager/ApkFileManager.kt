@@ -3,6 +3,8 @@ package xyz.siwane.shizucorefetch.apkmanager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.pm.PackageInfo
+import androidx.core.content.pm.PackageInfoCompat
 import android.net.Uri
 import android.os.Environment
 import androidx.core.content.FileProvider
@@ -18,7 +20,10 @@ data class ApkFileInfo(
     val versionName: String?,
     val isInstalled: Boolean,
     val publicUri: Uri? = null,
-    val modifiedAtMs: Long = file.lastModified()
+    val modifiedAtMs: Long = file.lastModified(),
+    val versionCode: Long? = null,
+    val installedVersionName: String? = null,
+    val installedVersionCode: Long? = null
 ) {
     val key: String get() = publicUri?.toString() ?: file.absolutePath
 }
@@ -62,11 +67,19 @@ object ApkFileManager {
                 }
             }
             val versionName = packageInfo?.versionName
-            val isInstalled = packageName != null && isPackageInstalled(context, packageName)
+            val installed = packageName?.let { installedPackageInfo(context, it) }
 
-            ApkFileInfo(file, file.name, formatFileSize(file.length()), packageName, appLabel, versionName, isInstalled)
+            ApkFileInfo(file, file.name, formatFileSize(file.length()), packageName, appLabel, versionName,
+                installed != null, versionCode = versionCode(packageInfo), installedVersionName = installed?.versionName,
+                installedVersionCode = versionCode(installed))
         }).sortedByDescending { it.modifiedAtMs }
     }
+
+    internal fun versionCode(info: PackageInfo?): Long? =
+        info?.let(PackageInfoCompat::getLongVersionCode)?.takeIf { it > 0 }
+
+    internal fun installedPackageInfo(context: Context, packageName: String): PackageInfo? =
+        runCatching { context.packageManager.getPackageInfo(packageName, 0) }.getOrNull()
 
     fun isPackageInstalled(context: Context, packageName: String): Boolean {
         return try {

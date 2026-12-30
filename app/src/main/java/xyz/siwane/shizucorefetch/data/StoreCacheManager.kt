@@ -12,11 +12,10 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrl
-import okhttp3.CacheControl
+import okhttp3.Cache
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.Response
-import okhttp3.Request
 import xyz.siwane.shizucorefetch.BuildConfig
 import xyz.siwane.shizucorefetch.network.NetworkModule
 import okio.buffer
@@ -38,8 +37,13 @@ class StoreCacheManager(context: Context) {
     private val lock = Mutex()
     private val publicationGuard = Any()
     @Volatile private var cacheGeneration = 0L
+    private val httpCatalogCache by lazy {
+        Cache(File(appContext.cacheDir, "corefetch_catalog_http_v1"), 40L * 1024 * 1024)
+    }
     private val catalogClient by lazy {
-        NetworkModule.plainOkHttpClient.newBuilder().followRedirects(false).followSslRedirects(false).build()
+        NetworkModule.plainOkHttpClient.newBuilder()
+            .cache(httpCatalogCache)
+            .followRedirects(false).followSslRedirects(false).build()
     }
     private val catalogOrigin = CoreFetchCatalog.ORIGIN.toHttpUrl()
     @Volatile private var memoryCache: CachedCoreFetch? = null
@@ -88,8 +92,8 @@ class StoreCacheManager(context: Context) {
 
             try {
                 val decoded = refreshCoreFetch(
-                    loadCatalog = { fetch(CoreFetchCatalog.ENDPOINT, MAX_CATALOG, forceRefresh) },
-                    loadCompanion = { fetch(CoreFetchCatalog.SUPPLEMENT, MAX_COMPANION, forceRefresh) },
+                    loadCatalog = { fetch(CoreFetchCatalog.ENDPOINT, MAX_CATALOG) },
+                    loadCompanion = { fetch(CoreFetchCatalog.SUPPLEMENT, MAX_COMPANION) },
                     cachedGeneration = saved?.generatedAt,
                     cachedApps = saved?.apps,
                     cachedSupplementReady = saved?.hasSupplement == true,
@@ -102,7 +106,7 @@ class StoreCacheManager(context: Context) {
                 synchronized(publicationGuard) {
                     if (originalGeneration == cacheGeneration) {
                         if (saved == null || saved.generatedAt != next.generatedAt ||
-                            saved.hasSupplement != next.hasSupplement || saved.apps != next.apps) {
+                            saved.hasSupplement != next.hasSupplement || saved.apps != next.apps || !fresh) {
                             runCatching { writeDiskCache(next) }
                         }
                         memoryCache = next
@@ -122,14 +126,15 @@ class StoreCacheManager(context: Context) {
             cacheGeneration++
             memoryCache = null
             cacheFile.delete()
+            runCatching { httpCatalogCache.evictAll() }
         }
     }
 
-    private suspend fun fetch(endpoint: String, maxBytes: Long, force: Boolean): String =
+    private suspend fun fetch(endpoint: String, maxBytes: Long): String =
         suspendCancellableCoroutine { continuation ->
-            val request = Request.Builder().url(endpoint).apply {
-                if (force) cacheControl(CacheControl.FORCE_NETWORK)
-            }.build()
+            // max-age=0 still revalidates via If-None-Match/Last-Modified when a
+            // server-provided validator exists. OkHttp merges 304 with the cached body.
+            val request = catalogRevalidationRequest(endpoint)
             val call = catalogClient.newCall(request)
             call.timeout().timeout(if (endpoint == CoreFetchCatalog.SUPPLEMENT) 30L else 20L, TimeUnit.SECONDS)
             continuation.invokeOnCancellation { call.cancel() }

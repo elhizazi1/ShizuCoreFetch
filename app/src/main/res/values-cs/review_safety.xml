@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uninstall_confirm_message">Odinstalovat %1$s? Tato akce může trvale odstranit aplikaci i její data.</string>
+    <string name="apk_saved_version">Uložený APK: %1$s</string>
+    <string name="apk_installed_version">Nainstalovaná verze: %1$s</string>
+    <string name="provider_official_shizuku_short">Oficiální služba Shizuku od RikkaApps.</string>
+    <string name="provider_official_shizuku_long">Umožňuje kompatibilním aplikacím Androidu požadovat další oprávnění prostřednictvím Shizuku. Můžete sledovat stav služby a zobrazit povolené aplikace.</string>
+</resources>

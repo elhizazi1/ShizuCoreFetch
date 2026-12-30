@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uninstall_confirm_message">هل تريد إلغاء تثبيت %1$s؟ قد يؤدي هذا الإجراء إلى حذف التطبيق وبياناته نهائيًا.</string>
+    <string name="apk_saved_version">ملف APK المحفوظ: %1$s</string>
+    <string name="apk_installed_version">الإصدار المثبّت: %1$s</string>
+    <string name="provider_official_shizuku_short">الإصدار الرسمي لخدمة Shizuku من RikkaApps.</string>
+    <string name="provider_official_shizuku_long">يتيح لتطبيقات أندرويد المتوافقة طلب صلاحيات إضافية عبر خدمة Shizuku. يمكنك متابعة حالة الخدمة ومراجعة التطبيقات التي منحتها الإذن.</string>
+</resources>

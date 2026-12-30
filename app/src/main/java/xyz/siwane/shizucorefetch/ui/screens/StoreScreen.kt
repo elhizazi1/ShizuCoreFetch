@@ -1089,7 +1089,7 @@ fun StoreScreen(
         state = pullRefreshState,
         modifier = modifier.fillMaxSize(),
         indicator = {
-            PullToRefreshDefaults.LoadingIndicator(
+            if (!searchOpen) PullToRefreshDefaults.LoadingIndicator(
                 state = pullRefreshState,
                 isRefreshing = refreshing,
                 modifier = Modifier.align(Alignment.TopCenter).semantics {
@@ -1439,13 +1439,13 @@ fun StoreScreen(
                 onDismissRequest = { showInfoDialog = false },
                 title = {
                     Text(
-                        text = localizedContext.getString(R.string.github_explanation_title),
+                        text = localizedContext.getString(if (BuildConfig.FOSS_EDITION) R.string.foss_edition_title else R.string.github_explanation_title),
                         fontWeight = FontWeight.Bold
                     )
                 },
                 text = {
                     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                        Text(text = localizedContext.getString(R.string.github_explanation_body))
+                        Text(text = localizedContext.getString(if (BuildConfig.FOSS_EDITION) R.string.foss_edition_description else R.string.github_explanation_body))
                     }
                 },
                 confirmButton = {

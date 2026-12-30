@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uninstall_confirm_message">%1$s deinstallieren? Dadurch können die App und ihre Daten dauerhaft gelöscht werden.</string>
+    <string name="apk_saved_version">Gespeicherte APK: %1$s</string>
+    <string name="apk_installed_version">Installierte Version: %1$s</string>
+    <string name="provider_official_shizuku_short">Der offizielle Shizuku-Dienst von RikkaApps.</string>
+    <string name="provider_official_shizuku_long">Ermöglicht kompatiblen Android-Apps, über Shizuku zusätzliche Berechtigungen anzufordern. Du kannst den Status des Dienstes und die autorisierten Apps einsehen.</string>
+</resources>

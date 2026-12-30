@@ -1,0 +1,3 @@
+2.5.6-foss
+
+Confirmación antes de desinstalar aplicaciones y sus datos. Correcciones del servicio de descarga, accesos directos e información FOSS, actualizaciones de APK guardados, caché del catálogo, indicador de búsqueda y descripción oficial de Shizuku.
