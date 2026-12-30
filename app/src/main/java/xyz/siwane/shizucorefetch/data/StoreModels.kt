@@ -83,7 +83,8 @@ data class StoreAppDto(
     val catalogSourceType: String = "",
     val catalogListingSource: String = "",
     val catalogLicense: String = "",
-    val catalogDeveloperProfile: StoreDeveloperInfo? = null
+    val catalogDeveloperProfile: StoreDeveloperInfo? = null,
+    val catalogSourceUrl: String = ""
     // previousReleases انتقل إلى AppFullMetadata (?action=details) لتخفيف حجم
     // shizu_store_list.json (كان مكرر بلا داعي فالشاشة الرئيسية).
 )

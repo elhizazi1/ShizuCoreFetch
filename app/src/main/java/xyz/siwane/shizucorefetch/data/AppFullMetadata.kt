@@ -31,7 +31,9 @@ data class StoreLocaleOverride(
     val app_website: String? = null,
     val category: String? = null,
     val changelog: String? = null,
-    val short_description: String? = null
+    val short_description: String? = null,
+    val changelog_version_name: String? = null,
+    val changelog_version_code: Long = 0
 )
 
 @JsonClass(generateAdapter = true)

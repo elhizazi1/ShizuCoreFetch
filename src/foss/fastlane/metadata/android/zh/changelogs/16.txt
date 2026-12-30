@@ -1,0 +1,5 @@
+2.5.5-foss
+
+- 独立的 FOSS 版本，不包含 Firebase、Google Play 服务、登录、评价、广告、AI 助手或应用自更新。
+- 改进 GitHub 和 GitLab 来源链接以及本地化更新日志。
+- 下载外部 APK 需要用户明确同意，仍支持目录审核。

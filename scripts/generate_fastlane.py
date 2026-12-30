@@ -13,8 +13,14 @@ HOST = "shizucorefetch.siwane.xyz"
 
 def gradle_version():
     text = (ROOT / "app/build.gradle.kts").read_text(encoding="utf-8")
-    code = re.search(r'^\s*versionCode\s*=\s*(\d+)\s*$', text, re.M)
-    name = re.search(r'^\s*versionName\s*=\s*"([^"]+)"\s*$', text, re.M)
+    # The FOSS flavor has an independent versionName before defaultConfig.
+    # Standard listing metadata must follow defaultConfig, not the first
+    # versionName assignment anywhere in the Android build script.
+    default = re.search(r'^\s*defaultConfig\s*\{(.*?)(?=^\s*\})', text, re.M | re.S)
+    if not default:
+        raise ValueError("Cannot find Android defaultConfig")
+    code = re.search(r'^\s*versionCode\s*=\s*(\d+)\s*$', default.group(1), re.M)
+    name = re.search(r'^\s*versionName\s*=\s*"([^"]+)"\s*$', default.group(1), re.M)
     if not code or not name:
         raise ValueError("Cannot determine Android version")
     return int(code.group(1)), name.group(1)

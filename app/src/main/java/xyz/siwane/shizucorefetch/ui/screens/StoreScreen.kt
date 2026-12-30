@@ -192,6 +192,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import xyz.siwane.shizucorefetch.R
+import xyz.siwane.shizucorefetch.BuildConfig
 import xyz.siwane.shizucorefetch.data.CatalogReleaseChoice
 import androidx.compose.foundation.layout.requiredSize
 import xyz.siwane.shizucorefetch.data.CatalogPresentation
@@ -280,7 +281,8 @@ data class DummyApp(
     val catalogListingSource: String = "",
     val catalogLicense: String = "",
     val catalogDeveloperName: String = "",
-    val catalogDeveloperProfile: xyz.siwane.shizucorefetch.data.StoreDeveloperInfo? = null
+    val catalogDeveloperProfile: xyz.siwane.shizucorefetch.data.StoreDeveloperInfo? = null,
+    val catalogSourceUrl: String = ""
 )
 
 // دالة تنسيق الأرقام (k و M)
@@ -372,7 +374,8 @@ fun xyz.siwane.shizucorefetch.data.StoreAppDto.toDummyApp(languageIsArabic: Bool
         catalogListingSource = this.catalogListingSource,
         catalogLicense = this.catalogLicense,
         catalogDeveloperName = this.developer,
-        catalogDeveloperProfile = this.catalogDeveloperProfile
+        catalogDeveloperProfile = this.catalogDeveloperProfile,
+        catalogSourceUrl = this.catalogSourceUrl
     )
 }
 
@@ -879,7 +882,8 @@ fun StoreScreen(
             try {
                 val client = OkHttpClient()
                 val timestamp = System.currentTimeMillis()
-                val targetUrl = "https://raw.githubusercontent.com/elhizazi1/ShizuCoreFetch/refs/heads/main/announcement.json?t=$timestamp"
+                val filename = if (BuildConfig.FOSS_EDITION) "announcement-foss.json" else "announcement.json"
+                val targetUrl = "https://raw.githubusercontent.com/elhizazi1/ShizuCoreFetch/refs/heads/main/$filename?t=$timestamp"
                 
                 val request = Request.Builder()
                     .url(targetUrl)
@@ -898,7 +902,7 @@ fun StoreScreen(
                                 val annJson = announcementsArray.optJSONObject(i) ?: continue
                                 
                                 if (annJson.optBoolean("visible", false)) {
-                                    val supportedLangs = listOf("en", "ar", "fr", "es", "pt", "tr", "cs", "ja", "hi", "ru", "zh")
+                                    val supportedLangs = listOf("en", "ar", "fr", "es", "pt", "tr", "cs", "ja", "hi", "ru", "zh", "de", "it")
                                     val messagesMap = mutableMapOf<String, String>()
                                     
                                     supportedLangs.forEach { lang ->
@@ -2508,7 +2512,7 @@ private fun CatalogPriceMark(price: String) {
         modifier = Modifier.size(18.dp).background(bg, CircleShape).padding(3.dp))
 }
 
-private fun catalogSourceLabel(source: String): Int = when (source) {
+internal fun catalogSourceLabel(source: String): Int = when (source) {
     "github" -> R.string.catalog_source_github
     "fdroid" -> R.string.catalog_source_fdroid
     "izzy" -> R.string.catalog_source_izzy
@@ -2538,16 +2542,22 @@ private fun CatalogSourceBadge(source: String, labeled: Boolean = false, compact
     ) {
         val mark = Modifier.size(if (labeled || compactDiameter >= 18) 12.dp else 10.dp)
         val description = name.takeUnless { labeled }
-        when (source) {
-            "github" -> Icon(painterResource(R.drawable.ic_github_v), description, modifier = mark, tint = ink)
-            "fdroid" -> Icon(painterResource(R.drawable.ic_catalog_fdroid), description, modifier = mark, tint = ink)
-            "google_play" -> Icon(painterResource(R.drawable.ic_catalog_play), description, modifier = mark, tint = ink)
-            "izzy" -> Icon(Icons.Default.Inventory2, description, modifier = mark, tint = ink)
-            "gitlab" -> Icon(painterResource(R.drawable.ic_gitlab), description, modifier = mark, tint = ink)
-            else -> Icon(Icons.Default.Language, description, modifier = mark, tint = ink)
-        }
+        CatalogSourceIcon(source, description, mark, ink)
         if (labeled) Text(name, color = ink, maxLines = 1, softWrap = false,
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp), fontWeight = FontWeight.Bold)
+    }
+}
+
+/** Shared source mark for catalog cards and the details action. */
+@Composable
+internal fun CatalogSourceIcon(source: String, description: String?, modifier: Modifier, tint: Color) {
+    when (source) {
+        "github" -> Icon(painterResource(R.drawable.ic_github_v), description, modifier = modifier, tint = tint)
+        "fdroid" -> Icon(painterResource(R.drawable.ic_catalog_fdroid), description, modifier = modifier, tint = tint)
+        "google_play" -> Icon(painterResource(R.drawable.ic_catalog_play), description, modifier = modifier, tint = tint)
+        "izzy" -> Icon(Icons.Default.Inventory2, description, modifier = modifier, tint = tint)
+        "gitlab" -> Icon(painterResource(R.drawable.ic_gitlab), description, modifier = modifier, tint = tint)
+        else -> Icon(Icons.Default.Language, description, modifier = modifier, tint = tint)
     }
 }
 

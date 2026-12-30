@@ -1,0 +1,10 @@
+<resources>
+    <string name="foss_edition_title">Версия FOSS</string>
+    <string name="foss_edition_description">В версии FOSS нет входа в аккаунт, оценок, комментариев и рекламных размещений. Полная версия доступна на GitHub. Пояснения с помощью ИИ доступны только в стандартной версии.</string>
+    <string name="foss_project_link">Проект и версии</string>
+    <string name="foss_external_permission">Разрешить внешние APK</string>
+    <string name="foss_external_title">Загрузка приложений извне</string>
+    <string name="foss_external_notice">CoreFetch получает APK у исходных издателей. Загрузки и обновления вне F-Droid не проходят его проверки включения и сборки. Перед установкой проверьте источник и сведения о безопасности. Разрешение не запускает загрузку. Его можно отозвать в настройках.</string>
+    <string name="foss_external_allow">Разрешить внешние APK</string>
+    <string name="foss_external_decline">Не сейчас</string>
+</resources>

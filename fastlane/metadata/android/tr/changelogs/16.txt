@@ -1,0 +1,5 @@
+### 2.5.5
+
+- GitHub ve GitLab kaynak simgeleri ile bağlantıları düzeltildi, sürüm bilgileri iyileştirildi.
+- Yerelleştirilmiş sürüm notları ve kompakt yapay zekâ açıklama denetimleriyle Yenilikler bölümü eklendi.
+- Ayrı bir FOSS sürümü eklendi; arayüz düzeni ve kararlılık iyileştirildi.

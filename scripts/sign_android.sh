@@ -9,6 +9,15 @@ umask 077
 : "${BUILD_TYPE:?Missing build type}"
 : "${ANDROID_HOME:?Missing SDK path}"
 case "$BUILD_TYPE" in release|aab|all) ;; *) exit 2 ;; esac
+edition="${COREFETCH_EDITION:-standard}"
+case "$edition" in standard|foss) ;; *) exit 2 ;; esac
+apk_name=app-release-sign.apk
+aab_name=app-release.aab
+if [[ "$edition" == foss ]]; then
+  apk_name=app-foss.apk
+  aab_name=app-foss-release.aab
+fi
+variant="${edition}Release"
 tmp="$(mktemp -d "${RUNNER_TEMP:-/tmp}/corefetch-sign.XXXXXXXX")"
 trap 'rm -rf -- "$tmp"' EXIT
 keystore="$tmp/signing.keystore"
@@ -37,21 +46,21 @@ out="signed-artifacts"
 mkdir -p "$out"
 tools="$ANDROID_HOME/build-tools/37.0.0"
 if [[ "$BUILD_TYPE" == release || "$BUILD_TYPE" == all ]]; then
-  input="app/build/outputs/apk/release/app-release-unsigned.apk"
+  input="app/build/outputs/apk/$edition/release/app-$edition-release-unsigned.apk"
   test -f "$input"
   "$tools/zipalign" -P 16 -f 4 "$input" "$tmp/aligned.apk"
   "$tools/apksigner" sign --ks "$keystore" --ks-key-alias "$ANDROID_KEY_ALIAS" \
     --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD \
-    --out "$out/app-release-sign.apk" "$tmp/aligned.apk"
-  "$tools/apksigner" verify --verbose --print-certs "$out/app-release-sign.apk"
-  actual="$("$tools/apksigner" verify --print-certs "$out/app-release-sign.apk" |
+    --out "$out/$apk_name" "$tmp/aligned.apk"
+  "$tools/apksigner" verify --verbose --print-certs "$out/$apk_name"
+  actual="$("$tools/apksigner" verify --print-certs "$out/$apk_name" |
     awk -F'certificate SHA-256 digest: ' '/certificate SHA-256 digest/ && !seen++ {print $2}' | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
   [[ "$actual" == "$expected_apk_sha256" ]] || { echo "Signed APK certificate mismatch." >&2; exit 1; }
 fi
 if [[ "$BUILD_TYPE" == aab || "$BUILD_TYPE" == all ]]; then
-  input="app/build/outputs/bundle/release/app-release.aab"
+  input="app/build/outputs/bundle/$variant/app-$edition-release.aab"
   test -f "$input"
   jarsigner -keystore "$keystore" -storepass:env ANDROID_KEYSTORE_PASSWORD \
-    -keypass:env ANDROID_KEY_PASSWORD -signedjar "$out/app-release.aab" "$input" "$ANDROID_KEY_ALIAS"
-  jarsigner -verify "$out/app-release.aab"
+    -keypass:env ANDROID_KEY_PASSWORD -signedjar "$out/$aab_name" "$input" "$ANDROID_KEY_ALIAS"
+  jarsigner -verify "$out/$aab_name"
 fi

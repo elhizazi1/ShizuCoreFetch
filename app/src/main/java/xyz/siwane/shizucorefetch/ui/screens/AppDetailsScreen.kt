@@ -58,7 +58,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Reply
 import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
@@ -167,7 +166,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import xyz.siwane.shizucorefetch.R
+import xyz.siwane.shizucorefetch.BuildConfig
 import xyz.siwane.shizucorefetch.data.CatalogEditionPolicy
+import xyz.siwane.shizucorefetch.data.CatalogSourceAction
 import xyz.siwane.shizucorefetch.data.InstallUiState
 import xyz.siwane.shizucorefetch.data.ReleaseInfo
 import xyz.siwane.shizucorefetch.data.StoreDeveloperInfo
@@ -204,118 +205,6 @@ fun openSafeUrl(context: Context, url: String) {
         context.startActivity(intent)
     } catch (e: Exception) {
         Toast.makeText(context, context.getString(R.string.invalid_link), Toast.LENGTH_SHORT).show()
-    }
-}
-
-/**
- * يترجم كود الخطأ الداخلي الراجع من AiDescriptionService إلى رسالة مقروءة ومترجمة
- * للمستخدم عبر strings.xml (بدل تسريب رسائل تقنية خام من Gemini API للواجهة).
- * إلا كان الخطأ "الحصة خلصات" وعند المستخدم مجال يزيد مفاتيح آخرين (مازال ماوصلش
- * لـ 5)، كنزيدو تلميح يقترح عليه يزيد مفتاح بدل ما يبقى غير خطأ جاف.
- */
-@Composable
-private fun mapAiErrorMessage(code: String, canAddMoreKeys: Boolean = false, genericFallback: Int = R.string.ai_error_generic): String = when (code) {
-    "NO_KEY" -> stringResource(id = R.string.ai_error_no_key)
-    "INVALID_KEY" -> stringResource(id = R.string.ai_error_invalid_key)
-    "QUOTA" -> if (canAddMoreKeys) {
-        stringResource(id = R.string.ai_error_quota) + " " + stringResource(id = R.string.ai_error_quota_hint)
-    } else {
-        stringResource(id = R.string.ai_error_quota)
-    }
-    "NETWORK" -> stringResource(id = R.string.ai_error_network)
-    "NETWORK_DNS", "NETWORK_TLS", "NETWORK_TIMEOUT", "NETWORK_CONNECT" ->
-        stringResource(id = R.string.ai_error_network) + " (Gemini: ${code.removePrefix("NETWORK_")})"
-    "HTTP_404", "HTTP_410", "SERVER" ->
-        stringResource(id = genericFallback) + " (Gemini: ${code.removePrefix("HTTP_")})"
-    else -> stringResource(id = genericFallback)
-}
-
-/**
- * Chip واحد مشترك بين 3 استعمالات (وصف التطبيق، "ما الجديد"، وكل صف فـ سجل
- * الإصدارات) بدل تكرار نفس Row/background/clickable فكل مكان — أي تعديل بصري
- * مستقبلي كيتبدل مرة وحدة فقط هنا.
- */
-@Composable
-private fun AiExplainChip(
-    label: String,
-    isLoading: Boolean,
-    highlighted: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = if (highlighted) 0.18f else 0.10f))
-            .clickable(enabled = !isLoading, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (isLoading) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(14.dp),
-                strokeWidth = 2.dp,
-                color = MaterialTheme.colorScheme.primary
-            )
-        } else {
-            Icon(
-                imageVector = Icons.Default.AutoAwesome,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(16.dp)
-            )
-        }
-        Spacer(modifier = Modifier.width(6.dp))
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
-        )
-    }
-}
-
-/** الشارة الصغيرة "مولّد بالذكاء الاصطناعي" اللي كتظهر فوق أي نص مولّد، مشتركة بين نفس 3 الأماكن. */
-@Composable
-private fun AiGeneratedBadge(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
-            .padding(horizontal = 8.dp, vertical = 3.dp)
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(imageVector = Icons.Default.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(12.dp))
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                text = stringResource(id = R.string.ai_description_badge),
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
-        }
-    }
-}
-
-/** صف الخطأ (رسالة + إعادة محاولة اختيارية) المشترك بعد فشل التوليد، مشترك بين نفس 3 الأماكن. */
-@Composable
-private fun AiErrorRow(message: String, showRetry: Boolean, onRetry: () -> Unit, modifier: Modifier = Modifier) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.fillMaxWidth()) {
-        Text(
-            text = message,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.weight(1f)
-        )
-        if (showRetry) {
-            Text(
-                text = stringResource(id = R.string.ai_description_retry),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.clickable(onClick = onRetry)
-            )
-        }
     }
 }
 
@@ -443,8 +332,12 @@ fun AppDetailsScreen(
         ).mapNotNull(byId::get)
     }
 
-    val developerApps = remember(allStoreApps, app.repoOwner) {
-        allStoreApps.filter { it.repoOwner.equals(app.repoOwner, ignoreCase = true) }
+    val developerApps = remember(allStoreApps, app) {
+        val identity = CatalogSourceAction.developerKey(app.repoOwner, app.repoName, app.catalogSourceUrl, app.htmlUrl)
+        if (identity == null) emptyList() else allStoreApps.filter {
+            CatalogSourceAction.developerKey(it.repoOwner, it.repoName, it.catalogSourceUrl, it.htmlUrl)
+                ?.equals(identity, ignoreCase = true) == true
+        }
     }
 
     val apkAction = mainViewModel?.catalogApkAction(app) ?: xyz.siwane.shizucorefetch.data.CatalogApkPolicy.Action.NONE
@@ -480,7 +373,8 @@ fun AppDetailsScreen(
     val publisherBase = app.publisherDetails["default"]
     val effectiveWebsite = DetailsData.text(publisherLocale?.app_website, publisherBase?.app_website, app.appWebsite)
     val effectiveDeveloper = DetailsData.text(publisherLocale?.developer_name, publisherBase?.developer_name,
-        app.catalogDeveloperProfile?.name, app.catalogDeveloperName, app.repoOwner)
+        app.catalogDeveloperProfile?.name, app.catalogDeveloperName, app.repoOwner,
+        CatalogSourceAction.gitlabNamespace(app.catalogSourceUrl), CatalogSourceAction.gitlabNamespace(app.htmlUrl))
     val profileInfo = app.catalogDeveloperProfile?.copy(name = effectiveDeveloper)
         ?: effectiveDeveloper.takeIf { it.isNotBlank() }?.let { StoreDeveloperInfo(name = it) }
     val effectiveDevMessage = DetailsData.text(publisherLocale?.developer_message, publisherBase?.developer_message,
@@ -491,12 +385,12 @@ fun AppDetailsScreen(
     }
     val effectiveDescription = DetailsData.text(detailedLocale, app.longDescription, app.desc)
     val effectiveDescriptionFormat = if (detailedLocale.isNotBlank()) "auto" else app.descriptionFormat
-    val effectiveNotes = DetailsData.text(
-        liveReleaseOverride?.takeIf { it.versionTag == effectiveVersionTag }?.releaseNotes,
-        publisherLocale?.changelog?.takeIf { effectiveVersionTag == app.versionTag },
-        app.releaseNotes.takeIf { effectiveVersionTag == app.versionTag },
-        publisherBase?.changelog?.takeIf { effectiveVersionTag == app.versionTag }
-    )
+    val effectiveNotes = remember(app, selectedCatalogEdition, languageCode) {
+        val baseSource = app.releaseChoices.firstOrNull { it.apkUrl.isNotBlank() && it.apkUrl == app.apkUrl }?.source
+            ?: app.catalogListingSource
+        DetailsData.releaseNotes(app.publisherDetails, languageCode, app.packageName, app.versionTag,
+            app.versionName, app.versionCode, baseSource, selectedCatalogEdition, app.releaseNotes)
+    }
     val historyPackage = selectedCatalogEdition?.packageName ?: app.packageName
     val shareUrl = remember(historyPackage) {
         xyz.siwane.shizucorefetch.data.CoreFetchAppLink.shareUrl(historyPackage)
@@ -536,10 +430,10 @@ fun AppDetailsScreen(
     // على الحصة (quota) ديالو. النتيجة كتتخزن فكاش محلي (AiDescriptionService) باش
     // ما يتعاودش نفس الطلب فـ كل مرة كيفتح فيها نفس التطبيق بنفس اللغة.
     val hasGeminiKey = remember(app.appId) {
-        xyz.siwane.shizucorefetch.data.GeminiKeyStore(context.applicationContext).hasKey()
+        !BuildConfig.FOSS_EDITION && xyz.siwane.shizucorefetch.data.GeminiKeyStore(context.applicationContext).hasKey()
     }
     val canAddMoreGeminiKeys = remember(app.appId) {
-        !xyz.siwane.shizucorefetch.data.GeminiKeyStore(context.applicationContext).hasReachedMax()
+        !BuildConfig.FOSS_EDITION && !xyz.siwane.shizucorefetch.data.GeminiKeyStore(context.applicationContext).hasReachedMax()
     }
     // إلا كان المستخدم مفعّل خيار "لغة النظام" فالإعدادات، الشرح كيتصيفط بلغة
     // الجهاز الحقيقية (realDeviceLanguage — بلا تأثر بلغة واجهة التطبيق، راجع
@@ -549,7 +443,7 @@ fun AppDetailsScreen(
     // بلا remember() هنا عمداً: كنحسبوها فكل recomposition (تكلفتها زهيدة —
     // غير قراءة SharedPreferences) باش التبديل فالإعدادات يتفعل فوراً حتى لو
     // languageCode ديال التطبيق ماتبدلش.
-    val aiTargetLanguage = run {
+    val aiTargetLanguage = if (BuildConfig.FOSS_EDITION) languageCode else run {
         val prefs = xyz.siwane.shizucorefetch.data.AiPreferences(context.applicationContext)
         if (prefs.useSystemLanguage()) {
             xyz.siwane.shizucorefetch.data.realDeviceLanguage().takeIf { it.isNotBlank() } ?: languageCode
@@ -557,14 +451,14 @@ fun AppDetailsScreen(
             languageCode
         }
     }
-    var aiDescriptionState by remember(app.appId, aiTargetLanguage) {
+    var aiDescriptionState by remember(app.appId, aiTargetLanguage, effectiveDescription) {
         mutableStateOf<xyz.siwane.shizucorefetch.data.AiDescriptionService.AiResult?>(null)
     }
-    var isAiLoading by remember(app.appId, aiTargetLanguage) { mutableStateOf(false) }
-    var showAiDescription by remember(app.appId, aiTargetLanguage) { mutableStateOf(false) }
+    var isAiLoading by remember(app.appId, aiTargetLanguage, effectiveDescription) { mutableStateOf(false) }
+    var showAiDescription by remember(app.appId, aiTargetLanguage, effectiveDescription) { mutableStateOf(false) }
 
     fun requestAiDescription(forceRefresh: Boolean = false) {
-        if (isAiLoading) return
+        if (BuildConfig.FOSS_EDITION || isAiLoading) return
         isAiLoading = true
         coroutineScope.launch {
             val result = xyz.siwane.shizucorefetch.data.AiDescriptionService.generate(
@@ -608,9 +502,11 @@ fun AppDetailsScreen(
         coroutineScope.launch {
             try {
                 vm.refreshStoreApps()
-                vm.loadComments(app.name, reviewPackageName)
-                if (app.repoOwner.isNotBlank() && app.repoName.isNotBlank()) {
-                    vm.observeAppRating(app.repoOwner, app.repoName)
+                if (BuildConfig.COMMUNITY_ENABLED) {
+                    vm.loadComments(app.name, reviewPackageName)
+                    if (app.repoOwner.isNotBlank() && app.repoName.isNotBlank()) {
+                        vm.observeAppRating(app.repoOwner, app.repoName)
+                    }
                 }
             } finally {
                 isPullRefreshing = false
@@ -643,7 +539,7 @@ fun AppDetailsScreen(
     val adsPackage = selectedCatalogEdition?.packageName ?: app.packageName
     var effectiveAds by remember(adsPackage) { mutableStateOf(emptyList<xyz.siwane.shizucorefetch.data.StoreAdItem>()) }
     LaunchedEffect(adsPackage) {
-        effectiveAds = withContext(Dispatchers.IO) {
+        if (!BuildConfig.FOSS_EDITION) effectiveAds = withContext(Dispatchers.IO) {
             xyz.siwane.shizucorefetch.data.CoreFetchAds.load(adsPackage)
         }
     }
@@ -694,9 +590,11 @@ fun AppDetailsScreen(
 
     LaunchedEffect(app.repoOwner, app.repoName, reviewPackageName, isGithubLoggedIn) {
         // بلا شرط على packageName لنفس السبب: التصفية غادي توقع فداخل loadComments نفسها.
-        mainViewModel?.loadComments(app.name, reviewPackageName)
-        if (app.repoOwner.isNotBlank() && app.repoName.isNotBlank()) {
-            mainViewModel?.observeAppRating(app.repoOwner, app.repoName)
+        if (BuildConfig.COMMUNITY_ENABLED) {
+            mainViewModel?.loadComments(app.name, reviewPackageName)
+            if (app.repoOwner.isNotBlank() && app.repoName.isNotBlank()) {
+                mainViewModel?.observeAppRating(app.repoOwner, app.repoName)
+            }
         }
     }
 
@@ -910,17 +808,7 @@ fun AppDetailsScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = app.repoOwner.ifBlank { "—" },
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                                fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(4.dp))
-                                    .clickable { showDeveloperProfile = true }
-                                    .padding(vertical = 2.dp)
-                            )
+                            DetailsDeveloperLabel(effectiveDeveloper) { showDeveloperProfile = true }
                         }
                     }
 
@@ -948,100 +836,17 @@ fun AppDetailsScreen(
                         )
                     }
 
-                    val actionAccent = MaterialTheme.colorScheme.primary
-                    val showApkTint = downloadOnly && !playAction
-                    val apkButtonTint = actionAccent.copy(alpha = 0.16f)
-                    val onActionAccent = if (actionAccent.luminance() > 0.179f) Color.Black else Color.White
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 24.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        val isBusy = installUiState is InstallUiState.Downloading || installUiState is InstallUiState.Installing
-                        // An app that is installed on the device shows Open/Uninstall, even when this catalog entry can only be
-                        // downloaded (Beta, unconfirmed, or a Play listing). The download stays available as a second button below.
-                        val actionState = installUiState
-                        when (actionState) {
-                            is InstallUiState.Open, is InstallUiState.Update -> {
-                                val needsUpdate = actionState is InstallUiState.Update
-                                OutlinedButton(
-                                    onClick = { performUninstall() },
-                                    enabled = !isBusy,
-                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                    shape = RoundedCornerShape(16.dp),
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                                ) {
-                                    Text(text = stringResource(id = R.string.action_uninstall), color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
-                                }
-
-                                Button(
-                                    onClick = { if (needsUpdate) performInstall() else performOpen() },
-                                    enabled = !isBusy && (!needsUpdate || canGetApk),
-                                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                    shape = RoundedCornerShape(16.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = when {
-                                            needsUpdate && showApkTint -> apkButtonTint
-                                            needsUpdate && !playAction -> MaterialTheme.colorScheme.tertiary
-                                            else -> actionAccent
-                                        },
-                                        contentColor = when {
-                                            needsUpdate && showApkTint -> MaterialTheme.colorScheme.onSurface
-                                            needsUpdate && !playAction -> MaterialTheme.colorScheme.onTertiary
-                                            else -> onActionAccent
-                                        }
-                                    )
-                                ) {
-                                    Text(text = stringResource(id = if (!needsUpdate) R.string.action_open else if (playAction) R.string.catalog_open_play else if (downloadOnly) R.string.catalog_download_apk else R.string.action_update), fontWeight = FontWeight.Bold)
-                                }
-                            }
-                            is InstallUiState.Downloading -> {
-                                DownloadProgressButton(
-                                    progress = actionState.progress,
-                                    modifier = Modifier.weight(2f).heightIn(min = 48.dp)
-                                )
-                            }
-                            else -> {
-                                Button(
-                                    onClick = { performInstall() },
-                                    enabled = !isBusy && canGetApk,
-                                    modifier = Modifier.weight(2f).heightIn(min = 48.dp),
-                                    shape = RoundedCornerShape(16.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (showApkTint) apkButtonTint else actionAccent,
-                                        contentColor = if (showApkTint) MaterialTheme.colorScheme.onSurface else onActionAccent
-                                    )
-                                ) {
-                                    val label = when (installUiState) {
-                                        is InstallUiState.Downloading -> "..."
-                                        is InstallUiState.Installing -> stringResource(R.string.notif_installing)
-                                        else -> stringResource(id = if (playAction) R.string.catalog_open_play else if (downloadOnly) R.string.catalog_download_apk else R.string.details_install)
-                                    }
-                                    Text(text = label, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp))
-                                }
-                            }
-                        }
-
-                        OutlinedButton(
-                            onClick = { 
-                                val repoUrl = app.htmlUrl.ifBlank { "https://github.com/${app.repoOwner}/${app.repoName}" }
-                                openSafeUrl(context, repoUrl)
-                            },
-                            modifier = Modifier.size(48.dp),
-                            contentPadding = PaddingValues(0.dp),
-                            shape = RoundedCornerShape(16.dp),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
-                        ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_github_v), 
-                                contentDescription = "GitHub",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
+                    DetailsPrimaryActions(
+                        app = app,
+                        selectedCatalogEdition = selectedCatalogEdition,
+                        installUiState = installUiState,
+                        canGetApk = canGetApk,
+                        playAction = playAction,
+                        downloadOnly = downloadOnly,
+                        onInstall = { performInstall() },
+                        onOpen = { performOpen() },
+                        onUninstall = { performUninstall() }
+                    )
 
                     if (mainViewModel != null &&
                         (actualInstallState == InstallUiState.Update || actualInstallState == InstallUiState.Open) &&
@@ -1154,11 +959,12 @@ fun AppDetailsScreen(
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 text = stringResource(id = R.string.app_description_title),
+                                modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -1173,20 +979,22 @@ fun AppDetailsScreen(
                                     showAiDescription -> stringResource(id = R.string.ai_description_show_original)
                                     else -> stringResource(id = R.string.ai_describe_action)
                                 }
-                                AiExplainChip(
-                                    label = aiChipLabel,
-                                    isLoading = isAiLoading,
-                                    highlighted = showAiDescription,
-                                    onClick = {
-                                        if (showAiDescription) {
-                                            showAiDescription = false
-                                        } else if (aiDescriptionState is xyz.siwane.shizucorefetch.data.AiDescriptionService.AiResult.Success) {
-                                            showAiDescription = true
-                                        } else {
-                                            requestAiDescription()
+                                Box(Modifier.weight(1.2f), contentAlignment = Alignment.CenterEnd) {
+                                    AiExplainChip(
+                                        label = aiChipLabel,
+                                        isLoading = isAiLoading,
+                                        highlighted = showAiDescription,
+                                        onClick = {
+                                            if (showAiDescription) {
+                                                showAiDescription = false
+                                            } else if (aiDescriptionState is xyz.siwane.shizucorefetch.data.AiDescriptionService.AiResult.Success) {
+                                                showAiDescription = true
+                                            } else {
+                                                requestAiDescription()
+                                            }
                                         }
-                                    }
-                                )
+                                    )
+                                }
                             }
                         }
                         Spacer(modifier = Modifier.height(8.dp))
@@ -1198,7 +1006,8 @@ fun AppDetailsScreen(
                                 Spacer(modifier = Modifier.height(10.dp))
                                 Text(
                                     text = currentAiState.text,
-                                    style = MaterialTheme.typography.bodyLarge,
+                                    style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
+                                    modifier = Modifier.fillMaxWidth(),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     lineHeight = 26.sp
                                 )
@@ -1214,7 +1023,8 @@ fun AppDetailsScreen(
                         } else {
                             Text(
                                 text = formattedDesc,
-                                style = MaterialTheme.typography.bodyLarge,
+                                style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
+                                    modifier = Modifier.fillMaxWidth(),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 lineHeight = 26.sp
                             )
@@ -1350,6 +1160,7 @@ fun AppDetailsScreen(
                         }
                     }
 
+                    if (BuildConfig.COMMUNITY_ENABLED) {
                     Spacer(modifier = Modifier.height(32.dp))
                     Column(modifier = Modifier.padding(horizontal = 24.dp)) {
                         Text(text = stringResource(id = R.string.app_rating_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
@@ -1603,6 +1414,8 @@ fun AppDetailsScreen(
                         }
                     }
 
+                    }
+
                     Spacer(modifier = Modifier.height(32.dp))
                     val bottomAd = effectiveAds.firstOrNull { it.position == "bottom" }
                     if (bottomAd != null && bottomAd.image_url.isNotBlank()) {
@@ -1664,6 +1477,15 @@ fun AppDetailsScreen(
                         }
                     }
 
+                    DetailsWhatsNew(
+                        tag = effectiveVersionTag,
+                        notes = effectiveNotes,
+                        app = app,
+                        developerName = effectiveDeveloper,
+                        aiLanguageCode = aiTargetLanguage,
+                        hasGeminiKey = hasGeminiKey,
+                        canAddMoreGeminiKeys = canAddMoreGeminiKeys
+                    )
                     if (effectiveVersionTag.isNotBlank() || app.releaseChoices.isNotEmpty()) {
                         Spacer(modifier = Modifier.height(32.dp))
                         Column(modifier = Modifier.padding(horizontal = 24.dp)) {
@@ -1696,7 +1518,7 @@ fun AppDetailsScreen(
                                         }
                                         Spacer(modifier = Modifier.width(6.dp))
                                         Text(
-                                            text = stringResource(id = R.string.check_live_update_button),
+                                            text = stringResource(id = R.string.refresh),
                                             style = MaterialTheme.typography.labelMedium
                                         )
                                     }
@@ -2070,6 +1892,10 @@ fun DeveloperProfileScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val gitlabProject = CatalogSourceAction.gitlabProject(app.catalogSourceUrl)
+        ?: CatalogSourceAction.gitlabProject(app.htmlUrl)
+    val githubProject = if (gitlabProject == null) CatalogSourceAction.githubProject(app.repoOwner, app.repoName) else null
+    val githubProfile = githubProject?.substringBeforeLast('/')
 
     Column(
         modifier = modifier
@@ -2131,7 +1957,7 @@ fun DeveloperProfileScreen(
             }
 
             AsyncImage(
-                model = "https://github.com/${app.repoOwner}.png",
+                model = githubProfile?.let { "$it.png" } ?: app.iconUrl.takeIf { it.isNotBlank() },
                 contentDescription = stringResource(R.string.dev_profile_title),
                 placeholder = painterResource(id = R.mipmap.ic_launcher_round),
                 error = painterResource(id = R.mipmap.ic_launcher_round),
@@ -2277,8 +2103,11 @@ fun DeveloperProfileScreen(
         ) {
             val socials = developerInfo?.socials ?: emptyMap()
             if (socials.isEmpty()) {
-                SocialIcon(iconResId = R.drawable.ic_github) {
-                    openSafeUrl(context, "https://github.com/${app.repoOwner}")
+                if (githubProfile != null) SocialIcon(iconResId = R.drawable.ic_github) {
+                    openSafeUrl(context, githubProfile)
+                }
+                else if (gitlabProject != null) SocialIcon(iconResId = R.drawable.ic_gitlab) {
+                    openSafeUrl(context, gitlabProject)
                 }
             } else {
                 socials.forEach { (platform, value) ->
@@ -2791,41 +2620,7 @@ private fun ReleaseHistoryRow(
     hasGeminiKey: Boolean = false,
     canAddMoreGeminiKeys: Boolean = false
 ) {
-    val context = LocalContext.current
-    var expanded by remember(release.versionTag) { mutableStateOf(false) }
-    val coroutineScope = rememberCoroutineScope()
-
-    // -------- شرح ملاحظات هاد الإصدار بالذكاء الاصطناعي --------
-    // حالة خاصة بكل صف على حدا (remember(release.versionTag)) — كل صف فسجل
-    // الإصدارات مستقل تماماً عن الباقي، بلا تشارك state مع "ما الجديد" أو
-    // الوصف. الطلب يوقع فقط بعد ما يوسّع المستخدم الصف (release.releaseNotes
-    // ماكيبانش أصلاً قبل التوسيع)، ماشي تلقائياً.
-    var aiReleaseState by remember(release.versionTag) {
-        mutableStateOf<xyz.siwane.shizucorefetch.data.AiDescriptionService.AiResult?>(null)
-    }
-    var isAiReleaseLoading by remember(release.versionTag) { mutableStateOf(false) }
-    var showAiRelease by remember(release.versionTag) { mutableStateOf(false) }
-
-    fun requestAiReleaseExplanation(forceRefresh: Boolean = false) {
-        if (isAiReleaseLoading || release.releaseNotes.isBlank()) return
-        isAiReleaseLoading = true
-        coroutineScope.launch {
-            val result = xyz.siwane.shizucorefetch.data.AiDescriptionService.generateChangelogExplanation(
-                context = context,
-                appId = app.appId,
-                appName = app.name,
-                developer = developerName,
-                category = app.category,
-                versionLabel = release.versionTag,
-                changelogText = release.releaseNotes,
-                languageCode = aiLanguageCode,
-                forceRefresh = forceRefresh
-            )
-            aiReleaseState = result
-            showAiRelease = result is xyz.siwane.shizucorefetch.data.AiDescriptionService.AiResult.Success
-            isAiReleaseLoading = false
-        }
-    }
+    var expanded by remember(release.versionTag, release.releaseNotes) { mutableStateOf(false) }
 
     val sizeDisplay = when {
         release.apkSize <= 0 -> ""
@@ -2862,13 +2657,12 @@ private fun ReleaseHistoryRow(
                 val metadata = listOf(currentLabel, dateDisplay, sizeDisplay).filter(String::isNotBlank).joinToString(" · ")
                 if (metadata.isNotBlank()) Text(metadata, style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (hasNotes) {
+                if (hasNotes && !expanded) {
                     Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(if (expanded) R.string.details_history_hide_notes
-                            else if (isCurrent) R.string.details_changelog_title else R.string.details_history_show_notes),
+                        Text(stringResource(if (isCurrent) R.string.details_changelog_title else R.string.details_history_show_notes),
                             modifier = Modifier.weight(1f, fill = false),
                             style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
-                        Icon(if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                        Icon(Icons.Default.KeyboardArrowDown,
                             contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(14.dp))
                     }
                 }
@@ -2882,61 +2676,18 @@ private fun ReleaseHistoryRow(
             Spacer(Modifier.height(7.dp))
             EditionNotice(R.string.details_edition_beta_warning, warning = true)
         }
-        if (expanded && hasNotes) {
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Chip الذكاء الاصطناعي كيبان غير بعد التوسيع، وغير إلا كان عند
-            // المستخدم مفتاح Gemini — بحال باقي أماكن استعمال AiExplainChip.
-            if (hasGeminiKey) {
-                val aiReleaseChipLabel = when {
-                    isAiReleaseLoading -> stringResource(id = R.string.ai_generating)
-                    showAiRelease -> stringResource(id = R.string.ai_description_show_original)
-                    else -> stringResource(id = R.string.ai_explain_changes_action)
-                }
-                AiExplainChip(
-                    label = aiReleaseChipLabel,
-                    isLoading = isAiReleaseLoading,
-                    highlighted = showAiRelease,
-                    onClick = {
-                        if (showAiRelease) {
-                            showAiRelease = false
-                        } else if (aiReleaseState is xyz.siwane.shizucorefetch.data.AiDescriptionService.AiResult.Success) {
-                            showAiRelease = true
-                        } else {
-                            requestAiReleaseExplanation()
-                        }
-                    }
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-            }
-
-            val currentAiReleaseState = aiReleaseState
-            if (showAiRelease && currentAiReleaseState is xyz.siwane.shizucorefetch.data.AiDescriptionService.AiResult.Success) {
-                AiGeneratedBadge()
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = currentAiReleaseState.text,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            } else {
-                Text(
-                    text = formatAppDescription(release.releaseNotes, "md"),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            val releaseErrorState = currentAiReleaseState as? xyz.siwane.shizucorefetch.data.AiDescriptionService.AiResult.Error
-            if (!showAiRelease && releaseErrorState != null && !isAiReleaseLoading) {
-                Spacer(modifier = Modifier.height(8.dp))
-                AiErrorRow(
-                    message = mapAiErrorMessage(releaseErrorState.message, canAddMoreGeminiKeys, R.string.ai_error_generic_changelog),
-                    showRetry = releaseErrorState.message != "NO_KEY",
-                    onRetry = { requestAiReleaseExplanation(forceRefresh = true) }
-                )
-            }
-        }
+        DetailsReleaseNotes(
+            app = app,
+            tag = release.versionTag,
+            notes = release.releaseNotes,
+            developerName = developerName,
+            aiLanguageCode = aiLanguageCode,
+            hasGeminiKey = hasGeminiKey,
+            canAddMoreGeminiKeys = canAddMoreGeminiKeys,
+            preview = false,
+            visible = expanded && hasNotes,
+            onCollapse = { expanded = false }
+        )
     }
 }
 

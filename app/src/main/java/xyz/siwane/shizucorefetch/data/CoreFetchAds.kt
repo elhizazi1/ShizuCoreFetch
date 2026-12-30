@@ -6,6 +6,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
+import xyz.siwane.shizucorefetch.BuildConfig
 
 /** Approved placements only. No credentials, fallback URL, or redirect. */
 internal object CoreFetchAds {
@@ -15,6 +16,7 @@ internal object CoreFetchAds {
         .callTimeout(8L, TimeUnit.SECONDS).build()
 
     fun load(packageName: String): List<StoreAdItem> {
+        if (BuildConfig.FOSS_EDITION) return emptyList()
         if (packageName.length > 200 || !appId.matches(packageName)) return emptyList()
         val url = (CoreFetchCatalog.ORIGIN + "/api/ads").toHttpUrl().newBuilder()
             .addQueryParameter("package", packageName).build()

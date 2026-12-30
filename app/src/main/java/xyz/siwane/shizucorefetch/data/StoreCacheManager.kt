@@ -17,6 +17,7 @@ import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.Response
 import okhttp3.Request
+import xyz.siwane.shizucorefetch.BuildConfig
 import xyz.siwane.shizucorefetch.network.NetworkModule
 import okio.buffer
 import okio.source
@@ -33,7 +34,7 @@ internal data class CachedCoreFetch(
 class StoreCacheManager(context: Context) {
     private val appContext = context.applicationContext
     private val cacheAdapter = Moshi.Builder().build().adapter(CachedCoreFetch::class.java)
-    private val cacheFile by lazy { AtomicFile(File(appContext.filesDir, "corefetch_public_catalog_v3.json")) }
+    private val cacheFile by lazy { AtomicFile(File(appContext.filesDir, if (BuildConfig.FOSS_EDITION) "corefetch_foss_catalog_v1.json" else "corefetch_public_catalog_v3.json")) }
     private val lock = Mutex()
     private val publicationGuard = Any()
     @Volatile private var cacheGeneration = 0L
@@ -93,6 +94,7 @@ class StoreCacheManager(context: Context) {
                     cachedApps = saved?.apps,
                     cachedSupplementReady = saved?.hasSupplement == true,
                     onPrimaryReady = onPrimaryReady,
+                    requireModeration = BuildConfig.FOSS_EDITION,
                     emit = ::emit
                 )
                 ensureActive()

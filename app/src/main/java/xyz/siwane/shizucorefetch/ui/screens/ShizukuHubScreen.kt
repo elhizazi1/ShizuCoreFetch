@@ -67,6 +67,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import xyz.siwane.shizucorefetch.R
+import xyz.siwane.shizucorefetch.BuildConfig
 import xyz.siwane.shizucorefetch.data.AutoUpdateMode
 import xyz.siwane.shizucorefetch.viewmodel.MainViewModel
 
@@ -210,6 +211,7 @@ fun ShizukuHubScreen(modifier: Modifier = Modifier, mainViewModel: MainViewModel
             }
         }
 
+        if (!BuildConfig.FOSS_EDITION) {
         item {
             HubInstallationSettingsCard(
                 title = stringResource(R.string.hub_install_policy_title),
@@ -252,6 +254,8 @@ fun ShizukuHubScreen(modifier: Modifier = Modifier, mainViewModel: MainViewModel
                     Switch(checked = bypassVerifier, onCheckedChange = null, enabled = installerReady)
                 }
             }
+        }
+
         }
 
         item {

@@ -29,3 +29,14 @@
 # 5. حماية محرك التطبيق الأساسي (Shizuku)
 -keep class rikka.shizuku.** { *; }
 
+# Scope the runtime verifier workaround to the details composables only.
+# Keep their generated methods/lambdas out of R8 optimization; the remaining
+# release code and resources retain the normal shrinking and optimization.
+-keep class xyz.siwane.shizucorefetch.ui.screens.AppDetailsScreenKt { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.AppDetailsScreenKt$* { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.DetailsPrimaryActionsKt { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.DetailsPrimaryActionsKt$* { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.DetailsWhatsNewKt { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.DetailsWhatsNewKt$* { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.DetailsAiControlsKt { *; }
+-keep class xyz.siwane.shizucorefetch.ui.screens.DetailsAiControlsKt$* { *; }

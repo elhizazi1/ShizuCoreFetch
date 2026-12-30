@@ -1,0 +1,7 @@
+ShizuCoreFetch FOSS je nezávislý katalog Androidu s otevřeným zdrojovým kódem pro objevování aplikací kompatibilních se Shizuku a správu APK.
+
+Procházejte GitHub, GitLab, F-Droid, IzzyOnDroid a další uvedené zdroje. Vyhledávejte aplikace, zkoumejte verze, oprávnění, kompatibilitu, podpisy a dostupné zprávy VirusTotal. Výsledky kontroly nezaručují bezpečnost.
+
+Ukládejte APK do knihovny, porovnávejte verze, ignorujte nebo obnovujte aktualizace a instalujte kompatibilní balíčky prostřednictvím Shizuku po udělení oprávnění. APK pocházejí od původních vydavatelů. Stahování mimo F-Droid vyžaduje výslovný souhlas.
+
+Edice FOSS neobsahuje přihlášení, hodnocení, komentáře, sponzorovaný obsah ani knihovny Firebase/Google Services. Vysvětlení pomocí AI jsou dostupná pouze ve standardní edici. Plná edice je vyvíjena ve stejném repozitáři a vydávána na GitHubu.

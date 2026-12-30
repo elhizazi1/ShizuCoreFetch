@@ -1,0 +1,4 @@
+<resources>
+    <string name="details_note_read_more">展开全文</string>
+    <string name="details_note_read_less">收起全文</string>
+</resources>

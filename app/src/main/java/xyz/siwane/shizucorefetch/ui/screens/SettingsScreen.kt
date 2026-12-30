@@ -69,6 +69,7 @@ import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -107,6 +108,7 @@ import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.sqrt
 import xyz.siwane.shizucorefetch.R
+import xyz.siwane.shizucorefetch.BuildConfig
 import xyz.siwane.shizucorefetch.viewmodel.MainViewModel
 
 data class PresetThemeColor(val nameRes: Int, val color: Color)
@@ -161,7 +163,7 @@ fun SettingsScreen(
     // مراقب ذكي: يُحدث الحصة تلقائياً بعد تسجيل الدخول مع تأخير بسيط لضمان استقرار التوكن في النظام
     LaunchedEffect(isGithubLoggedIn) {
         kotlinx.coroutines.delay(500) // تأخير نصف ثانية
-        mainViewModel.refreshRateLimit()
+        if (BuildConfig.COMMUNITY_ENABLED) mainViewModel.refreshRateLimit()
     }
 
     var showSupportSheet by remember { mutableStateOf(false) }
@@ -458,6 +460,7 @@ fun SettingsScreen(
                 }
             }
 
+            if (BuildConfig.COMMUNITY_ENABLED) {
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -574,6 +577,10 @@ fun SettingsScreen(
                         }
                     }
                 }
+            }
+
+            } else {
+                item { FossEditionCard(mainViewModel, uriHandler) }
             }
 
             item {
@@ -831,216 +838,218 @@ fun SettingsScreen(
                 }
             }
 
-            item {
-                // -------- إعداد الذكاء الاصطناعي (Gemini) --------
-                // مفتاح شخصي للمستخدم، محفوظ محلياً ومشفّراً فـ GeminiKeyStore (نفس نمط
-                // TokenStore ديال GitHub). لا علاقة له بباكند التطبيق: الطلبات كتمشي
-                // مباشرة من جهاز المستخدم لـ Google بمفتاحو هو.
-                val geminiKeyStore = remember { xyz.siwane.shizucorefetch.data.GeminiKeyStore(currentContext) }
-                var geminiKeys by remember { mutableStateOf(geminiKeyStore.getKeys()) }
-                var geminiKeyInput by remember { mutableStateOf("") }
-                val hasGeminiKey = geminiKeys.isNotEmpty()
+            if (!BuildConfig.FOSS_EDITION) {
+                item {
+                    // -------- إعداد الذكاء الاصطناعي (Gemini) --------
+                    // مفتاح شخصي للمستخدم، محفوظ محلياً ومشفّراً فـ GeminiKeyStore (نفس نمط
+                    // TokenStore ديال GitHub). لا علاقة له بباكند التطبيق: الطلبات كتمشي
+                    // مباشرة من جهاز المستخدم لـ Google بمفتاحو هو.
+                    val geminiKeyStore = remember { xyz.siwane.shizucorefetch.data.GeminiKeyStore(currentContext) }
+                    var geminiKeys by remember { mutableStateOf(geminiKeyStore.getKeys()) }
+                    var geminiKeyInput by remember { mutableStateOf("") }
+                    val hasGeminiKey = geminiKeys.isNotEmpty()
 
-                val aiPreferences = remember { xyz.siwane.shizucorefetch.data.AiPreferences(currentContext) }
-                var useSystemLangForAi by remember { mutableStateOf(aiPreferences.useSystemLanguage()) }
+                    val aiPreferences = remember { xyz.siwane.shizucorefetch.data.AiPreferences(currentContext) }
+                    var useSystemLangForAi by remember { mutableStateOf(aiPreferences.useSystemLanguage()) }
 
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(24.dp),
-                    colors = standardCardColors,
-                    elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-                ) {
-                    Column(modifier = Modifier.padding(20.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(imageVector = Icons.Default.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                                Spacer(modifier = Modifier.width(12.dp))
-                                Text(
-                                    text = stringResource(id = R.string.settings_ai_title),
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(if (hasGeminiKey) Color(0xFF2ECC71).copy(alpha = 0.2f) else MaterialTheme.colorScheme.errorContainer)
-                                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(24.dp),
+                        colors = standardCardColors,
+                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(20.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(
-                                    text = if (hasGeminiKey) {
-                                        stringResource(id = R.string.settings_ai_keys_count, geminiKeys.size, xyz.siwane.shizucorefetch.data.GeminiKeyStore.MAX_KEYS)
-                                    } else {
-                                        stringResource(id = R.string.settings_ai_status_inactive)
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(imageVector = Icons.Default.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                    Spacer(modifier = Modifier.width(12.dp))
+                                    Text(
+                                        text = stringResource(id = R.string.settings_ai_title),
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(if (hasGeminiKey) Color(0xFF2ECC71).copy(alpha = 0.2f) else MaterialTheme.colorScheme.errorContainer)
+                                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                                ) {
+                                    Text(
+                                        text = if (hasGeminiKey) {
+                                            stringResource(id = R.string.settings_ai_keys_count, geminiKeys.size, xyz.siwane.shizucorefetch.data.GeminiKeyStore.MAX_KEYS)
+                                        } else {
+                                            stringResource(id = R.string.settings_ai_status_inactive)
+                                        },
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = if (hasGeminiKey) Color(0xFF2ECC71) else MaterialTheme.colorScheme.error
+                                    )
+                                }
+                            }
+
+                            Spacer(modifier = Modifier.height(16.dp))
+                            Text(
+                                text = stringResource(id = R.string.settings_ai_desc),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            // خيار "لغة النظام": هاد الميزة منفصلة عن لغة واجهة التطبيق —
+                            // Gemini كيفهم لغات بزاف كثر من اللغات المترجمة فالتطبيق، فهاد
+                            // Switch كيسمح للمستخدم يوصل شرح بلغتو الحقيقية حتى لو ماشي
+                            // من ضمن اللغات المدعومة فالإعدادات فوق.
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stringResource(id = R.string.settings_ai_system_lang_title),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = stringResource(id = R.string.settings_ai_system_lang_desc),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Switch(
+                                    checked = useSystemLangForAi,
+                                    onCheckedChange = {
+                                        useSystemLangForAi = it
+                                        aiPreferences.setUseSystemLanguage(it)
                                     },
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (hasGeminiKey) Color(0xFF2ECC71) else MaterialTheme.colorScheme.error
+                                    colors = SwitchDefaults.colors(
+                                        checkedThumbColor = MaterialTheme.colorScheme.primary,
+                                        checkedTrackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+                                    )
                                 )
                             }
-                        }
+                            Spacer(modifier = Modifier.height(16.dp))
+                            Text(
+                                text = stringResource(id = R.string.settings_ai_multi_key_desc),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
 
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Text(
-                            text = stringResource(id = R.string.settings_ai_desc),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(16.dp))
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-                        Spacer(modifier = Modifier.height(16.dp))
+                            // لائحة المفاتيح المحفوظة، كل واحد ماسك (غير أول وآخر 4 حروف
+                            // ظاهرين) مع زر حذف خاص بيه.
+                            geminiKeys.forEach { key ->
+                                val masked = if (key.length > 10) {
+                                    "${key.take(6)}••••${key.takeLast(4)}"
+                                } else {
+                                    "••••${key.takeLast(2)}"
+                                }
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 4.dp)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.5f))
+                                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = masked,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    IconButton(
+                                        onClick = {
+                                            geminiKeyStore.removeKey(key)
+                                            geminiKeys = geminiKeyStore.getKeys()
+                                        },
+                                        modifier = Modifier.size(32.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Delete,
+                                            contentDescription = stringResource(id = R.string.settings_ai_key_remove),
+                                            tint = MaterialTheme.colorScheme.error,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                }
+                            }
 
-                        // خيار "لغة النظام": هاد الميزة منفصلة عن لغة واجهة التطبيق —
-                        // Gemini كيفهم لغات بزاف كثر من اللغات المترجمة فالتطبيق، فهاد
-                        // Switch كيسمح للمستخدم يوصل شرح بلغتو الحقيقية حتى لو ماشي
-                        // من ضمن اللغات المدعومة فالإعدادات فوق.
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(id = R.string.settings_ai_system_lang_title),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
+                            if (geminiKeys.isNotEmpty()) {
+                                Spacer(modifier = Modifier.height(8.dp))
+                            }
+
+                            if (geminiKeys.size < xyz.siwane.shizucorefetch.data.GeminiKeyStore.MAX_KEYS) {
+                                OutlinedTextField(
+                                    value = geminiKeyInput,
+                                    onValueChange = { geminiKeyInput = it },
+                                    label = { Text(stringResource(id = R.string.settings_ai_key_label)) },
+                                    placeholder = { Text(stringResource(id = R.string.settings_ai_key_hint)) },
+                                    singleLine = true,
+                                    shape = RoundedCornerShape(16.dp),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                                        unfocusedBorderColor = MaterialTheme.colorScheme.outline
+                                    )
                                 )
-                                Spacer(modifier = Modifier.height(4.dp))
+                                Spacer(modifier = Modifier.height(16.dp))
+                                Button(
+                                    onClick = {
+                                        val entered = geminiKeyInput.split(",")
+                                        geminiKeyStore.addKeys(entered)
+                                        geminiKeys = geminiKeyStore.getKeys()
+                                        geminiKeyInput = ""
+                                    },
+                                    enabled = geminiKeyInput.isNotBlank(),
+                                    shape = RoundedCornerShape(16.dp),
+                                    modifier = Modifier.fillMaxWidth().height(48.dp)
+                                ) {
+                                    Text(stringResource(id = R.string.settings_ai_key_save), fontWeight = FontWeight.Bold)
+                                }
+                                Spacer(modifier = Modifier.height(12.dp))
                                 Text(
-                                    text = stringResource(id = R.string.settings_ai_system_lang_desc),
+                                    text = stringResource(id = R.string.settings_ai_key_get),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.clickable {
+                                        uriHandler.openUri("https://aistudio.google.com/apikey")
+                                    }
+                                )
+                            } else {
+                                Text(
+                                    text = stringResource(id = R.string.settings_ai_keys_full),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Switch(
-                                checked = useSystemLangForAi,
-                                onCheckedChange = {
-                                    useSystemLangForAi = it
-                                    aiPreferences.setUseSystemLanguage(it)
-                                },
-                                colors = SwitchDefaults.colors(
-                                    checkedThumbColor = MaterialTheme.colorScheme.primary,
-                                    checkedTrackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
-                                )
-                            )
-                        }
-                        Spacer(modifier = Modifier.height(16.dp))
-                        Text(
-                            text = stringResource(id = R.string.settings_ai_multi_key_desc),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(12.dp))
 
-                        // لائحة المفاتيح المحفوظة، كل واحد ماسك (غير أول وآخر 4 حروف
-                        // ظاهرين) مع زر حذف خاص بيه.
-                        geminiKeys.forEach { key ->
-                            val masked = if (key.length > 10) {
-                                "${key.take(6)}••••${key.takeLast(4)}"
-                            } else {
-                                "••••${key.takeLast(2)}"
-                            }
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 4.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.5f))
-                                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
+                            if (hasGeminiKey) {
+                                Spacer(modifier = Modifier.height(12.dp))
                                 Text(
-                                    text = masked,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurface
+                                    text = stringResource(id = R.string.settings_ai_remove_all),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.error,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.clickable {
+                                        geminiKeyStore.clearAllKeys()
+                                        geminiKeys = emptyList()
+                                    }
                                 )
-                                IconButton(
-                                    onClick = {
-                                        geminiKeyStore.removeKey(key)
-                                        geminiKeys = geminiKeyStore.getKeys()
-                                    },
-                                    modifier = Modifier.size(32.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Delete,
-                                        contentDescription = stringResource(id = R.string.settings_ai_key_remove),
-                                        tint = MaterialTheme.colorScheme.error,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
                             }
-                        }
-
-                        if (geminiKeys.isNotEmpty()) {
-                            Spacer(modifier = Modifier.height(8.dp))
-                        }
-
-                        if (geminiKeys.size < xyz.siwane.shizucorefetch.data.GeminiKeyStore.MAX_KEYS) {
-                            OutlinedTextField(
-                                value = geminiKeyInput,
-                                onValueChange = { geminiKeyInput = it },
-                                label = { Text(stringResource(id = R.string.settings_ai_key_label)) },
-                                placeholder = { Text(stringResource(id = R.string.settings_ai_key_hint)) },
-                                singleLine = true,
-                                shape = RoundedCornerShape(16.dp),
-                                modifier = Modifier.fillMaxWidth(),
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
-                                )
-                            )
-                            Spacer(modifier = Modifier.height(16.dp))
-                            Button(
-                                onClick = {
-                                    val entered = geminiKeyInput.split(",")
-                                    geminiKeyStore.addKeys(entered)
-                                    geminiKeys = geminiKeyStore.getKeys()
-                                    geminiKeyInput = ""
-                                },
-                                enabled = geminiKeyInput.isNotBlank(),
-                                shape = RoundedCornerShape(16.dp),
-                                modifier = Modifier.fillMaxWidth().height(48.dp)
-                            ) {
-                                Text(stringResource(id = R.string.settings_ai_key_save), fontWeight = FontWeight.Bold)
-                            }
-                            Spacer(modifier = Modifier.height(12.dp))
-                            Text(
-                                text = stringResource(id = R.string.settings_ai_key_get),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.clickable {
-                                    uriHandler.openUri("https://aistudio.google.com/apikey")
-                                }
-                            )
-                        } else {
-                            Text(
-                                text = stringResource(id = R.string.settings_ai_keys_full),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-
-                        if (hasGeminiKey) {
-                            Spacer(modifier = Modifier.height(12.dp))
-                            Text(
-                                text = stringResource(id = R.string.settings_ai_remove_all),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.error,
-                                fontWeight = FontWeight.Bold,
-                                modifier = Modifier.clickable {
-                                    geminiKeyStore.clearAllKeys()
-                                    geminiKeys = emptyList()
-                                }
-                            )
                         }
                     }
                 }
@@ -1151,8 +1160,11 @@ fun SettingsScreen(
                     }
                     Spacer(modifier = Modifier.height(12.dp))
                     
-                    val shareSubject = stringResource(id = R.string.share_subject)
-                    val shareText = stringResource(id = R.string.share_text)
+                    val shareSubject = if (BuildConfig.FOSS_EDITION) "ShizuCoreFetch FOSS"
+                        else stringResource(id = R.string.share_subject)
+                    val shareText = if (BuildConfig.FOSS_EDITION)
+                        "$shareSubject\nhttps://github.com/elhizazi1/ShizuCoreFetch/tree/foss"
+                        else stringResource(id = R.string.share_text)
                     val shareChooserTitle = stringResource(id = R.string.share_chooser_title)
                     PremiumPillButton(text = stringResource(id = R.string.about_share), icon = Icons.Default.Share) { 
                         val shareIntent = android.content.Intent().apply {
@@ -1169,21 +1181,23 @@ fun SettingsScreen(
                         currentContext.startActivity(chooserIntent)
                     }
                     
-                    Spacer(modifier = Modifier.height(12.dp))
-                    
-                    var isCheckingUpdate by remember { mutableStateOf(false) }
-                    PremiumPillButton(
-                        text = if (isCheckingUpdate) stringResource(id = R.string.settings_gas_checking) else stringResource(id = R.string.about_update), 
-                        icon = Icons.Default.Sync, 
-                        isOutlined = true
-                    ) {
-                        if (!isCheckingUpdate) {
-                            isCheckingUpdate = true
-                            mainViewModel.checkForUpdates { message, url ->
-                                isCheckingUpdate = false
-                                android.widget.Toast.makeText(currentContext, message, android.widget.Toast.LENGTH_LONG).show()
-                                if (url != null) {
-                                    uriHandler.openUri(url)
+                    if (!BuildConfig.FOSS_EDITION) {
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        var isCheckingUpdate by remember { mutableStateOf(false) }
+                        PremiumPillButton(
+                            text = if (isCheckingUpdate) stringResource(id = R.string.settings_gas_checking) else stringResource(id = R.string.about_update),
+                            icon = Icons.Default.Sync,
+                            isOutlined = true
+                        ) {
+                            if (!isCheckingUpdate) {
+                                isCheckingUpdate = true
+                                mainViewModel.checkForUpdates { message, url ->
+                                    isCheckingUpdate = false
+                                    android.widget.Toast.makeText(currentContext, message, android.widget.Toast.LENGTH_LONG).show()
+                                    if (url != null) {
+                                        uriHandler.openUri(url)
+                                    }
                                 }
                             }
                         }
@@ -1657,6 +1671,34 @@ fun CustomThickSlider(
                 size = Size(thumbWidth, thumbHeight),
                 cornerRadius = CornerRadius(thumbWidth / 2, thumbWidth / 2)
             )
+        }
+    }
+}
+
+@Composable
+private fun FossEditionCard(mainViewModel: MainViewModel, uriHandler: androidx.compose.ui.platform.UriHandler) {
+    val consent by mainViewModel.externalApkConsent.collectAsState()
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.foss_edition_title),
+                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.foss_edition_description),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(stringResource(R.string.foss_external_permission), Modifier.weight(1f),
+                    style = MaterialTheme.typography.bodyMedium)
+                Switch(checked = consent, onCheckedChange = {
+                    if (it) mainViewModel.requestExternalApkConsent() else mainViewModel.setExternalApkConsent(false)
+                })
+            }
+            TextButton(onClick = { runCatching { uriHandler.openUri("https://github.com/elhizazi1/ShizuCoreFetch") } }) {
+                Text(stringResource(R.string.foss_project_link))
+            }
         }
     }
 }

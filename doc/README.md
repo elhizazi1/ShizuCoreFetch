@@ -128,6 +128,8 @@ Only include information intended to be public.
 
 ### Localized information
 
+For localized release notes, keep the root `version_name` and `version_code` synchronized with the published APK. Each `locales.<language>.changelog` is associated with that release; a stale version declaration will not be displayed. If no matching translation exists, the original release notes are used.
+
 The `locales` object uses language-code keys. Each locale may contain `app_name`, `category`, `short_description`, `detailed_description`, `developer_message`, `developer_name`, `banner_url`, and `changelog`.
 
 ```json

@@ -1,0 +1,5 @@
+### 2.5.5
+
+- Quellsymbole und Links für GitHub und GitLab korrigiert sowie Versionsinformationen verbessert.
+- Neuer Bereich „Was ist neu?“ mit übersetzten Versionshinweisen und kompakten KI-Erklärfunktionen.
+- Separate FOSS-Ausgabe hinzugefügt und Oberfläche sowie Stabilität verbessert.

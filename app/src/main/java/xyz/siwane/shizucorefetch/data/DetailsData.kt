@@ -43,6 +43,38 @@ internal object DetailsData {
         return text(select(publisher), publisher["default"]?.let(field), select(fastlane))
     }
 
+    /** Localized notes are valid only for the exact base package/distribution/version, not a sibling edition. */
+    fun releaseNotes(
+        publisher: Map<String, StoreLocaleOverride>,
+        language: String,
+        basePackage: String,
+        baseTag: String,
+        baseVersionName: String,
+        baseVersionCode: Long,
+        baseSource: String,
+        selected: CatalogReleaseChoice?,
+        original: String
+    ): String {
+        fun normalized(value: String): String = value.trim().replace(Regex("^[vV](?=\\d)"), "")
+        if (baseTag.isBlank() || basePackage.isBlank()) return ""
+        if (selected != null &&
+            (selected.packageName != basePackage || selected.apkUrl.isBlank() ||
+                normalized(selected.versionTag.ifBlank { selected.versionName }) != normalized(baseTag) ||
+                (baseSource.isNotBlank() && selected.source != baseSource) ||
+                (baseVersionCode > 0 && selected.versionCode != baseVersionCode) ||
+                (baseVersionName.isNotBlank() && normalized(selected.versionName) != normalized(baseVersionName)))) {
+            return ""
+        }
+        fun matched(item: StoreLocaleOverride): String? =
+            item.changelog?.takeIf {
+                it.isNotBlank() && baseVersionCode > 0 &&
+                    item.changelog_version_code == baseVersionCode && baseVersionName.isNotBlank() &&
+                    normalized(item.changelog_version_name.orEmpty()) == normalized(baseVersionName)
+            }
+        val localized = description(publisher.filterKeys { it != "default" }, emptyMap(), language, ::matched)
+        return text(localized, original, publisher["default"]?.let(::matched))
+    }
+
     // Ads and review routing use the original response separately during migration.
     fun legacyDetails(catalogOnly: Boolean, legacy: AppFullMetadata?): AppFullMetadata? =
         if (catalogOnly) null else legacy

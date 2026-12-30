@@ -1,0 +1,10 @@
+<resources>
+    <string name="foss_edition_title">نسخة FOSS</string>
+    <string name="foss_edition_description">لا تتضمن نسخة FOSS تسجيل الدخول أو التقييمات أو التعليقات أو الإعلانات الممولة. النسخة الكاملة متاحة على GitHub. شرح الذكاء الاصطناعي متاح في النسخة العادية فقط.</string>
+    <string name="foss_project_link">المشروع والنسخ المتاحة</string>
+    <string name="foss_external_permission">السماح بملفات APK الخارجية</string>
+    <string name="foss_external_title">تنزيل التطبيقات من مصادر خارجية</string>
+    <string name="foss_external_notice">يجلب CoreFetch ملفات APK من ناشريها الأصليين. التنزيلات والتحديثات خارج F-Droid تتجاوز فحوصات الإدراج والبناء الخاصة به. راجع المصدر ومعلومات الأمان قبل التثبيت. لن يؤدي السماح إلى بدء التنزيل. يمكنك إلغاء الإذن من الإعدادات.</string>
+    <string name="foss_external_allow">السماح بملفات APK الخارجية</string>
+    <string name="foss_external_decline">ليس الآن</string>
+</resources>

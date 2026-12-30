@@ -1,0 +1,10 @@
+<resources>
+    <string name="foss_edition_title">Edice FOSS</string>
+    <string name="foss_edition_description">Edice FOSS neobsahuje přihlášení, hodnocení, komentáře ani sponzorovaný obsah. Plná edice je dostupná na GitHubu. Vysvětlení pomocí AI jsou dostupná pouze ve standardní edici.</string>
+    <string name="foss_project_link">Projekt a edice</string>
+    <string name="foss_external_permission">Povolit externí APK</string>
+    <string name="foss_external_title">Stahování externích aplikací</string>
+    <string name="foss_external_notice">CoreFetch získává soubory APK od původních vydavatelů. Stahování a aktualizace mimo F-Droid obcházejí jeho kontroly zařazení a sestavení. Před instalací zkontrolujte zdroj a bezpečnostní informace. Udělení souhlasu nespustí stahování. Souhlas můžete odvolat v nastavení.</string>
+    <string name="foss_external_allow">Povolit externí APK</string>
+    <string name="foss_external_decline">Teď ne</string>
+</resources>

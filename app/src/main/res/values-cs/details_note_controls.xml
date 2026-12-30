@@ -1,0 +1,11 @@
+<resources>
+    <string name="details_note_read_more">Číst více</string>
+    <string name="details_note_read_less">Číst méně</string>
+    <string name="details_history_show_more">Zobrazit více (%1$d)</string>
+    <string name="details_history_show_less">Zobrazit méně</string>
+    <string name="details_history_show_notes">Poznámky k vydání</string>
+    <string name="details_history_hide_notes">Skrýt poznámky</string>
+    <string name="details_history_loading">Načítání historie vydání…</string>
+    <string name="details_history_unavailable">Úplná historie vydání momentálně není k dispozici.</string>
+    <string name="details_history_no_apk">Pro toto vydání není k dispozici odpovídající APK.</string>
+</resources>

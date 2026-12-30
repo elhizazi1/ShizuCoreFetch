@@ -10,13 +10,14 @@ internal suspend fun refreshCoreFetch(
     cachedApps: List<StoreAppDto>?,
     cachedSupplementReady: Boolean = false,
     onPrimaryReady: suspend () -> Unit = {},
+    requireModeration: Boolean = false,
     emit: suspend (List<StoreAppDto>) -> Unit
 ): CoreFetchCatalog.Snapshot {
-    val base = CoreFetchCatalog.decodeBase(loadCatalog())
+    val base = CoreFetchCatalog.decodeBase(loadCatalog(), requireModeration)
     require(base.apps.isNotEmpty()) { "The new CoreFetch catalog is empty." }
     val sameGeneration = base.generatedAt.isNotBlank() && cachedGeneration == base.generatedAt
     val initial = if (sameGeneration) {
-        (base.apps + cachedApps.orEmpty().filter { it.sectionKind in listOf("pending", "beta") }).distinctBy { it.id }
+        FossCatalogPolicy.filter((base.apps + cachedApps.orEmpty().filter { it.sectionKind in listOf("pending", "beta") }).distinctBy { it.id }, base.blockedAppIds)
     } else base.apps
     emit(initial)
     onPrimaryReady()

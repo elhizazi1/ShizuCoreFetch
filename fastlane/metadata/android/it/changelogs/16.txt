@@ -1,0 +1,5 @@
+### 2.5.5
+
+- Corretti le icone e i collegamenti delle fonti GitHub e GitLab e migliorate le informazioni sulle versioni.
+- Aggiunta la sezione Novità con note localizzate e comandi compatti per le spiegazioni tramite IA.
+- Aggiunta un'edizione FOSS separata e migliorati l'interfaccia e la stabilità.

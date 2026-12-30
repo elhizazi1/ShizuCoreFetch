@@ -1,0 +1,11 @@
+<resources>
+    <string name="details_note_read_more">Читать далее</string>
+    <string name="details_note_read_less">Свернуть</string>
+    <string name="details_history_show_more">Показать ещё (%1$d)</string>
+    <string name="details_history_show_less">Свернуть</string>
+    <string name="details_history_show_notes">Примечания к выпуску</string>
+    <string name="details_history_hide_notes">Скрыть примечания</string>
+    <string name="details_history_loading">Загрузка истории выпусков…</string>
+    <string name="details_history_unavailable">Полная история выпусков сейчас недоступна.</string>
+    <string name="details_history_no_apk">Для этого выпуска нет подходящего APK.</string>
+</resources>

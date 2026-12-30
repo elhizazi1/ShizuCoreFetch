@@ -61,6 +61,18 @@ class RepositoryToolsTest(unittest.TestCase):
             self.assertEqual((root / "app/google-services.json").read_bytes(),
                              (root / "app/google-services.json.example").read_bytes())
 
+    def test_fastlane_uses_standard_default_config_not_foss_override(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "app").mkdir()
+            (root / "app/build.gradle.kts").write_text(
+                'android {\n    productFlavors {\n        create("foss") {\n'
+                '            versionName = "7.0-foss"\n        }\n    }\n'
+                '    defaultConfig {\n        versionCode = 77\n'
+                '        versionName = "7.0"\n    }\n}\n')
+            with patch.object(fastlane, "ROOT", root):
+                self.assertEqual(fastlane.gradle_version(), (77, "7.0"))
+
     def test_fastlane_refuses_stale_release_notes(self):
         data = json.loads((ROOT / "shizu_store.json").read_text())
         code, name = fastlane.gradle_version()

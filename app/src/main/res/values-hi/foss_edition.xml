@@ -1,0 +1,10 @@
+<resources>
+    <string name="foss_edition_title">FOSS संस्करण</string>
+    <string name="foss_edition_description">FOSS संस्करण में साइन इन, रेटिंग, टिप्पणियाँ या प्रायोजित सामग्री नहीं हैं। पूरा संस्करण GitHub पर उपलब्ध है। AI स्पष्टीकरण केवल मानक संस्करण में उपलब्ध हैं।</string>
+    <string name="foss_project_link">प्रोजेक्ट और संस्करण</string>
+    <string name="foss_external_permission">बाहरी APK की अनुमति दें</string>
+    <string name="foss_external_title">बाहरी ऐप डाउनलोड</string>
+    <string name="foss_external_notice">CoreFetch मूल प्रकाशकों से APK प्राप्त करता है। F-Droid के बाहर डाउनलोड और अपडेट उसकी समावेशन और बिल्ड जाँचों से नहीं गुजरते। इंस्टॉल करने से पहले स्रोत और सुरक्षा संबंधी जानकारी देखें। अनुमति देने से डाउनलोड शुरू नहीं होता। आप सेटिंग में अनुमति वापस ले सकते हैं।</string>
+    <string name="foss_external_allow">बाहरी APK की अनुमति दें</string>
+    <string name="foss_external_decline">अभी नहीं</string>
+</resources>

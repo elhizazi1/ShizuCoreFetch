@@ -1,0 +1,10 @@
+<resources>
+    <string name="foss_edition_title">Edizione FOSS</string>
+    <string name="foss_edition_description">L’edizione FOSS non include accesso, valutazioni, commenti o contenuti sponsorizzati. L’edizione completa è disponibile su GitHub. Le spiegazioni tramite IA sono disponibili solo nell’edizione standard.</string>
+    <string name="foss_project_link">Progetto ed edizioni</string>
+    <string name="foss_external_permission">Consenti APK esterni</string>
+    <string name="foss_external_title">Download di app esterne</string>
+    <string name="foss_external_notice">CoreFetch ottiene gli APK dagli editori originali. I download e gli aggiornamenti al di fuori di F-Droid non passano attraverso i suoi controlli di inclusione e compilazione. Controlla la fonte e le informazioni di sicurezza prima di installare. Il consenso non avvia il download. Puoi revocarlo nelle impostazioni.</string>
+    <string name="foss_external_allow">Consenti APK esterni</string>
+    <string name="foss_external_decline">Non ora</string>
+</resources>
