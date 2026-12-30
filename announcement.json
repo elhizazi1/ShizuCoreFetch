@@ -2,7 +2,7 @@
   "announcements": [
     {
       "id": 9,
-      "visible": true,
+      "visible": false,
       "type": "warning",
       "is_compact": false,
       "is_outlined": true,
