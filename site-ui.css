@@ -82,3 +82,23 @@ html {background:var(--bg); scroll-behavior:smooth; scroll-padding-top:calc(var(
  .cf-navigation{gap:2px;scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
  .cf-navigation a{padding-inline:7px;font-size:12px}
 }
+
+/* Keep public footer links on a balanced line on phones, with wrap as a zoom-safe fallback. */
+@media (max-width:740px) {
+  .cf-footer .cf-footer-links {
+    inline-size:100%;
+    flex:1 0 100%;
+    justify-content:space-between;
+    gap:3px clamp(3px,1vw,8px);
+  }
+  .cf-footer .cf-footer-links a {
+    flex:none;
+    font-size:clamp(10px,2.85vw,12px);
+    line-height:1.5;
+    padding:8px 0;
+  }
+}
+@media (max-width:369px) {
+  .cf-footer .cf-shell {width:calc(100% - 24px)}
+  .cf-footer .cf-footer-links {column-gap:2px}
+}
