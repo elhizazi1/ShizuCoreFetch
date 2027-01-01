@@ -187,3 +187,17 @@ code{font:500 .86em var(--mono);direction:ltr;unicode-bidi:isolate;overflow-wrap
 .community-guide p{margin-top:4px}
 .community-feature .actions{margin-block-start:7px}
 @media(max-width:740px){.community-guide{padding:17px}.community-feature .actions{width:100%}.community-feature .button{flex:1;min-width:0}}
+
+/* Homepage-only, clearly labeled in-page advertising. No position:fixed,
+ * overlays, clipping, links, timers, or interference with download controls. */
+.home-ad {
+  max-width:760px; width:100%; margin:clamp(64px,7vw,96px) auto 0;
+  padding:12px; border:1px solid var(--border); border-radius:var(--radius);
+  background:var(--bg2); text-align:center; min-width:0;
+}
+.home-ad-label {
+  margin:0 0 9px; color:var(--text3); font-size:.75rem; font-weight:500;
+  letter-spacing:.02em; text-align:center;
+}
+.home-ad ins.adsbygoogle {display:block; width:100%; text-decoration:none}
+.home-ad ins.adsbygoogle[data-ad-status="unfilled"] {display:none!important}
